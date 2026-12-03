@@ -1,6 +1,6 @@
 # Jadwal Demo Day PBL (Final, Minggu 16)
 
-Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengampu PBL kelas itu. **Tidak ada dosen yang berada di dua kelas pada sesi yang sama**, dan hari sesi sudah dicocokkan dengan jadwal kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, dan Ahmadi Yuli Ananta pada `jadwal-per-dosen.pdf`.
+Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengampu PBL kelas itu. **Tidak ada dosen yang berada di dua kelas pada sesi yang sama**, dan hari sesi sudah dicocokkan dengan jadwal kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, Ahmadi Yuli Ananta, dan Yan Watequlis Syaifudin pada `jadwal-per-dosen.pdf`.
 
 ## Ketentuan dan Asumsi
 
@@ -9,8 +9,8 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 - **Hari Jumat diprioritaskan untuk kelas dengan jumlah grup paling sedikit (kelas internasional): TI-2I, TI-3I.** Kelas lain baru diisi pada Jumat bila terpaksa (2 kelas lain pada Jumat, jumlah paling sedikit yang mungkin).
 - **Jumlah ruang tidak dibatasi.** Skrip mencari jadwal paling cepat (8 sesi, sampai Selasa Pagi), lalu jumlah ruang paralel paling sedikit (**5 ruang paralel**). Nama ruang masih generik.
 - Dosen yang hadir pada sesi kelas = seluruh dosen pengampu mata kuliah PBL kelas itu menurut file plotting dosen (teori dan praktikum).
-- Kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, dan Ahmadi Yuli Ananta dibatasi pada hari mereka berada di kampus menurut jadwal dosen; dosen lain dianggap dapat hadir pada semua hari demo.
-- **Pengecualian:** Usman Nurhasan, S.Kom., MT memiliki 6 kelas tetapi hanya 5 sesi pada hari hadirnya, sehingga SIB-3B dijadwalkan pada Senin Siang atas arahan koordinator (di luar hari hadir menurut jadwal dosen); mohon dikonfirmasi kepada beliau.
+- Kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, Ahmadi Yuli Ananta, dan Yan Watequlis Syaifudin dibatasi pada hari mereka berada di kampus menurut jadwal dosen; dosen lain dianggap dapat hadir pada semua hari demo.
+- **Pengecualian:** Usman Nurhasan, S.Kom., MT memiliki 6 kelas tetapi hanya 5 sesi pada hari hadirnya, sehingga SIB-3B dijadwalkan pada Senin Pagi atas arahan koordinator (di luar hari hadir menurut jadwal dosen); mohon dikonfirmasi kepada beliau.
 - Yang dicocokkan dengan jadwal dosen hanya **hari** kehadiran. Jam kuliah reguler pada pekan Demo Day diasumsikan digantikan oleh Demo Day.
 
 ## Rabu, 16 Desember 2026
@@ -20,7 +20,7 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 | Ruang | Kelas | Dosen yang hadir |
 |---|---|---|
 | Ruang 1 | SIB-2A | Anugrah Nur Rahmanto, S.Sn., M.Ds; Dimas Wahyu Wibowo, ST., MT; Moch. Zawaruddin Abdullah, S.ST., M.Kom |
-| Ruang 2 | TI-2B | Candra Bella Vista, S.Kom., MT; Muhammad Unggul Pamenang, S.St., M.T; Pramana Yoga Saputra, S.Kom., MMT; Retno Damayanti, S.Pd., M.T |
+| Ruang 2 | SIB-3G | Ade Ismail S.Kom., M.TI; Pramana Yoga Saputra, S.Kom., MMT; Rakhmat Arianto, S.ST., M.Kom., Dr |
 | Ruang 3 | TI-2G | Endah Septa Sintiya. SPd., MKom; Indra Dharma Wijaya, ST., MMT. Dr; Titis Octary Satrio, S.ST., M.MT; Yoppy Yunhasnawa, S.ST., M.Sc |
 | Ruang 4 | TI-3D | Agung Nugroho Pramudhita, S.T., M.T; Dika Rizky Yunianto, S.Kom, M.Kom; Vivi Nur Wijayaningrum, S.Kom, M.Kom |
 | Ruang 5 | TI-3H | Habibie Ed Dien, S.Kom., M.T; M. Hasyim Ratsanjani, S.Kom., M.Kom; Usman Nurhasan, S.Kom., MT |
@@ -31,7 +31,7 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 
 | Ruang | Kelas | Dosen yang hadir |
 |---|---|---|
-| Ruang 1 | TI-2A | Candra Bella Vista, S.Kom., MT; Pramana Yoga Saputra, S.Kom., MMT; Priska Choirina, M.Tr.T; Retno Damayanti, S.Pd., M.T |
+| Ruang 1 | SIB-2B | Anugrah Nur Rahmanto, S.Sn., M.Ds; Dimas Wahyu Wibowo, ST., MT; Moch. Zawaruddin Abdullah, S.ST., M.Kom |
 | Ruang 2 | TI-2E | Ahmadi Yuli Ananta, ST., M.M; Budi Harijanto, ST., M.MKom; Dinny Wahyu Widarti, S.Kom., MMSI; Muhammad Unggul Pamenang, S.St., M.T |
 | Ruang 3 | TI-3C | Dika Rizky Yunianto, S.Kom, M.Kom; Luqman Affandi, SKom, MMSI; Muhammad Afif Hendrawan., S.Kom., M.T |
 | Ruang 4 | TI-3E | Agung Nugroho Pramudhita, S.T., M.T; Rachmad Imam Tarecha, S.Kom., M.Kom; Titis Octary Satrio, S.ST., M.MT |
@@ -42,7 +42,7 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 | Ruang | Kelas | Dosen yang hadir |
 |---|---|---|
 | Ruang 1 | SIB-2D | Anugrah Nur Rahmanto, S.Sn., M.Ds; Dinny Wahyu Widarti, S.Kom., MMSI; Moch. Zawaruddin Abdullah, S.ST., M.Kom |
-| Ruang 2 | SIB-2F | Milyun Ni’ma Shoumi, S.Kom., M.Kom; Muhammad Unggul Pamenang, S.St., M.T; Prof. Yan Watequlis Syaifudin, ST., MMT., PhD |
+| Ruang 2 | SIB-2G | Milyun Ni’ma Shoumi, S.Kom., M.Kom; Muhammad Unggul Pamenang, S.St., M.T; Prof. Yan Watequlis Syaifudin, ST., MMT., PhD |
 | Ruang 3 | SIB-3C | Dian Hanifudin Subhi, S.Kom., M.Kom; Mahmud Yunus, S.Kom., M.Pd., M.T; Usman Nurhasan, S.Kom., MT |
 | Ruang 4 | TI-2D | Ahmadi Yuli Ananta, ST., M.M; Ariadi Retno Ririd, S.Kom., M.Kom; Candra Bella Vista, S.Kom., MT; Dimas Wahyu Wibowo, ST., MT |
 | Ruang 5 | TI-2H | Priska Choirina, M.Tr.T; Retno Damayanti, S.Pd., M.T; Titis Octary Satrio, S.ST., M.MT; Yoppy Yunhasnawa, S.ST., M.Sc |
@@ -69,9 +69,9 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 
 | Ruang | Kelas | Dosen yang hadir |
 |---|---|---|
-| Ruang 1 | SIB-2C | Anugrah Nur Rahmanto, S.Sn., M.Ds; Milyun Ni’ma Shoumi, S.Kom., M.Kom; Moch. Zawaruddin Abdullah, S.ST., M.Kom |
-| Ruang 2 | SIB-3A | Dian Hanifudin Subhi, S.Kom., M.Kom; Pramana Yoga Saputra, S.Kom., MMT; Rakhmat Arianto, S.ST., M.Kom., Dr |
-| Ruang 3 | TI-2C | Ahmadi Yuli Ananta, ST., M.M; Ariadi Retno Ririd, S.Kom., M.Kom; Candra Bella Vista, S.Kom., MT; Muhammad Unggul Pamenang, S.St., M.T |
+| Ruang 1 | SIB-2F | Milyun Ni’ma Shoumi, S.Kom., M.Kom; Muhammad Unggul Pamenang, S.St., M.T; Prof. Yan Watequlis Syaifudin, ST., MMT., PhD |
+| Ruang 2 | SIB-3B | Dian Hanifudin Subhi, S.Kom., M.Kom; Rudy Ariyanto, ST., M.Cs; Usman Nurhasan, S.Kom., MT |
+| Ruang 3 | TI-2A | Candra Bella Vista, S.Kom., MT; Pramana Yoga Saputra, S.Kom., MMT; Priska Choirina, M.Tr.T; Retno Damayanti, S.Pd., M.T |
 | Ruang 4 | TI-3B | Dika Rizky Yunianto, S.Kom, M.Kom; Ely Setyo Astuti, ST., MT. Dr; Yoppy Yunhasnawa, S.ST., M.Sc |
 | Ruang 5 | TI-3F | Agung Nugroho Pramudhita, S.T., M.T; Muhammad Afif Hendrawan., S.Kom., M.T; Titis Octary Satrio, S.ST., M.MT |
 
@@ -79,9 +79,9 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 
 | Ruang | Kelas | Dosen yang hadir |
 |---|---|---|
-| Ruang 1 | SIB-2E | Anugrah Nur Rahmanto, S.Sn., M.Ds; Moch. Zawaruddin Abdullah, S.ST., M.Kom; Prof. Yan Watequlis Syaifudin, ST., MMT., PhD |
-| Ruang 2 | SIB-3B | Dian Hanifudin Subhi, S.Kom., M.Kom; Rudy Ariyanto, ST., M.Cs; Usman Nurhasan, S.Kom., MT |
-| Ruang 3 | SIB-3G | Ade Ismail S.Kom., M.TI; Pramana Yoga Saputra, S.Kom., MMT; Rakhmat Arianto, S.ST., M.Kom., Dr |
+| Ruang 1 | SIB-2C | Anugrah Nur Rahmanto, S.Sn., M.Ds; Milyun Ni’ma Shoumi, S.Kom., M.Kom; Moch. Zawaruddin Abdullah, S.ST., M.Kom |
+| Ruang 2 | SIB-3A | Dian Hanifudin Subhi, S.Kom., M.Kom; Pramana Yoga Saputra, S.Kom., MMT; Rakhmat Arianto, S.ST., M.Kom., Dr |
+| Ruang 3 | TI-2C | Ahmadi Yuli Ananta, ST., M.M; Ariadi Retno Ririd, S.Kom., M.Kom; Candra Bella Vista, S.Kom., MT; Muhammad Unggul Pamenang, S.St., M.T |
 | Ruang 4 | TI-2F | Budi Harijanto, ST., M.MKom; Dimas Wahyu Wibowo, ST., MT; Mustika Mentari, S.Kom., M.Kom; Titis Octary Satrio, S.ST., M.MT |
 | Ruang 5 | TI-3A | Dika Rizky Yunianto, S.Kom, M.Kom; Ely Setyo Astuti, ST., MT. Dr; Yoppy Yunhasnawa, S.ST., M.Sc |
 
@@ -91,9 +91,9 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 
 | Ruang | Kelas | Dosen yang hadir |
 |---|---|---|
-| Ruang 1 | SIB-2B | Anugrah Nur Rahmanto, S.Sn., M.Ds; Dimas Wahyu Wibowo, ST., MT; Moch. Zawaruddin Abdullah, S.ST., M.Kom |
-| Ruang 2 | SIB-2G | Milyun Ni’ma Shoumi, S.Kom., M.Kom; Muhammad Unggul Pamenang, S.St., M.T; Prof. Yan Watequlis Syaifudin, ST., MMT., PhD |
-| Ruang 3 | SIB-3E | Ade Ismail S.Kom., M.TI; Dika Rizky Yunianto, S.Kom, M.Kom; Titis Octary Satrio, S.ST., M.MT |
+| Ruang 1 | SIB-2E | Anugrah Nur Rahmanto, S.Sn., M.Ds; Moch. Zawaruddin Abdullah, S.ST., M.Kom; Prof. Yan Watequlis Syaifudin, ST., MMT., PhD |
+| Ruang 2 | SIB-3E | Ade Ismail S.Kom., M.TI; Dika Rizky Yunianto, S.Kom, M.Kom; Titis Octary Satrio, S.ST., M.MT |
+| Ruang 3 | TI-2B | Candra Bella Vista, S.Kom., MT; Muhammad Unggul Pamenang, S.St., M.T; Pramana Yoga Saputra, S.Kom., MMT; Retno Damayanti, S.Pd., M.T |
 
 ## Pemeriksaan Dosen dengan Batasan Hari
 
@@ -101,27 +101,28 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 |---|---|---|---|
 | Dinny Wahyu Widarti, S.Kom., MMSI | Dosen LB | Rabu, Kamis, Jumat | TI-2E: Kamis Pagi; SIB-2D: Kamis Siang |
 | Mahmud Yunus, S.Kom., M.Pd., M.T | Dosen LB | Selasa, Rabu, Kamis | SIB-3C: Kamis Siang |
-| Priska Choirina, M.Tr.T | Dosen LB | Senin, Kamis | TI-2A: Kamis Pagi; TI-2H: Kamis Siang |
+| Priska Choirina, M.Tr.T | Dosen LB | Senin, Kamis | TI-2H: Kamis Siang; TI-2A: Senin Pagi |
 | Rachmad Imam Tarecha, S.Kom., M.Kom | Dosen LB | Senin, Kamis | TI-3E: Kamis Pagi |
 | Luqman Affandi, SKom, MMSI | Dosen tetap | Senin, Rabu, Kamis | TI-3C: Kamis Pagi |
-| Usman Nurhasan, S.Kom., MT | Dosen tetap | Rabu, Kamis, Jumat | TI-3H: Rabu Siang; TI-3G: Kamis Pagi; SIB-3C: Kamis Siang; SIB-3D: Jumat Pagi; SIB-3F: Jumat Siang; SIB-3B: Senin Siang (pengecualian) |
-| Ahmadi Yuli Ananta, ST., M.M | Dosen tetap (senior) | Senin, Kamis, Jumat | TI-2E: Kamis Pagi; TI-2D: Kamis Siang; TI-2C: Senin Pagi |
-| Rudy Ariyanto, ST., M.Cs | Dosen tetap (senior) | Senin, Selasa, Kamis, Jumat | SIB-3F: Jumat Siang; SIB-3B: Senin Siang |
+| Usman Nurhasan, S.Kom., MT | Dosen tetap | Rabu, Kamis, Jumat | TI-3H: Rabu Siang; TI-3G: Kamis Pagi; SIB-3C: Kamis Siang; SIB-3D: Jumat Pagi; SIB-3F: Jumat Siang; SIB-3B: Senin Pagi (pengecualian) |
+| Ahmadi Yuli Ananta, ST., M.M | Dosen tetap (senior) | Senin, Kamis, Jumat | TI-2E: Kamis Pagi; TI-2D: Kamis Siang; TI-2C: Senin Siang |
+| Rudy Ariyanto, ST., M.Cs | Dosen tetap (senior) | Senin, Selasa, Kamis, Jumat | SIB-3F: Jumat Siang; SIB-3B: Senin Pagi |
+| Prof. Yan Watequlis Syaifudin, ST., MMT., PhD | Dosen tetap (senior) | Senin, Selasa, Kamis, Jumat | SIB-2G: Kamis Siang; SIB-2F: Senin Pagi; SIB-2E: Selasa Pagi |
 
 ## Jadwal per Dosen (pemeriksaan tidak ada sesi ganda)
 
 | Dosen | Jumlah sesi | Sesi yang dihadiri |
 |---|---|---|
-| Ade Ismail S.Kom., M.TI | 3 | Jum Siang (SIB-3F); Sen Siang (SIB-3G); Sel Pagi (SIB-3E) |
+| Ade Ismail S.Kom., M.TI | 3 | Rab Siang (SIB-3G); Jum Siang (SIB-3F); Sel Pagi (SIB-3E) |
 | Agung Nugroho Pramudhita, S.T., M.T | 3 | Rab Siang (TI-3D); Kam Pagi (TI-3E); Sen Pagi (TI-3F) |
-| Ahmadi Yuli Ananta, ST., M.M | 3 | Kam Pagi (TI-2E); Kam Siang (TI-2D); Sen Pagi (TI-2C) |
-| Anugrah Nur Rahmanto, S.Sn., M.Ds | 5 | Rab Siang (SIB-2A); Kam Siang (SIB-2D); Sen Pagi (SIB-2C); Sen Siang (SIB-2E); Sel Pagi (SIB-2B) |
-| Ariadi Retno Ririd, S.Kom., M.Kom | 2 | Kam Siang (TI-2D); Sen Pagi (TI-2C) |
+| Ahmadi Yuli Ananta, ST., M.M | 3 | Kam Pagi (TI-2E); Kam Siang (TI-2D); Sen Siang (TI-2C) |
+| Anugrah Nur Rahmanto, S.Sn., M.Ds | 5 | Rab Siang (SIB-2A); Kam Pagi (SIB-2B); Kam Siang (SIB-2D); Sen Siang (SIB-2C); Sel Pagi (SIB-2E) |
+| Ariadi Retno Ririd, S.Kom., M.Kom | 2 | Kam Siang (TI-2D); Sen Siang (TI-2C) |
 | Budi Harijanto, ST., M.MKom | 2 | Kam Pagi (TI-2E); Sen Siang (TI-2F) |
-| Candra Bella Vista, S.Kom., MT | 4 | Rab Siang (TI-2B); Kam Pagi (TI-2A); Kam Siang (TI-2D); Sen Pagi (TI-2C) |
-| Dian Hanifudin Subhi, S.Kom., M.Kom | 4 | Kam Siang (SIB-3C); Jum Pagi (SIB-3D); Sen Pagi (SIB-3A); Sen Siang (SIB-3B) |
+| Candra Bella Vista, S.Kom., MT | 4 | Kam Siang (TI-2D); Sen Pagi (TI-2A); Sen Siang (TI-2C); Sel Pagi (TI-2B) |
+| Dian Hanifudin Subhi, S.Kom., M.Kom | 4 | Kam Siang (SIB-3C); Jum Pagi (SIB-3D); Sen Pagi (SIB-3B); Sen Siang (SIB-3A) |
 | Dika Rizky Yunianto, S.Kom, M.Kom | 5 | Rab Siang (TI-3D); Kam Pagi (TI-3C); Sen Pagi (TI-3B); Sen Siang (TI-3A); Sel Pagi (SIB-3E) |
-| Dimas Wahyu Wibowo, ST., MT | 4 | Rab Siang (SIB-2A); Kam Siang (TI-2D); Sen Siang (TI-2F); Sel Pagi (SIB-2B) |
+| Dimas Wahyu Wibowo, ST., MT | 4 | Rab Siang (SIB-2A); Kam Pagi (SIB-2B); Kam Siang (TI-2D); Sen Siang (TI-2F) |
 | Dinny Wahyu Widarti, S.Kom., MMSI | 2 | Kam Pagi (TI-2E); Kam Siang (SIB-2D) |
 | Ely Setyo Astuti, ST., MT. Dr | 2 | Sen Pagi (TI-3B); Sen Siang (TI-3A) |
 | Endah Septa Sintiya. SPd., MKom | 1 | Rab Siang (TI-2G) |
@@ -130,20 +131,20 @@ Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengam
 | Luqman Affandi, SKom, MMSI | 1 | Kam Pagi (TI-3C) |
 | M. Hasyim Ratsanjani, S.Kom., M.Kom | 3 | Rab Siang (TI-3H); Kam Pagi (TI-3G); Jum Pagi (TI-3I) |
 | Mahmud Yunus, S.Kom., M.Pd., M.T | 1 | Kam Siang (SIB-3C) |
-| Milyun Ni’ma Shoumi, S.Kom., M.Kom | 3 | Kam Siang (SIB-2F); Sen Pagi (SIB-2C); Sel Pagi (SIB-2G) |
-| Moch. Zawaruddin Abdullah, S.ST., M.Kom | 5 | Rab Siang (SIB-2A); Kam Siang (SIB-2D); Sen Pagi (SIB-2C); Sen Siang (SIB-2E); Sel Pagi (SIB-2B) |
+| Milyun Ni’ma Shoumi, S.Kom., M.Kom | 3 | Kam Siang (SIB-2G); Sen Pagi (SIB-2F); Sen Siang (SIB-2C) |
+| Moch. Zawaruddin Abdullah, S.ST., M.Kom | 5 | Rab Siang (SIB-2A); Kam Pagi (SIB-2B); Kam Siang (SIB-2D); Sen Siang (SIB-2C); Sel Pagi (SIB-2E) |
 | Muhammad Afif Hendrawan., S.Kom., M.T | 3 | Kam Pagi (TI-3C); Jum Pagi (TI-3I); Sen Pagi (TI-3F) |
-| Muhammad Unggul Pamenang, S.St., M.T | 6 | Rab Siang (TI-2B); Kam Pagi (TI-2E); Kam Siang (SIB-2F); Jum Pagi (TI-2I); Sen Pagi (TI-2C); Sel Pagi (SIB-2G) |
+| Muhammad Unggul Pamenang, S.St., M.T | 6 | Kam Pagi (TI-2E); Kam Siang (SIB-2G); Jum Pagi (TI-2I); Sen Pagi (SIB-2F); Sen Siang (TI-2C); Sel Pagi (TI-2B) |
 | Mustika Mentari, S.Kom., M.Kom | 1 | Sen Siang (TI-2F) |
-| Pramana Yoga Saputra, S.Kom., MMT | 5 | Rab Siang (TI-2B); Kam Pagi (TI-2A); Jum Pagi (TI-2I); Sen Pagi (SIB-3A); Sen Siang (SIB-3G) |
-| Priska Choirina, M.Tr.T | 2 | Kam Pagi (TI-2A); Kam Siang (TI-2H) |
-| Prof. Yan Watequlis Syaifudin, ST., MMT., PhD | 3 | Kam Siang (SIB-2F); Sen Siang (SIB-2E); Sel Pagi (SIB-2G) |
+| Pramana Yoga Saputra, S.Kom., MMT | 5 | Rab Siang (SIB-3G); Jum Pagi (TI-2I); Sen Pagi (TI-2A); Sen Siang (SIB-3A); Sel Pagi (TI-2B) |
+| Priska Choirina, M.Tr.T | 2 | Kam Siang (TI-2H); Sen Pagi (TI-2A) |
+| Prof. Yan Watequlis Syaifudin, ST., MMT., PhD | 3 | Kam Siang (SIB-2G); Sen Pagi (SIB-2F); Sel Pagi (SIB-2E) |
 | Rachmad Imam Tarecha, S.Kom., M.Kom | 1 | Kam Pagi (TI-3E) |
-| Rakhmat Arianto, S.ST., M.Kom., Dr | 2 | Sen Pagi (SIB-3A); Sen Siang (SIB-3G) |
-| Retno Damayanti, S.Pd., M.T | 3 | Rab Siang (TI-2B); Kam Pagi (TI-2A); Kam Siang (TI-2H) |
-| Rudy Ariyanto, ST., M.Cs | 2 | Jum Siang (SIB-3F); Sen Siang (SIB-3B) |
+| Rakhmat Arianto, S.ST., M.Kom., Dr | 2 | Rab Siang (SIB-3G); Sen Siang (SIB-3A) |
+| Retno Damayanti, S.Pd., M.T | 3 | Kam Siang (TI-2H); Sen Pagi (TI-2A); Sel Pagi (TI-2B) |
+| Rudy Ariyanto, ST., M.Cs | 2 | Jum Siang (SIB-3F); Sen Pagi (SIB-3B) |
 | Titis Octary Satrio, S.ST., M.MT | 7 | Rab Siang (TI-2G); Kam Pagi (TI-3E); Kam Siang (TI-2H); Jum Pagi (SIB-3D); Sen Pagi (TI-3F); Sen Siang (TI-2F); Sel Pagi (SIB-3E) |
-| Usman Nurhasan, S.Kom., MT | 6 | Rab Siang (TI-3H); Kam Pagi (TI-3G); Kam Siang (SIB-3C); Jum Pagi (SIB-3D); Jum Siang (SIB-3F); Sen Siang (SIB-3B) |
+| Usman Nurhasan, S.Kom., MT | 6 | Rab Siang (TI-3H); Kam Pagi (TI-3G); Kam Siang (SIB-3C); Jum Pagi (SIB-3D); Jum Siang (SIB-3F); Sen Pagi (SIB-3B) |
 | Vivi Nur Wijayaningrum, S.Kom, M.Kom | 1 | Rab Siang (TI-3D) |
 | Yoppy Yunhasnawa, S.ST., M.Sc | 5 | Rab Siang (TI-2G); Kam Siang (TI-2H); Jum Pagi (TI-2I); Sen Pagi (TI-3B); Sen Siang (TI-3A) |
 

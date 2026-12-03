@@ -10,7 +10,7 @@ paling sedikit). Opsi --ruang N memasang batas ruang bila diperlukan.
 Masukan:
 - docs/Plotting Dosen Gasal 2026-2027.xlsx (kelas, mata kuliah, dosen).
 - HARI_HADIR: hari kehadiran dosen tertentu yang dibaca dari docs/jadwal-per-dosen.pdf
-  (4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, dan Ahmadi Yuli Ananta).
+  (4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, Ahmadi Yuli Ananta, dan Yan Watequlis Syaifudin).
   Dosen lain dianggap dapat hadir pada semua hari demo.
 - PENGECUALIAN: izin khusus dari koordinator di luar hari hadir (Usman Nurhasan: satu sesi pada Senin).
 - KELAS_INTERNASIONAL: kelas dengan jumlah grup paling sedikit; dijadwalkan pada hari Jumat.
@@ -66,6 +66,7 @@ HARI_HADIR = {
     "luqman affandi": ({"Senin", "Rabu", "Kamis"}, "Dosen tetap", 61),
     "rudy ariyanto": ({"Senin", "Selasa", "Kamis", "Jumat"}, "Dosen tetap (senior)", 46),
     "ahmadi yuli ananta": ({"Senin", "Kamis", "Jumat"}, "Dosen tetap (senior)", 4),
+    "yan watequlis syaifudin": ({"Senin", "Selasa", "Kamis", "Jumat"}, "Dosen tetap (senior)", 57),
 }
 
 # Izin khusus koordinator: dosen -> (hari di luar jadwal hadir, jumlah sesi maksimal pada hari itu).
@@ -262,7 +263,7 @@ def main():
     L.append("# Jadwal Demo Day PBL (Final, Minggu 16)\n")
     L.append("Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengampu PBL kelas itu. "
              "**Tidak ada dosen yang berada di dua kelas pada sesi yang sama**, dan hari sesi sudah dicocokkan dengan "
-             "jadwal kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, dan Ahmadi Yuli Ananta pada "
+             "jadwal kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, Ahmadi Yuli Ananta, dan Yan Watequlis Syaifudin pada "
              "`jadwal-per-dosen.pdf`.\n")
     L.append("## Ketentuan dan Asumsi\n")
     L.append("- Demo dimulai **Rabu 16 Desember 2026 sesi Siang**, lalu Kamis Pagi dan Siang, Jumat Pagi dan Siang, dan seterusnya (Senin 21 dan Selasa 22 Desember sebagai cadangan). Hanya ada **dua sesi per hari: Pagi dan Siang**.")
@@ -270,7 +271,7 @@ def main():
     L.append("- **Hari Jumat diprioritaskan untuk kelas dengan jumlah grup paling sedikit (kelas internasional): %s.** Kelas lain baru diisi pada Jumat bila terpaksa (%d kelas lain pada Jumat, jumlah paling sedikit yang mungkin)." % (", ".join(KELAS_INTERNASIONAL), jumat_lain))
     L.append("- **Jumlah ruang tidak dibatasi.** Skrip mencari jadwal paling cepat (%d sesi, sampai %s %s), lalu jumlah ruang paralel paling sedikit (**%d ruang paralel**). Nama ruang masih generik." % (K, terakhir["hari"], terakhir["sesi"], ruang_min))
     L.append("- Dosen yang hadir pada sesi kelas = seluruh dosen pengampu mata kuliah PBL kelas itu menurut file plotting dosen (teori dan praktikum).")
-    L.append("- Kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, dan Ahmadi Yuli Ananta dibatasi pada hari mereka berada di kampus menurut jadwal dosen; dosen lain dianggap dapat hadir pada semua hari demo.")
+    L.append("- Kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, Ahmadi Yuli Ananta, dan Yan Watequlis Syaifudin dibatasi pada hari mereka berada di kampus menurut jadwal dosen; dosen lain dianggap dapat hadir pada semua hari demo.")
     for d, js in pengecualian_dipakai.items():
         L.append("- **Pengecualian:** %s memiliki %d kelas tetapi hanya %d sesi pada hari hadirnya, sehingga %s dijadwalkan pada %s %s atas arahan koordinator (di luar hari hadir menurut jadwal dosen); mohon dikonfirmasi kepada beliau." % (
             tampil[d], len(peta[d]), len(peta[d]) - len(js), ", ".join(x["kelas"] for x in js), js[0]["hari"], js[0]["sesi"]))
