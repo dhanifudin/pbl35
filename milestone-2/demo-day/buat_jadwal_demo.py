@@ -252,71 +252,53 @@ def main():
     assert all(j["hari"] == "Jumat" for j in jadwal if j["kelas"] in KELAS_INTERNASIONAL), "Kelas internasional pada Jumat"
     paralel = max(len(v) for v in per_slot.values())
 
+    def pendek(n):
+        """Nama tanpa gelar agar jadwal mudah dibaca."""
+        judul = {"skom", "st", "sst", "ssn", "spd", "ssi", "mt", "mkom", "mmt", "msc", "meng", "mcs", "mti", "mm",
+                 "mpd", "mtrt", "phd", "dr", "ir", "mmsi", "mds", "mmkom", "ss", "se", "sh", "mh", "me"}
+        t = tampil[n].split(",")[0].split()
+        while t and re.sub(r"[.\s]", "", t[-1]).lower() in judul:
+            t.pop()
+        return " ".join(t).rstrip(".")
+
     with open(os.path.join(OUT, "jadwal-demo-day.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["Hari", "Tanggal", "Sesi", "Jam", "Ruang", "Kelas", "Dosen"])
-        for j in jadwal:
-            w.writerow([j["hari"], j["tanggal"], j["sesi"], j["jam"], "Ruang %d" % j["ruang"], j["kelas"],
-                        "; ".join(tampil[d] for d in j["dosen"])])
+        w.writerow(["Hari", "Tanggal", "Sesi", "Jam", "Kelas", "Dosen"])
+        for j in sorted(jadwal, key=lambda x: (x["slot"], urut_kelas(x["kelas"]))):
+            w.writerow([j["hari"], j["tanggal"], j["sesi"], j["jam"], j["kelas"], "; ".join(pendek(d) for d in j["dosen"])])
 
-    terakhir = slots[K - 1]
     L = []
-    L.append("# Jadwal Demo Day PBL (Final, Minggu 16)\n")
-    L.append("Jadwal ini disusun per kelas: satu sesi per kelas, dihadiri seluruh dosen pengampu PBL kelas itu. "
-             "**Tidak ada dosen yang berada di dua kelas pada sesi yang sama**, dan hari sesi sudah dicocokkan dengan "
-             "jadwal kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, Ahmadi Yuli Ananta, Yan Watequlis Syaifudin, dan Budi Harijanto pada "
-             "`jadwal-per-dosen.pdf`.\n")
-    L.append("## Ketentuan dan Asumsi\n")
-    L.append("- Demo dimulai **Rabu 16 Desember 2026 sesi Siang**, lalu Kamis Pagi dan Siang, Jumat Pagi dan Siang, dan seterusnya (Senin 21 dan Selasa 22 Desember sebagai cadangan). Hanya ada **dua sesi per hari: Pagi dan Siang**.")
-    L.append("- Sesi Pagi pukul 08.00–11.30 (Jumat 07.30–11.15, selesai sebelum salat Jumat) dan sesi Siang pukul 13.00–16.30. Dalam satu sesi, kelas-kelas berjalan paralel di ruang berbeda; urutan tim di dalam kelas diatur dosen rujukan kelas.")
-    L.append("- **Hari Jumat diprioritaskan untuk kelas dengan jumlah grup paling sedikit (kelas internasional): %s.** Kelas lain baru diisi pada Jumat bila terpaksa (%d kelas lain pada Jumat, jumlah paling sedikit yang mungkin)." % (", ".join(KELAS_INTERNASIONAL), jumat_lain))
-    L.append("- **Jumlah ruang tidak dibatasi.** Skrip mencari jadwal paling cepat (%d sesi, sampai %s %s), lalu jumlah ruang paralel paling sedikit (**%d ruang paralel**). Nama ruang masih generik." % (K, terakhir["hari"], terakhir["sesi"], ruang_min))
-    L.append("- Dosen yang hadir pada sesi kelas = seluruh dosen pengampu mata kuliah PBL kelas itu menurut file plotting dosen (teori dan praktikum).")
-    L.append("- Kehadiran 4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, Ahmadi Yuli Ananta, Yan Watequlis Syaifudin, dan Budi Harijanto dibatasi pada hari mereka berada di kampus menurut jadwal dosen; dosen lain dianggap dapat hadir pada semua hari demo.")
-    for d, js in pengecualian_dipakai.items():
-        L.append("- **Pengecualian:** %s memiliki %d kelas tetapi hanya %d sesi pada hari hadirnya, sehingga %s dijadwalkan pada %s %s atas arahan koordinator (di luar hari hadir menurut jadwal dosen); mohon dikonfirmasi kepada beliau." % (
-            tampil[d], len(peta[d]), len(peta[d]) - len(js), ", ".join(x["kelas"] for x in js), js[0]["hari"], js[0]["sesi"]))
-    L.append("- Yang dicocokkan dengan jadwal dosen hanya **hari** kehadiran. Jam kuliah reguler pada pekan Demo Day diasumsikan digantikan oleh Demo Day.\n")
-
+    L.append("# Jadwal Demo Day PBL\n")
+    L.append("**Rabu 16 Desember – Selasa 22 Desember 2026**\n")
+    L.append("## Ringkasan\n")
+    L.append("| Hari | Sesi Pagi | Sesi Siang |")
+    L.append("|---|---|---|")
+    for hari, tgl, _ in HARI:
+        js = [j for j in jadwal if j["hari"] == hari]
+        if not js:
+            continue
+        def sel(g):
+            return ", ".join(j["kelas"] for j in sorted((x for x in js if x["grup"] == g), key=lambda x: urut_kelas(x["kelas"]))) or "–"
+        L.append("| **%s**<br>%s | %s | %s |" % (hari, tgl.replace(" 2026", ""), sel("Pagi"), sel("Siang")))
+    L.append("")
     for hari, tgl, _ in HARI:
         js = [j for j in jadwal if j["hari"] == hari]
         if not js:
             continue
         L.append("## %s, %s\n" % (hari, tgl))
         for grup in ("Pagi", "Siang"):
-            gs = [j for j in js if j["grup"] == grup]
+            gs = sorted((j for j in js if j["grup"] == grup), key=lambda x: urut_kelas(x["kelas"]))
             if not gs:
                 continue
-            L.append("### Sesi %s (%s)\n" % (grup, gs[0]["jam"]))
-            L.append("| Ruang | Kelas | Dosen yang hadir |")
-            L.append("|---|---|---|")
-            for j in sorted(gs, key=lambda x: x["ruang"]):
-                L.append("| Ruang %d | %s | %s |" % (j["ruang"], j["kelas"], "; ".join(tampil[d] for d in j["dosen"])))
+            L.append("### Sesi %s · %s\n" % (grup, gs[0]["jam"].replace("–", " – ")))
+            L.append("| Kelas | Dosen yang hadir |")
+            L.append("|---|---|")
+            for j in gs:
+                L.append("| **%s** | %s |" % (j["kelas"], "; ".join(pendek(d) for d in j["dosen"])))
             L.append("")
-
-    L.append("## Pemeriksaan Dosen dengan Batasan Hari\n")
-    L.append("| Dosen | Status | Hari di kampus (jadwal dosen) | Kelas dan jadwal demo |")
-    L.append("|---|---|---|---|")
-    urut_hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"]
-    for d, (hari, status, hal) in sorted(HARI_HADIR.items(), key=lambda x: (x[1][1], x[0])):
-        js = sorted(peta.get(d, []), key=lambda x: x["slot"])
-        isi = "; ".join("%s: %s %s%s" % (j["kelas"], j["hari"], j["grup"], " (pengecualian)" if j["hari"] not in hari else "") for j in js) or "(tidak mengampu PBL)"
-        L.append("| %s | %s | %s | %s |" % (tampil.get(d, d.title()), status, ", ".join(h for h in urut_hari if h in hari), isi))
-    L.append("")
-
-    L.append("## Jadwal per Dosen (pemeriksaan tidak ada sesi ganda)\n")
-    L.append("| Dosen | Jumlah sesi | Sesi yang dihadiri |")
-    L.append("|---|---|---|")
-    for d in sorted(peta, key=lambda x: tampil[x]):
-        js = sorted(peta[d], key=lambda x: x["slot"])
-        L.append("| %s | %d | %s |" % (tampil[d], len(js),
-                                      "; ".join("%s %s (%s)" % (j["hari"][:3], j["sesi"], j["kelas"]) for j in js)))
-    L.append("")
-    L.append("**Pemeriksaan otomatis:** %d dosen diperiksa; 0 dosen tercatat pada dua kelas di sesi yang sama; "
-             "seluruh sesi dosen dengan batasan hari jatuh pada hari hadirnya (kecuali pengecualian di atas); "
-             "kelas internasional pada Jumat; %d kelas masing-masing tepat satu sesi.\n" % (len(peta), len(jadwal)))
     with open(os.path.join(OUT, "Jadwal-Demo-Day-PBL.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
+    terakhir = slots[K - 1]
     print("kelas:", len(jadwal), "| sesi:", K, "(terakhir:", terakhir["hari"], terakhir["sesi"] + ")",
           "| ruang paralel minimum:", ruang_min, "| kelas lain di Jumat:", jumat_lain, "| dosen dengan sesi ganda: 0")
 
