@@ -1,0 +1,34 @@
+📢 _Pengumuman PBL — Milestone 3 (Final) dan Demo Day_
+
+Kepada Bapak/Ibu Dosen Pembimbing/Pengampu PBL
+_Jurusan Teknologi Informasi · Politeknik Negeri Malang_
+
+Terima kasih atas bimbingan dan kerja sama Bapak/Ibu selama Milestone 2 🙏
+
+Milestone 3 adalah tahap akhir PBL semester ini. Ringkasnya:
+
+1. _Demo Day:_ Rabu 16 sampai Selasa 22 Desember 2026. Hari, jam, dan bentuk demo tiap kelas ditentukan oleh dosen kelas masing-masing (jadwal sudah ada di folder dokumen PBL). Menurut RPP, demo akhir TI Semester 5 dilakukan langsung (live).
+2. _Dokumen yang dikumpulkan._ Tiap tim mengumpulkan satu paket berisi:
+   • Laporan akhir (Laporan Milestone 2 yang dilengkapi, bukan ditulis ulang)
+   • Buku manual untuk pengguna
+   • Poster (PDF ukuran A2 tegak)
+   • Video promosi (tautan YouTube unlisted)
+   • Slide presentasi (PDF)
+   • Repositori kode dengan tag milestone-3
+   • Penilaian 360 putaran kedua (form terpisah, diisi tiap anggota)
+3. _Batas akhir semua dokumen:_ Jumat 25 Desember 2026, pukul 23.59 WIB. Karena batasnya setelah demo, poster dan video tidak harus siap pada hari demo. Tanggal ini hari libur nasional, form tetap terbuka sampai pukul 23.59.
+4. _Pemeriksaan._ Koordinator hanya memeriksa kelengkapan (Lengkap atau Perlu dilengkapi). Nilai isi dokumen ditentukan oleh dosen tiap mata kuliah sesuai aturannya. Tidak ada yang perlu Bapak/Ibu kirimkan kepada kami.
+5. _Kontribusi anggota tim._ Form Penilaian 360 putaran kedua dibuka Rabu 16 Desember 2026 dan ditutup bersama batas akhir. Rekap per mahasiswa kami kirim kepada Bapak/Ibu sebagai bahan nilai kontribusi individu.
+
+_Form pengumpulan:_ menyusul (TBA), akan diumumkan di grup ini
+_SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
+
+Mohon Bapak/Ibu meneruskan informasi ini kepada mahasiswa di kelas masing-masing, dan mengingatkan mereka membaca SOP Milestone 3 lebih dulu, terutama bagian isi buku manual, poster, dan video.
+
+Jika ada kendala atau pertanyaan, silakan hubungi koordinator PBL.
+
+✨ Selamat menjalani Demo Day. Terima kasih 🙏🚀
+
+Salam,
+*Dian Hanifudin Subhi, S.Kom., M.Kom.*
+Koordinator PBL – Jurusan Teknologi Informasi
