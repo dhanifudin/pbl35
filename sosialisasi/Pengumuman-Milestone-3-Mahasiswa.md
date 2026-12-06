@@ -1,0 +1,42 @@
+📢 _Pengumuman PBL — Milestone 3 (Final) dan Demo Day_
+
+Kepada seluruh mahasiswa PBL
+_Program Studi TI dan SIB · Semester 3 dan 5 · Jurusan Teknologi Informasi, Politeknik Negeri Malang_
+
+Halo, teman-teman 👋 Ini tahap terakhir PBL semester ini. Berikut yang perlu disiapkan.
+
+*1. Demo Day*
+Rabu 16 sampai Selasa 22 Desember 2026. Hari, jam, dan bentuk demo kelas kalian diumumkan oleh dosen kelas masing-masing. Jadwal juga ada di folder dokumen PBL. Untuk TI Semester 5, demo dilakukan langsung (live), bukan lewat video.
+
+*2. Yang dikumpulkan*
+Satu tim mengumpulkan satu paket. Form diisi oleh Ketua Tim.
+• Laporan akhir (PDF): ini Laporan Milestone 2 yang dilengkapi, bukan ditulis ulang. Hapus Lembar Status, lengkapi Bab 3–5 (termasuk 4.6, 5.4, 5.5), tambah logbook Minggu 13–16, dan tulis masukan dari Demo Day di Bab 5.5.
+• Buku manual (PDF): panduan memakai produk untuk pengguna. Isinya: pengantar, cara akses atau pasang aplikasi, peran dan akun uji, alur utama dan tiap fitur utama dengan tangkapan layar, masalah umum, dan kontak tim. Desain bebas.
+• Poster (PDF ukuran A2 tegak, siap cetak): judul dan satu kalimat penjelasan, nama tim dan kelas, masalah, solusi, fitur utama dengan tangkapan layar, teknologi, hasil, kode QR ke video atau aplikasi, dan logo institusi. Mencetak poster tidak wajib.
+• Video promosi: tautan YouTube berstatus unlisted, tanpa batas durasi. Tunjukkan masalah, produk yang sedang dipakai, manfaatnya, serta nama produk dan tim. Pakai hanya musik dan gambar yang boleh dipakai.
+• Slide presentasi (PDF): slide yang dipakai saat demo.
+• Repositori kode: tautan Git dengan tag milestone-3, ada README (cara menjalankan dan akun uji), dan tanpa kata sandi atau kunci API.
+• Penilaian 360 putaran kedua: form terpisah, diisi tiap anggota sendiri. Form dibuka Rabu 16 Desember 2026.
+
+*3. Batas akhir*
+Jumat 25 Desember 2026, pukul 23.59 WIB, untuk semua dokumen. Batasnya setelah demo, jadi poster dan video tidak harus siap pada hari demo. Tanggal ini hari libur nasional, tetapi form tetap terbuka sampai pukul 23.59. Kirim lebih awal supaya aman.
+
+*4. Aturan berkas*
+• Nama berkas: M3_<Kelas>_<NamaTim>_Laporan.pdf, _Manual.pdf, _Poster.pdf, dan _Slide.pdf. Contoh: M3_TI-2A_SIMPAN_Laporan.pdf.
+• Satu berkas paling besar 100 MB. Kalau lebih besar, kompres atau tautkan.
+• Semua tautan harus bisa dibuka tanpa login. Uji dulu di mode incognito.
+• Jangan menampilkan data pribadi pengguna atau mitra tanpa persetujuan, dan jangan menaruh kata sandi di dokumen atau repositori.
+
+*5. Pemeriksaan*
+Koordinator memeriksa kelengkapan paketnya. Nilai isi dokumen ditentukan dosen mata kuliah. Kalau ada yang kurang, kalian diberi tahu secara tertulis dan diberi waktu singkat untuk melengkapinya. Kalau terlambat atau ada kendala, hubungi koordinator sebelum batas akhir.
+
+_Form pengumpulan:_ menyusul (TBA), akan diumumkan di grup ini
+_SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
+
+Baca SOP Milestone 3 dulu, terutama bagian buku manual, poster, dan video, supaya tidak ada yang terlewat.
+
+✨ Selamat menyiapkan Demo Day. Semangat, ya! 🙏🚀
+
+Salam,
+*Dian Hanifudin Subhi, S.Kom., M.Kom.*
+Koordinator PBL – Jurusan Teknologi Informasi
