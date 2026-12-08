@@ -3,22 +3,16 @@
 #show: doc => conf(title: "SOP Pengumpulan Milestone 3 (Final) PBL", doc)
 = SOP Pengumpulan Milestone 3 (Final) PBL
 <sop-pengumpulan-milestone-3-final-pbl>
-SOP ini untuk semua tim #emph[Project-Based Learning] (PBL) Program Studi Teknik Informatika (TI) dan Sistem Informasi Bisnis (SIB), Semester 3 dan Semester 5, Jurusan Teknologi Informasi, Politeknik Negeri Malang, Semester Gasal 2026/2027.
+SOP ini berlaku untuk semua tim PBL Program Studi Teknik Informatika dan Sistem Informasi Bisnis, Semester 3 dan 5, Jurusan Teknologi Informasi, Politeknik Negeri Malang, Semester Gasal 2026/2027.
 
 #horizontalrule
 
 == 1. Tujuan
 <tujuan>
-Milestone 3 adalah tahap terakhir PBL. Di tahap ini ada #strong[Demo Day] pada #strong[Minggu 17];, yaitu #strong[Senin 14 sampai Jumat 18 Desember 2026];. Tim menunjukkan produk jadinya, lalu mengumpulkan semua dokumen akhir.
+Milestone 3 adalah tahap terakhir PBL. SOP ini mengatur dokumen yang harus dikumpulkan, jadwal, dan cara pengumpulannya.
 
-Semua dokumen dikumpulkan #strong[satu kali, paling lambat Jumat 25 Desember 2026, pukul 23.59 WIB];. Tanggal itu hari libur nasional, tetapi form tetap buka sampai pukul 23.59. Batas akhirnya sesudah demo, jadi poster dan video promosi tidak harus sudah jadi saat demo.
-
-Dengan SOP ini, tim tahu:
-
-+ #strong[Dokumen apa saja yang wajib dikumpulkan];, bentuknya, dan nama berkasnya.
-+ Bahwa laporan akhir #strong[tidak ditulis dari awal];. Tim melanjutkan Laporan Milestone 2.
-+ Isi yang harus ada di buku manual, poster, dan video promosi. Tampilannya bebas.
-+ Bahwa koordinator mengatur jalannya PBL dan memeriksa kelengkapan dokumen, tanpa memberi nilai. Dosen mata kuliah memeriksa kontribusi mahasiswanya dan memberi nilai (Bagian 11 dan 15).
+- #strong[Demo Day:] Minggu 17, Senin 14 sampai Jumat 18 Desember 2026.
+- #strong[Batas akhir pengumpulan:] Jumat 25 Desember 2026, pukul 23.59 WIB.
 
 == 2. Prinsip Pelaksanaan
 <prinsip-pelaksanaan>
@@ -76,9 +70,6 @@ SOP ini memakai enam prinsip berikut.
     [Demo Day (Minggu 17)], [#strong[Senin 14 sampai Jumat 18 Desember 2026];. Hari dan sesi tiap kelas ada di Jadwal Demo Day PBL (di folder dokumen PBL). Semua kelas demo secara langsung (#emph[live];)],
     [Form Penilaian 360 putaran kedua dibuka], [Senin 14 Desember 2026. Ditutup bersamaan dengan batas akhir pengumpulan],
     [Batas akhir semua dokumen], [#strong[Jumat 25 Desember 2026, pukul 23.59 WIB];],
-    [Pemeriksaan kelengkapan oleh koordinator], [Sesudah batas akhir. Tim diberi tahu hasilnya secara tertulis],
-    [Pemeriksaan kontribusi oleh dosen], [Sesudah batas akhir, sebelum nilai diberikan],
-    [Nilai dokumen], [Diberikan dosen tiap mata kuliah sesuai aturannya],
   )]
   , kind: table
   )

@@ -1,21 +1,15 @@
 # SOP Pengumpulan Milestone 3 (Final) PBL
 
-SOP ini untuk semua tim *Project-Based Learning* (PBL) Program Studi Teknik Informatika (TI) dan Sistem Informasi Bisnis (SIB), Semester 3 dan Semester 5, Jurusan Teknologi Informasi, Politeknik Negeri Malang, Semester Gasal 2026/2027.
+SOP ini berlaku untuk semua tim PBL Program Studi Teknik Informatika dan Sistem Informasi Bisnis, Semester 3 dan 5, Jurusan Teknologi Informasi, Politeknik Negeri Malang, Semester Gasal 2026/2027.
 
 ---
 
 ## 1. Tujuan
 
-Milestone 3 adalah tahap terakhir PBL. Di tahap ini ada **Demo Day** pada **Minggu 17**, yaitu **Senin 14 sampai Jumat 18 Desember 2026**. Tim menunjukkan produk jadinya, lalu mengumpulkan semua dokumen akhir.
+Milestone 3 adalah tahap terakhir PBL. SOP ini mengatur dokumen yang harus dikumpulkan, jadwal, dan cara pengumpulannya.
 
-Semua dokumen dikumpulkan **satu kali, paling lambat Jumat 25 Desember 2026, pukul 23.59 WIB**. Tanggal itu hari libur nasional, tetapi form tetap buka sampai pukul 23.59. Batas akhirnya sesudah demo, jadi poster dan video promosi tidak harus sudah jadi saat demo.
-
-Dengan SOP ini, tim tahu:
-
-1. **Dokumen apa saja yang wajib dikumpulkan**, bentuknya, dan nama berkasnya.
-2. Bahwa laporan akhir **tidak ditulis dari awal**. Tim melanjutkan Laporan Milestone 2.
-3. Isi yang harus ada di buku manual, poster, dan video promosi. Tampilannya bebas.
-4. Bahwa koordinator mengatur jalannya PBL dan memeriksa kelengkapan dokumen, tanpa memberi nilai. Dosen mata kuliah memeriksa kontribusi mahasiswanya dan memberi nilai (Bagian 11 dan 15).
+- **Demo Day:** Minggu 17, Senin 14 sampai Jumat 18 Desember 2026.
+- **Batas akhir pengumpulan:** Jumat 25 Desember 2026, pukul 23.59 WIB.
 
 ## 2. Prinsip Pelaksanaan
 
@@ -55,9 +49,6 @@ SOP ini memakai enam prinsip berikut.
 | Demo Day (Minggu 17) | **Senin 14 sampai Jumat 18 Desember 2026**. Hari dan sesi tiap kelas ada di Jadwal Demo Day PBL (di folder dokumen PBL). Semua kelas demo secara langsung (*live*) |
 | Form Penilaian 360 putaran kedua dibuka | Senin 14 Desember 2026. Ditutup bersamaan dengan batas akhir pengumpulan |
 | Batas akhir semua dokumen | **Jumat 25 Desember 2026, pukul 23.59 WIB** |
-| Pemeriksaan kelengkapan oleh koordinator | Sesudah batas akhir. Tim diberi tahu hasilnya secara tertulis |
-| Pemeriksaan kontribusi oleh dosen | Sesudah batas akhir, sebelum nilai diberikan |
-| Nilai dokumen | Diberikan dosen tiap mata kuliah sesuai aturannya |
 
 ## 5. Dokumen yang Wajib Dikumpulkan
 
