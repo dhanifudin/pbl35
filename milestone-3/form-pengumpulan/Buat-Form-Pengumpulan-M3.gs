@@ -26,7 +26,7 @@ const KELAS = [
 
 // Daftar periksa SOP Bagian 14, semuanya wajib dicentang.
 const PERNYATAAN = [
-  'Laporan akhir: sampul berjudul "Laporan Akhir", Lembar Status sudah dihapus, Bab 1–5 lengkap (termasuk 4.6, 5.4, dan 5.5), logbook Minggu 13–16 ada, dan lampiran sudah diperbarui.',
+  'Laporan akhir: sampul berjudul "Laporan Akhir", Lembar Status sudah dihapus, Bab 1–5 lengkap (termasuk 4.6, 5.4, dan 5.5), logbook Minggu 13–17 ada, dan lampiran sudah diperbarui.',
   'Semester 5: QA akhir ada di Bab 4. TI Semester 5: evaluasi akhir model ML ada di Lampiran F. (Untuk tim yang tidak terkait, centang juga.)',
   'Buku manual memuat semua bagian pada SOP Bagian 7 dan membahas semua fitur utama.',
   'Poster berukuran A2 tegak, PDF siap cetak, dan memuat semua isi wajib pada SOP Bagian 8.',

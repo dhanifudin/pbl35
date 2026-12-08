@@ -10,7 +10,7 @@ Senin 14 sampai Jumat 18 Desember 2026. Hari dan sesi kelas kalian ada di Jadwal
 
 *2. Yang dikumpulkan*
 Satu tim mengumpulkan satu paket. Form diisi oleh Ketua Tim.
-• Laporan akhir (PDF): ini Laporan Milestone 2 yang dilengkapi, bukan ditulis ulang. Hapus Lembar Status, lengkapi Bab 3–5 (termasuk 4.6, 5.4, 5.5), tambah logbook Minggu 13–16, dan tulis masukan dari Demo Day di Bab 5.5.
+• Laporan akhir (PDF): ini Laporan Milestone 2 yang dilengkapi, bukan ditulis ulang. Hapus Lembar Status, lengkapi Bab 3–5 (termasuk 4.6, 5.4, 5.5), tambah logbook Minggu 13–17, dan tulis masukan dari Demo Day di Bab 5.5.
 • Buku manual (PDF): panduan memakai produk untuk pengguna. Isinya: pengantar, cara akses atau pasang aplikasi, peran dan akun uji, alur utama dan tiap fitur utama dengan tangkapan layar, masalah umum, dan kontak tim. Desain bebas.
 • Poster (PDF ukuran A2 tegak, siap cetak): judul dan satu kalimat penjelasan, nama tim dan kelas, masalah, solusi, fitur utama dengan tangkapan layar, teknologi, hasil, kode QR ke video atau aplikasi, dan logo institusi. Mencetak poster tidak wajib.
 • Video promosi: tautan YouTube berstatus unlisted, tanpa batas durasi. Tunjukkan masalah, produk yang sedang dipakai, manfaatnya, serta nama produk dan tim. Pakai hanya musik dan gambar yang boleh dipakai.
