@@ -18,6 +18,8 @@ Satu tim mengumpulkan satu paket. Form diisi oleh Ketua Tim.
 • Repositori kode: tautan Git dengan tag milestone-3, ada README (cara menjalankan dan akun uji), dan tanpa kata sandi atau kunci API.
 • Penilaian 360 putaran kedua: form terpisah, diisi tiap anggota sendiri. Form dibuka Senin 14 Desember 2026.
 
+*Wajib diisi juga: survei pelaksanaan PBL.* Setiap mahasiswa mengisi sendiri, satu kali, mulai Senin 14 Desember 2026 sampai batas akhir. Survei ini untuk memperbaiki cara PBL dijalankan, tidak memengaruhi nilai. Tautannya menyusul di grup.
+
 *3. Batas akhir*
 Jumat 25 Desember 2026, pukul 23.59 WIB, untuk semua dokumen. Batasnya setelah demo, jadi poster dan video tidak harus siap pada hari demo. Tanggal ini hari libur nasional, tetapi form tetap terbuka sampai pukul 23.59. Kirim lebih awal supaya aman.
 

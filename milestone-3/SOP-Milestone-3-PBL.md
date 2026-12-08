@@ -48,6 +48,7 @@ SOP ini memakai enam prinsip berikut.
 |---|---|
 | Demo Day (Minggu 17) | **Senin 14 sampai Jumat 18 Desember 2026**. Hari dan sesi tiap kelas ada di Jadwal Demo Day PBL (di folder dokumen PBL). Semua kelas demo secara langsung (*live*) |
 | Form Penilaian 360 putaran kedua dibuka | Senin 14 Desember 2026. Ditutup bersamaan dengan batas akhir pengumpulan |
+| Survei pelaksanaan PBL dibuka | Senin 14 Desember 2026. Ditutup bersamaan dengan batas akhir pengumpulan |
 | Batas akhir semua dokumen | **Jumat 25 Desember 2026, pukul 23.59 WIB** |
 
 ## 5. Dokumen yang Wajib Dikumpulkan
@@ -65,6 +66,8 @@ Setiap tim mengumpulkan tujuh hal berikut. Nama berkas PDF mengikuti pola `M3_<K
 | 7 | Penilaian 360 putaran kedua | Form terpisah, diisi tiap anggota | Tautan diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL |
 
 Contoh nama berkas: `M3_TI-2A_SIMPAN_Laporan.pdf`. Nomor 1 sampai 4 diunggah ke form. Nomor 5 dan 6 ditulis sebagai tautan. Nomor 7 diisi sendiri oleh tiap anggota.
+
+**Survei pelaksanaan PBL juga wajib diisi** oleh setiap mahasiswa, satu kali, secara pribadi. Survei ini untuk menilai dan memperbaiki cara PBL dijalankan, bukan untuk menilai mahasiswa. Survei tidak ikut dihitung dalam pemeriksaan kelengkapan dan tidak memengaruhi nilai. Tautannya diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL. Koordinator mengingatkan mahasiswa yang belum mengisi.
 
 Laporan QA akhir (Semester 5) dan laporan evaluasi model ML (TI Semester 5) **tidak** dibuat sebagai berkas terpisah. Keduanya masuk ke laporan akhir: QA di Bab 4, evaluasi model di Lampiran F.
 
@@ -194,7 +197,7 @@ Tabel kontribusi di Bab 5.2 tetap diisi tim, dengan bukti yang bisa diperiksa.
 2. **Buat buku manual, poster, dan video** sesuai Bagian 7 sampai 9.
 3. **Siapkan repositori dan slide** (Bagian 10). Pastikan *tag* `milestone-3` sudah dibuat.
 4. **Ikuti demo** pada hari dan sesi kelas di Jadwal Demo Day PBL (14–18 Desember 2026). Catat masukannya, tulis di Bab 5.5, lalu perbaiki laporan, kode, atau dokumen lain bila perlu.
-5. **Isi Penilaian 360 putaran kedua.** Setiap anggota mengisi sendiri (Bagian 11).
+5. **Isi Penilaian 360 putaran kedua dan survei pelaksanaan PBL.** Setiap anggota mengisi keduanya sendiri (Bagian 5 dan 11).
 6. **Coba semua tautan** di mode *incognito* (jendela penyamaran, tanpa login): video, repositori, dan alamat aplikasi.
 7. **Periksa kelengkapan** memakai daftar di Bagian 14.
 8. **Simpan dokumen sebagai PDF** dengan nama sesuai Bagian 5. Tiap berkas paling besar 100 MB.
@@ -210,6 +213,7 @@ Tabel kontribusi di Bab 5.2 tetap diisi tim, dengan bukti yang bisa diperiksa.
 - [ ] Slide presentasi dalam satu PDF.
 - [ ] Repositori punya *tag* `milestone-3` dan `README`, dan tidak berisi rahasia.
 - [ ] Semua anggota sudah mengisi Penilaian 360 putaran kedua.
+- [ ] Semua anggota sudah mengisi survei pelaksanaan PBL (wajib, tetapi tidak dihitung dalam kelengkapan).
 - [ ] Semua tautan sudah dicoba di mode *incognito*.
 - [ ] Nama berkas sesuai Bagian 5 dan tiap berkas paling besar 100 MB.
 
