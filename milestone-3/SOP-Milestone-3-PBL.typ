@@ -9,7 +9,7 @@ SOP ini berlaku untuk semua tim #emph[Project-Based Learning] (PBL) Program Stud
 
 == 1. Tujuan
 <tujuan>
-Milestone 3 (CP-4, titik pemeriksaan terakhir) adalah #strong[Demo Day] pada #strong[Minggu 16];, yaitu #strong[Rabu 16 sampai Selasa 22 Desember 2026];. Pada saat itu tim menunjukkan produk final dan mengumpulkan semua dokumen akhir PBL.
+Milestone 3 (CP-4, titik pemeriksaan terakhir) adalah #strong[Demo Day] pada #strong[Minggu 16];, yaitu #strong[Senin 14 sampai Jumat 18 Desember 2026];. Pada saat itu tim menunjukkan produk final dan mengumpulkan semua dokumen akhir PBL.
 
 Semua dokumen dikumpulkan #strong[satu kali, paling lambat Jumat 25 Desember 2026, pukul 23.59 WIB];. Tanggal ini jatuh pada hari libur nasional, jadi form tetap terbuka sampai pukul 23.59. Karena batas akhirnya setelah demo, poster dan video promosi adalah dokumen yang dikumpulkan, bukan bahan yang harus siap pada jadwal demo.
 
@@ -70,8 +70,8 @@ SOP ini dibuat agar:
     align: (auto,auto,),
     table.header([Kegiatan], [Waktu],),
     table.hline(),
-    [Demo Day], [#strong[Rabu 16 sampai Selasa 22 Desember 2026];. Hari, jam, dan bentuk demo ditentukan dosen tiap kelas (jadwal ada di folder dokumen PBL)],
-    [Form Penilaian 360 putaran kedua dibuka], [Rabu 16 Desember 2026 (usulan koordinator), ditutup bersama batas akhir pengumpulan],
+    [Demo Day], [#strong[Senin 14 sampai Jumat 18 Desember 2026];. Hari dan sesi tiap kelas mengikuti Jadwal Demo Day PBL (di folder dokumen PBL). Bentuk demo ditentukan dosen kelas],
+    [Form Penilaian 360 putaran kedua dibuka], [Senin 14 Desember 2026, ditutup bersama batas akhir pengumpulan],
     [Batas akhir semua dokumen], [#strong[Jumat 25 Desember 2026, pukul 23.59 WIB];],
     [Pemeriksaan kelengkapan oleh koordinator], [Setelah batas akhir. Hasilnya diberi tahu ke tim secara tertulis],
     [Nilai dokumen], [Ditentukan dosen tiap mata kuliah sesuai aturan mata kuliahnya],
@@ -81,7 +81,7 @@ SOP ini dibuat agar:
 
 == 5. Dokumen yang Wajib Dikumpulkan
 <dokumen-yang-wajib-dikumpulkan>
-Setiap tim mengumpulkan tujuh hal berikut.
+Setiap tim mengumpulkan tujuh hal berikut. Nama berkas PDF memakai pola `M3_<Kelas>_<NamaTim>_<Jenis>.pdf`; di tabel, bagian `M3_<Kelas>_<NamaTim>` disingkat menjadi `M3_…`.
 
 #figure(
   align(left)[#table(
@@ -89,13 +89,13 @@ Setiap tim mengumpulkan tujuh hal berikut.
     align: (auto,auto,auto,auto,),
     table.header([No], [Dokumen], [Bentuk], [Nama berkas atau tautan],),
     table.hline(),
-    [1], [Laporan akhir], [PDF, satu berkas], [`M3_<Kelas>_<NamaTim>_Laporan.pdf`],
-    [2], [Buku manual], [PDF, satu berkas], [`M3_<Kelas>_<NamaTim>_Manual.pdf`],
-    [3], [Poster], [PDF ukuran A2 tegak, siap cetak], [`M3_<Kelas>_<NamaTim>_Poster.pdf`],
-    [4], [Slide presentasi], [PDF, satu berkas], [`M3_<Kelas>_<NamaTim>_Slide.pdf`],
+    [1], [Laporan akhir], [PDF, satu berkas], [`M3_…_Laporan.pdf`],
+    [2], [Buku manual], [PDF, satu berkas], [`M3_…_Manual.pdf`],
+    [3], [Poster], [PDF ukuran A2 tegak, siap cetak], [`M3_…_Poster.pdf`],
+    [4], [Slide presentasi], [PDF, satu berkas], [`M3_…_Slide.pdf`],
     [5], [Repositori kode], [Tautan Git dengan #emph[tag] `milestone-3`], [Tautan di form],
     [6], [Video promosi], [Tautan YouTube #emph[unlisted];], [Tautan di form],
-    [7], [Penilaian 360 putaran kedua], [Form terpisah, diisi tiap anggota], [Tautan form dari koordinator],
+    [7], [Penilaian 360 putaran kedua], [Form terpisah, diisi tiap anggota], [Tautan diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL],
   )]
   , kind: table
   )
@@ -130,7 +130,7 @@ Untuk #strong[Semester 5];, QA akhir ditulis di Bab 4 (rencana uji, kasus uji ya
 
 Aturan di Template Laporan Milestone 2 tetap berlaku: setiap tabel, gambar, dan potongan kode diberi nomor dan dirujuk di teks, dan tautan eksternal memenuhi aturan di SOP Milestone 2 Bagian 13.
 
-#strong[Demo.] Semua kelas membawakan demo menurut jadwal dan bentuk yang ditentukan dosen kelas (SOP Milestone 2 Bagian 10.6). Menurut RPP, demo akhir TI Semester 5 dilakukan langsung (#emph[live];), bukan lewat video.
+#strong[Demo.] Semua kelas membawakan demo pada hari dan sesi menurut Jadwal Demo Day PBL, dengan bentuk yang ditentukan dosen kelas. Menurut RPP, demo akhir TI Semester 5 dilakukan langsung (#emph[live];), bukan lewat video.
 
 == 7. Buku Manual
 <buku-manual>
@@ -218,7 +218,7 @@ Kontribusi tiap anggota diperiksa lagi lewat form Penilaian 360 putaran kedua. A
 - Hasilnya rahasia. Hanya koordinator dan dosen kelas yang melihatnya, dan tidak ditulis di laporan.
 - Koordinator mengirim rekap per mahasiswa kepada dosen sebagai bahan nilai kontribusi individu.
 
-Form dibuka Rabu 16 Desember 2026 (usulan koordinator) dan ditutup bersama batas akhir. Tabel kontribusi di Bab 5.2 tetap diisi tim dengan bukti yang bisa dicek.
+Form dibuka Senin 14 Desember 2026 dan ditutup bersama batas akhir. Tautannya diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL. Tabel kontribusi di Bab 5.2 tetap diisi tim dengan bukti yang bisa dicek.
 
 == 12. Pilihan dan Kondisi Tim
 <pilihan-dan-kondisi-tim>
@@ -228,7 +228,7 @@ Form dibuka Rabu 16 Desember 2026 (usulan koordinator) dan ditutup bersama batas
     align: (auto,auto,),
     table.header([Hal], [Ketentuan],),
     table.hline(),
-    [Bentuk demo], [Ditentukan dosen tiap kelas (SOP Milestone 2 Bagian 10.6). TI Semester 5 melakukan demo langsung],
+    [Bentuk demo], [Ditentukan dosen tiap kelas; hari dan sesi mengikuti Jadwal Demo Day PBL. TI Semester 5 melakukan demo langsung],
     [Aplikasi tidak bisa dijalankan di kelas], [Bicarakan dengan dosen kelas sebelum jadwal demo. Bukti jalan aplikasi tetap ada di buku manual dan video],
     [Anggota tidak aktif atau keluar], [Catat di tabel kontribusi dengan buktinya, dan hubungi koordinator sebelum batas akhir],
     [Berkas lebih dari 100 MB], [Kompres, atau tautkan sesuai SOP Milestone 2 Bagian 13 dan tulis tautannya di catatan form],
@@ -242,12 +242,12 @@ Form dibuka Rabu 16 Desember 2026 (usulan koordinator) dan ditutup bersama batas
 + #strong[Lengkapi laporan.] Ubah Laporan Milestone 2 menjadi laporan akhir (Bagian 6).
 + #strong[Susun buku manual, poster, dan video] sesuai Bagian 7 sampai 9.
 + #strong[Siapkan repositori dan slide] (Bagian 10). Pastikan #emph[tag] `milestone-3` sudah dibuat.
++ #strong[Ikuti demo] pada hari dan sesi kelas menurut Jadwal Demo Day PBL (14--18 Desember 2026). Catat masukan dari Demo Day, tulis di Bab 5.5, lalu perbarui laporan, repositori, dan dokumen lain bila perlu.
 + #strong[Isi Penilaian 360 putaran kedua.] Setiap anggota mengisinya sendiri (Bagian 11).
 + #strong[Uji semua tautan] di mode #emph[incognito];, termasuk tautan video, repositori, dan alamat aplikasi.
 + #strong[Periksa kelengkapan] memakai daftar di Bagian 14.
 + #strong[Ekspor dokumen menjadi PDF] dengan nama sesuai Bagian 5. Satu berkas tidak lebih dari 100 MB.
-+ #strong[Unggah lewat Google Form Milestone 3] (tautannya akan diumumkan koordinator, TBA). Ketua Tim mengunggah empat PDF dan menulis tautan repositori dan video.
-+ #strong[Ikuti demo] sesuai jadwal kelas. Bila demo sudah berlangsung, masukan dari Demo Day ditulis di Bab 5.5 sebelum laporan diunggah.
++ #strong[Unggah lewat Google Form Milestone 3] paling lambat Jumat 25 Desember 2026, pukul 23.59 WIB. Tautannya diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL. Ketua Tim mengunggah empat PDF dan menulis tautan repositori dan video.
 
 == 14. Daftar Periksa Kelengkapan
 <daftar-periksa-kelengkapan>
@@ -273,7 +273,7 @@ Form dibuka Rabu 16 Desember 2026 (usulan koordinator) dan ditutup bersama batas
     table.header([Hasil pemeriksaan], [Arti], [Tindak lanjut],),
     table.hline(),
     [#strong[Lengkap];], [Semua dokumen wajib ada dan bisa dibuka], [Dokumen diteruskan ke dosen untuk dinilai],
-    [#strong[Perlu dilengkapi];], [Ada dokumen yang belum ada, tidak bisa dibuka, atau tidak sesuai format], [Tim melengkapinya paling lambat 3 hari setelah pemberitahuan tertulis (usulan koordinator)],
+    [#strong[Perlu dilengkapi];], [Ada dokumen yang belum ada, tidak bisa dibuka, atau tidak sesuai format], [Tim melengkapinya paling lambat 3 hari setelah pemberitahuan tertulis],
   )]
   , kind: table
   )

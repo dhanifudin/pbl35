@@ -6,7 +6,7 @@ SOP ini berlaku untuk semua tim *Project-Based Learning* (PBL) Program Studi Tek
 
 ## 1. Tujuan
 
-Milestone 3 (CP-4, titik pemeriksaan terakhir) adalah **Demo Day** pada **Minggu 16**, yaitu **Rabu 16 sampai Selasa 22 Desember 2026**. Pada saat itu tim menunjukkan produk final dan mengumpulkan semua dokumen akhir PBL.
+Milestone 3 (CP-4, titik pemeriksaan terakhir) adalah **Demo Day** pada **Minggu 16**, yaitu **Senin 14 sampai Jumat 18 Desember 2026**. Pada saat itu tim menunjukkan produk final dan mengumpulkan semua dokumen akhir PBL.
 
 Semua dokumen dikumpulkan **satu kali, paling lambat Jumat 25 Desember 2026, pukul 23.59 WIB**. Tanggal ini jatuh pada hari libur nasional, jadi form tetap terbuka sampai pukul 23.59. Karena batas akhirnya setelah demo, poster dan video promosi adalah dokumen yang dikumpulkan, bukan bahan yang harus siap pada jadwal demo.
 
@@ -49,25 +49,25 @@ SOP ini dibuat agar:
 
 | Kegiatan | Waktu |
 |---|---|
-| Demo Day | **Rabu 16 sampai Selasa 22 Desember 2026**. Hari, jam, dan bentuk demo ditentukan dosen tiap kelas (jadwal ada di folder dokumen PBL) |
-| Form Penilaian 360 putaran kedua dibuka | Rabu 16 Desember 2026 (usulan koordinator), ditutup bersama batas akhir pengumpulan |
+| Demo Day | **Senin 14 sampai Jumat 18 Desember 2026**. Hari dan sesi tiap kelas mengikuti Jadwal Demo Day PBL (di folder dokumen PBL). Bentuk demo ditentukan dosen kelas |
+| Form Penilaian 360 putaran kedua dibuka | Senin 14 Desember 2026, ditutup bersama batas akhir pengumpulan |
 | Batas akhir semua dokumen | **Jumat 25 Desember 2026, pukul 23.59 WIB** |
 | Pemeriksaan kelengkapan oleh koordinator | Setelah batas akhir. Hasilnya diberi tahu ke tim secara tertulis |
 | Nilai dokumen | Ditentukan dosen tiap mata kuliah sesuai aturan mata kuliahnya |
 
 ## 5. Dokumen yang Wajib Dikumpulkan
 
-Setiap tim mengumpulkan tujuh hal berikut.
+Setiap tim mengumpulkan tujuh hal berikut. Nama berkas PDF memakai pola `M3_<Kelas>_<NamaTim>_<Jenis>.pdf`; di tabel, bagian `M3_<Kelas>_<NamaTim>` disingkat menjadi `M3_…`.
 
 | No | Dokumen | Bentuk | Nama berkas atau tautan |
 |---|---|---|---|
-| 1 | Laporan akhir | PDF, satu berkas | `M3_<Kelas>_<NamaTim>_Laporan.pdf` |
-| 2 | Buku manual | PDF, satu berkas | `M3_<Kelas>_<NamaTim>_Manual.pdf` |
-| 3 | Poster | PDF ukuran A2 tegak, siap cetak | `M3_<Kelas>_<NamaTim>_Poster.pdf` |
-| 4 | Slide presentasi | PDF, satu berkas | `M3_<Kelas>_<NamaTim>_Slide.pdf` |
+| 1 | Laporan akhir | PDF, satu berkas | `M3_…_Laporan.pdf` |
+| 2 | Buku manual | PDF, satu berkas | `M3_…_Manual.pdf` |
+| 3 | Poster | PDF ukuran A2 tegak, siap cetak | `M3_…_Poster.pdf` |
+| 4 | Slide presentasi | PDF, satu berkas | `M3_…_Slide.pdf` |
 | 5 | Repositori kode | Tautan Git dengan *tag* `milestone-3` | Tautan di form |
 | 6 | Video promosi | Tautan YouTube *unlisted* | Tautan di form |
-| 7 | Penilaian 360 putaran kedua | Form terpisah, diisi tiap anggota | Tautan form dari koordinator |
+| 7 | Penilaian 360 putaran kedua | Form terpisah, diisi tiap anggota | Tautan diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL |
 
 Contoh nama berkas: `M3_TI-2A_SIMPAN_Laporan.pdf`. Nomor 1 sampai 4 diunggah ke form, nomor 5 dan 6 ditulis sebagai tautan, dan nomor 7 diisi tiap anggota di form terpisah.
 
@@ -92,7 +92,7 @@ Untuk **Semester 5**, QA akhir ditulis di Bab 4 (rencana uji, kasus uji yang dij
 
 Aturan di Template Laporan Milestone 2 tetap berlaku: setiap tabel, gambar, dan potongan kode diberi nomor dan dirujuk di teks, dan tautan eksternal memenuhi aturan di SOP Milestone 2 Bagian 13.
 
-**Demo.** Semua kelas membawakan demo menurut jadwal dan bentuk yang ditentukan dosen kelas (SOP Milestone 2 Bagian 10.6). Menurut RPP, demo akhir TI Semester 5 dilakukan langsung (*live*), bukan lewat video.
+**Demo.** Semua kelas membawakan demo pada hari dan sesi menurut Jadwal Demo Day PBL, dengan bentuk yang ditentukan dosen kelas. Menurut RPP, demo akhir TI Semester 5 dilakukan langsung (*live*), bukan lewat video.
 
 ## 7. Buku Manual
 
@@ -173,13 +173,13 @@ Kontribusi tiap anggota diperiksa lagi lewat form Penilaian 360 putaran kedua. A
 - Hasilnya rahasia. Hanya koordinator dan dosen kelas yang melihatnya, dan tidak ditulis di laporan.
 - Koordinator mengirim rekap per mahasiswa kepada dosen sebagai bahan nilai kontribusi individu.
 
-Form dibuka Rabu 16 Desember 2026 (usulan koordinator) dan ditutup bersama batas akhir. Tabel kontribusi di Bab 5.2 tetap diisi tim dengan bukti yang bisa dicek.
+Form dibuka Senin 14 Desember 2026 dan ditutup bersama batas akhir. Tautannya diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL. Tabel kontribusi di Bab 5.2 tetap diisi tim dengan bukti yang bisa dicek.
 
 ## 12. Pilihan dan Kondisi Tim
 
 | Hal | Ketentuan |
 |---|---|
-| Bentuk demo | Ditentukan dosen tiap kelas (SOP Milestone 2 Bagian 10.6). TI Semester 5 melakukan demo langsung |
+| Bentuk demo | Ditentukan dosen tiap kelas; hari dan sesi mengikuti Jadwal Demo Day PBL. TI Semester 5 melakukan demo langsung |
 | Aplikasi tidak bisa dijalankan di kelas | Bicarakan dengan dosen kelas sebelum jadwal demo. Bukti jalan aplikasi tetap ada di buku manual dan video |
 | Anggota tidak aktif atau keluar | Catat di tabel kontribusi dengan buktinya, dan hubungi koordinator sebelum batas akhir |
 | Berkas lebih dari 100 MB | Kompres, atau tautkan sesuai SOP Milestone 2 Bagian 13 dan tulis tautannya di catatan form |
@@ -190,12 +190,12 @@ Form dibuka Rabu 16 Desember 2026 (usulan koordinator) dan ditutup bersama batas
 1. **Lengkapi laporan.** Ubah Laporan Milestone 2 menjadi laporan akhir (Bagian 6).
 2. **Susun buku manual, poster, dan video** sesuai Bagian 7 sampai 9.
 3. **Siapkan repositori dan slide** (Bagian 10). Pastikan *tag* `milestone-3` sudah dibuat.
-4. **Isi Penilaian 360 putaran kedua.** Setiap anggota mengisinya sendiri (Bagian 11).
-5. **Uji semua tautan** di mode *incognito*, termasuk tautan video, repositori, dan alamat aplikasi.
-6. **Periksa kelengkapan** memakai daftar di Bagian 14.
-7. **Ekspor dokumen menjadi PDF** dengan nama sesuai Bagian 5. Satu berkas tidak lebih dari 100 MB.
-8. **Unggah lewat Google Form Milestone 3** (tautannya akan diumumkan koordinator, TBA). Ketua Tim mengunggah empat PDF dan menulis tautan repositori dan video.
-9. **Ikuti demo** sesuai jadwal kelas. Bila demo sudah berlangsung, masukan dari Demo Day ditulis di Bab 5.5 sebelum laporan diunggah.
+4. **Ikuti demo** pada hari dan sesi kelas menurut Jadwal Demo Day PBL (14–18 Desember 2026). Catat masukan dari Demo Day, tulis di Bab 5.5, lalu perbarui laporan, repositori, dan dokumen lain bila perlu.
+5. **Isi Penilaian 360 putaran kedua.** Setiap anggota mengisinya sendiri (Bagian 11).
+6. **Uji semua tautan** di mode *incognito*, termasuk tautan video, repositori, dan alamat aplikasi.
+7. **Periksa kelengkapan** memakai daftar di Bagian 14.
+8. **Ekspor dokumen menjadi PDF** dengan nama sesuai Bagian 5. Satu berkas tidak lebih dari 100 MB.
+9. **Unggah lewat Google Form Milestone 3** paling lambat Jumat 25 Desember 2026, pukul 23.59 WIB. Tautannya diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL. Ketua Tim mengunggah empat PDF dan menulis tautan repositori dan video.
 
 ## 14. Daftar Periksa Kelengkapan
 
@@ -217,7 +217,7 @@ Form dibuka Rabu 16 Desember 2026 (usulan koordinator) dan ditutup bersama batas
 | Hasil pemeriksaan | Arti | Tindak lanjut |
 |---|---|---|
 | **Lengkap** | Semua dokumen wajib ada dan bisa dibuka | Dokumen diteruskan ke dosen untuk dinilai |
-| **Perlu dilengkapi** | Ada dokumen yang belum ada, tidak bisa dibuka, atau tidak sesuai format | Tim melengkapinya paling lambat 3 hari setelah pemberitahuan tertulis (usulan koordinator) |
+| **Perlu dilengkapi** | Ada dokumen yang belum ada, tidak bisa dibuka, atau tidak sesuai format | Tim melengkapinya paling lambat 3 hari setelah pemberitahuan tertulis |
 
 **Dosen yang menilai isi.** Dosen tiap mata kuliah menilai dokumen sesuai aturan mata kuliahnya, dan menyampaikan porsi nilai serta kriterianya kepada kelas. SOP ini tidak menetapkan rubrik bersama untuk buku manual, poster, dan video. Bagian laporan yang dinilai tiap mata kuliah mengikuti tabel di SOP Milestone 2 Bagian 6.
 

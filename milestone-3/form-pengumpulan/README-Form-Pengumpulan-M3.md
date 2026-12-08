@@ -19,7 +19,7 @@ Berkas `Buat-Form-Pengumpulan-M3.gs` membuat Google Form pengumpulan dokumen akh
    Untuk keempatnya: jenis berkas yang diizinkan hanya PDF, jumlah maksimum 1 berkas, ukuran maksimum **100 MB** (pilihan ukuran di Google Forms: 1 MB, 10 MB, 100 MB, 1 GB, 10 GB). Seret keempatnya ke posisi tepat di bawah judul bagian "Berkas", sebelum "Pernyataan kelengkapan".
 5. Buka tab Tanggapan, hubungkan ke Google Sheets, dan simpan lembar tanggapan.
 6. Kirim satu tanggapan uji, pastikan keempat PDF dan kedua tautan bisa dibuka, lalu hapus tanggapan uji.
-7. Bagikan hanya tautan peserta. Hanya koordinator PBL yang punya akses edit. Tulis tautan form di pengumuman dan di SOP Milestone 3 (Bagian 13, langkah 8).
+7. Bagikan hanya tautan peserta. Hanya koordinator PBL yang punya akses edit. Umumkan tautan peserta di grup WhatsApp PBL (isi tautan pada `sosialisasi/Pengumuman-Form-Milestone-3.md`) dan taruh di folder dokumen PBL. SOP tidak perlu diubah.
 
 ## Isi form
 
@@ -42,4 +42,4 @@ Setelah batas akhir, periksa tiap tanggapan (SOP Bagian 15): ketujuh hal di SOP 
 - [ ] Empat pertanyaan unggah berkas sudah ditambahkan: wajib, hanya PDF, 1 berkas, 100 MB.
 - [ ] Tanggapan uji terkirim, berkasnya terbaca, lalu tanggapan uji dihapus.
 - [ ] Lembar tanggapan terhubung dan hanya koordinator yang punya akses.
-- [ ] Tautan peserta ada di pengumuman dan di SOP Milestone 3.
+- [ ] Tautan peserta ada di pengumuman grup WhatsApp dan di folder dokumen PBL.

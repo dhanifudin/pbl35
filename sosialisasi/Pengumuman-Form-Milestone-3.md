@@ -21,7 +21,7 @@ Cara mengisi:
 5. Centang semua pernyataan kelengkapan, lalu kirim. Jawaban masih bisa diubah lewat tautan "Edit jawaban" sampai batas akhir.
 
 Yang perlu diingat:
-• Form ini hanya untuk paket tim. *Penilaian 360 putaran kedua diisi tiap anggota lewat form terpisah* (dibuka Rabu 16 Desember 2026).
+• Form ini hanya untuk paket tim. *Penilaian 360 putaran kedua diisi tiap anggota lewat form terpisah* (dibuka Senin 14 Desember 2026).
 • Berkas lebih dari 100 MB: kompres, atau tulis tautannya di kolom catatan form.
 • Setelah batas akhir, koordinator memeriksa kelengkapan. Kalau ada yang kurang, tim diberi tahu secara tertulis dan diberi waktu singkat untuk melengkapinya.
 • Kalau ada kendala atau akan terlambat, hubungi koordinator *sebelum* batas akhir.
