@@ -15,7 +15,7 @@ Dengan SOP ini, tim tahu:
 1. **Dokumen apa saja yang wajib dikumpulkan**, bentuknya, dan nama berkasnya.
 2. Bahwa laporan akhir **tidak ditulis dari awal**. Tim melanjutkan Laporan Milestone 2.
 3. Isi yang harus ada di buku manual, poster, dan video promosi. Tampilannya bebas.
-4. Bahwa koordinator hanya memeriksa kelengkapan dokumen. Nilai diberikan oleh dosen mata kuliah (Bagian 15).
+4. Bahwa koordinator mengatur jalannya PBL dan memeriksa kelengkapan dokumen, tanpa memberi nilai. Dosen mata kuliah memeriksa kontribusi mahasiswanya dan memberi nilai (Bagian 11 dan 15).
 
 ## 2. Prinsip Pelaksanaan
 
@@ -26,13 +26,14 @@ SOP ini memakai enam prinsip berikut.
 | Satu kali pengumpulan | Semua dokumen dikumpulkan bersamaan melalui satu Google Form (Bagian 5 dan 13) |
 | Melanjutkan laporan sebelumnya | Laporan akhir dibuat dengan melengkapi Laporan Milestone 2, bukan menulis dari awal (Bagian 6) |
 | Desain bebas | Tim menentukan sendiri desain laporan, buku manual, poster, dan video. Yang diperiksa adalah kelengkapan dan isi wajibnya (Bagian 6 sampai 9) |
-| Pembagian peran yang jelas | Koordinator memeriksa kelengkapan dokumen, dan dosen menilai isinya (Bagian 15) |
-| Kontribusi setiap anggota terlihat | Kontribusi dilihat dari Penilaian 360 putaran kedua, logbook, dan tabel kontribusi di laporan (Bagian 11) |
+| Pembagian peran yang jelas | Koordinator mengatur jalannya PBL dan tidak memberi nilai. Dosen memeriksa kontribusi mahasiswanya dan menilai hasil kerja (Bagian 11 dan 15) |
+| Kontribusi setiap anggota terlihat | Dosen tiap mata kuliah memeriksanya dari Penilaian 360 putaran kedua, logbook, dan tabel kontribusi di laporan (Bagian 11) |
 | Mengutamakan pengguna | Buku manual, poster, dan video dibuat agar mudah dipahami pengguna atau mitra, bukan ditujukan kepada dosen (Bagian 7 sampai 9) |
 
 ## 3. Siapa yang Mengikuti SOP Ini
 
 - Semua tim PBL TI dan SIB, Semester 3 dan Semester 5, di semua kelas.
+- **Aturan dan langkah di SOP ini berlaku sama untuk semua kelas.** Dosen tidak membuat mekanisme sendiri yang berbeda untuk kelasnya: dokumen yang dikumpulkan, batas akhir, cara mengumpulkan, demo langsung, dan Penilaian 360 sama untuk semua. Yang berbeda hanya isi yang memang bergantung pada mata kuliah, yaitu QA akhir (Semester 5), evaluasi model ML (TI Semester 5), dan catatan kueri (Semester 3).
 - Satu tim mengumpulkan **satu set dokumen**. Ketua Tim yang mengisi form.
 - Aturan isi laporan di SOP Milestone 2 dan Template Laporan Milestone 2 tetap dipakai. SOP ini hanya menambah hal baru di tahap akhir.
 - Dosen tidak perlu membuat atau mengirim dokumen apa pun. Dosen menilai sesuai aturan mata kuliahnya.
@@ -51,10 +52,11 @@ SOP ini memakai enam prinsip berikut.
 
 | Kegiatan | Waktu |
 |---|---|
-| Demo Day (Minggu 17) | **Senin 14 sampai Jumat 18 Desember 2026**. Hari dan sesi tiap kelas ada di Jadwal Demo Day PBL (di folder dokumen PBL). Cara demonya ditentukan dosen kelas |
+| Demo Day (Minggu 17) | **Senin 14 sampai Jumat 18 Desember 2026**. Hari dan sesi tiap kelas ada di Jadwal Demo Day PBL (di folder dokumen PBL). Semua kelas demo secara langsung (*live*) |
 | Form Penilaian 360 putaran kedua dibuka | Senin 14 Desember 2026. Ditutup bersamaan dengan batas akhir pengumpulan |
 | Batas akhir semua dokumen | **Jumat 25 Desember 2026, pukul 23.59 WIB** |
 | Pemeriksaan kelengkapan oleh koordinator | Sesudah batas akhir. Tim diberi tahu hasilnya secara tertulis |
+| Pemeriksaan kontribusi oleh dosen | Sesudah batas akhir, sebelum nilai diberikan |
 | Nilai dokumen | Diberikan dosen tiap mata kuliah sesuai aturannya |
 
 ## 5. Dokumen yang Wajib Dikumpulkan
@@ -94,7 +96,7 @@ Untuk **Semester 5**, QA akhir ditulis di Bab 4: rencana uji, kasus uji yang dij
 
 Aturan di Template Laporan Milestone 2 tetap dipakai. Setiap tabel, gambar, dan potongan kode diberi nomor dan disebut di teks. Tautan ke luar mengikuti aturan di SOP Milestone 2 Bagian 13.
 
-**Demo.** Setiap kelas demo pada hari dan sesi di Jadwal Demo Day PBL. Cara demonya ditentukan dosen kelas. Khusus TI Semester 5, RPP mewajibkan demo langsung (*live*), bukan lewat video.
+**Demo.** Setiap kelas demo pada hari dan sesi di Jadwal Demo Day PBL. **Semua kelas wajib demo secara langsung** (*live*): aplikasi dijalankan dan ditunjukkan saat sesi demo, bukan diganti dengan video.
 
 ## 7. Buku Manual
 
@@ -164,25 +166,33 @@ Video promosi mengenalkan produk kepada calon pengguna dengan cara yang menarik.
 2. Semua kode sumber, **tanpa** rahasia seperti kata sandi, kunci API, atau berkas `.env`.
 3. Akses yang bisa dibuka oleh dosen kelas dan koordinator.
 
-**Slide presentasi.** Kumpulkan slide yang dipakai saat demo dalam satu PDF. Isinya mengikuti arahan dosen kelas.
+**Slide presentasi.** Kumpulkan slide yang dipakai saat demo dalam satu PDF. Isinya sesuai yang dipresentasikan saat demo.
 
 ## 11. Penilaian 360 Putaran Kedua
 
-Kerja tiap anggota diperiksa sekali lagi lewat form Penilaian 360. Aturannya sama dengan SOP Milestone 2 Bagian 9.3:
+Kontribusi tiap anggota diperiksa sekali lagi lewat form Penilaian 360. **Cara mengisinya** sama dengan SOP Milestone 2 Bagian 9.3:
 
 - Tiap anggota mengisi sendiri, satu kali, dengan akun Polinema.
 - Anggota menilai diri sendiri dan tiap teman setim pada empat hal, lalu membagi 100 poin kontribusi.
-- Hasilnya rahasia. Hanya koordinator dan dosen kelas yang melihatnya. Hasilnya tidak ditulis di laporan.
-- Koordinator mengirim rekap tiap mahasiswa kepada dosen sebagai bahan nilai kontribusi masing-masing.
 
-Form dibuka Senin 14 Desember 2026 dan ditutup bersamaan dengan batas akhir. Tautannya diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL. Tabel kontribusi di Bab 5.2 tetap diisi tim, dengan bukti yang bisa diperiksa.
+Form dibuka Senin 14 Desember 2026 dan ditutup bersamaan dengan batas akhir. Tautannya diumumkan koordinator di grup WhatsApp PBL dan folder dokumen PBL.
+
+**Yang memeriksa adalah dosen**, bukan koordinator. Aturan pemeriksaan di bawah ini dipakai untuk Milestone 3:
+
+- Koordinator hanya mengelola form dan meneruskan hasilnya kepada dosen PBL di kelas itu. Koordinator tidak menilai.
+- Hasilnya rahasia. Yang memakainya hanya dosen PBL kelas itu. Hasilnya tidak ditulis di laporan.
+- **Setiap dosen mata kuliah memeriksa kontribusi mahasiswanya sendiri.** Dosen membandingkan rata-rata poin dari teman setim (tanpa penilaian diri sendiri) dengan perkiraan kontribusi di Bab 5.2, logbook, dan riwayat repositori.
+- Jika selisih untuk seorang anggota lebih dari 15 poin, dosen meminta tim menjelaskan sebabnya.
+- Dosen yang memutuskan apakah nilai kontribusi anggota perlu disesuaikan.
+
+Tabel kontribusi di Bab 5.2 tetap diisi tim, dengan bukti yang bisa diperiksa.
 
 ## 12. Pilihan dan Kondisi Tim
 
 | Keadaan | Yang berlaku |
 |---|---|
-| Cara demo | Ditentukan dosen tiap kelas. Hari dan sesinya sesuai Jadwal Demo Day PBL. TI Semester 5 harus demo langsung |
-| Aplikasi tidak bisa jalan di kelas | Bicarakan dengan dosen kelas sebelum jadwal demo. Bukti aplikasi berjalan tetap ada di buku manual dan video |
+| Cara demo | Semua kelas wajib demo secara langsung (*live*), pada hari dan sesi sesuai Jadwal Demo Day PBL. Video tidak menggantikan demo |
+| Aplikasi tidak bisa jalan di kelas | Bicarakan dengan dosen kelas **sebelum** jadwal demo, supaya ada jalan keluar, misalnya menjalankannya dari laptop tim. Demo tetap dilakukan secara langsung |
 | Ada anggota tidak aktif atau keluar | Catat di tabel kontribusi beserta buktinya, dan hubungi koordinator sebelum batas akhir |
 | Berkas lebih dari 100 MB | Perkecil ukurannya, atau kirim tautannya sesuai SOP Milestone 2 Bagian 13 dan tulis tautan itu di kolom catatan form |
 | Terlambat mengumpulkan | Hubungi koordinator **sebelum** batas akhir. Terlambat tanpa kabar diproses sesuai aturan mata kuliah |
@@ -214,14 +224,14 @@ Form dibuka Senin 14 Desember 2026 dan ditutup bersamaan dengan batas akhir. Tau
 
 ## 15. Pemeriksaan Kelengkapan dan Penilaian
 
-**Koordinator hanya memeriksa kelengkapan.** Koordinator memastikan ketujuh hal di Bagian 5 ada, bentuknya benar, dan bisa dibuka. Koordinator tidak menilai bagus tidaknya isi.
+**Koordinator hanya memeriksa kelengkapan.** Koordinator memastikan ketujuh hal di Bagian 5 ada, bentuknya benar, dan bisa dibuka. Koordinator tidak menilai bagus tidaknya isi dan tidak memberi nilai.
 
 | Hasil pemeriksaan | Arti | Yang dilakukan |
 |---|---|---|
 | **Lengkap** | Semua dokumen wajib ada dan bisa dibuka | Dokumen diteruskan ke dosen untuk dinilai |
 | **Perlu dilengkapi** | Ada dokumen yang belum ada, tidak bisa dibuka, atau bentuknya salah | Tim melengkapinya paling lambat 3 hari setelah diberi tahu secara tertulis |
 
-**Dosen yang menilai isinya.** Dosen tiap mata kuliah menilai sesuai aturan mata kuliahnya, dan memberi tahu kelas berapa porsi nilainya serta apa saja yang dinilai. SOP ini tidak membuat rubrik bersama untuk buku manual, poster, dan video. Bagian laporan yang dinilai tiap mata kuliah mengikuti tabel di SOP Milestone 2 Bagian 6.
+**Dosen yang menilai isinya dan memeriksa kontribusi tiap anggota** (Bagian 11). Dosen tiap mata kuliah menilai sesuai aturan mata kuliahnya, dan memberi tahu kelas berapa porsi nilainya serta apa saja yang dinilai. SOP ini tidak membuat rubrik bersama untuk buku manual, poster, dan video. Bagian laporan yang dinilai tiap mata kuliah mengikuti tabel di SOP Milestone 2 Bagian 6.
 
 ## 16. Etika Akademik, Hak Cipta, dan Privasi
 

@@ -7,7 +7,7 @@ Terima kasih atas bimbingan dan kerja sama Bapak/Ibu selama Milestone 2 🙏
 
 Milestone 3 adalah tahap akhir PBL semester ini. Ringkasnya:
 
-1. _Demo Day:_ Senin 14 sampai Jumat 18 Desember 2026. Hari dan sesi tiap kelas mengikuti Jadwal Demo Day PBL di folder dokumen PBL. Bentuk demo ditentukan oleh dosen kelas masing-masing. Menurut RPP, demo akhir TI Semester 5 dilakukan langsung (live).
+1. _Demo Day:_ Senin 14 sampai Jumat 18 Desember 2026. Hari dan sesi tiap kelas mengikuti Jadwal Demo Day PBL di folder dokumen PBL. Semua kelas wajib demo secara langsung (live), bukan diganti video.
 2. _Dokumen yang dikumpulkan._ Tiap tim mengumpulkan satu paket berisi:
    • Laporan akhir (Laporan Milestone 2 yang dilengkapi, bukan ditulis ulang)
    • Buku manual untuk pengguna
@@ -18,7 +18,7 @@ Milestone 3 adalah tahap akhir PBL semester ini. Ringkasnya:
    • Penilaian 360 putaran kedua (form terpisah, diisi tiap anggota)
 3. _Batas akhir semua dokumen:_ Jumat 25 Desember 2026, pukul 23.59 WIB. Karena batasnya setelah demo, poster dan video tidak harus siap pada hari demo. Tanggal ini hari libur nasional, form tetap terbuka sampai pukul 23.59.
 4. _Pemeriksaan._ Koordinator hanya memeriksa kelengkapan (Lengkap atau Perlu dilengkapi). Nilai isi dokumen ditentukan oleh dosen tiap mata kuliah sesuai aturannya. Tidak ada yang perlu Bapak/Ibu kirimkan kepada kami.
-5. _Kontribusi anggota tim._ Form Penilaian 360 putaran kedua dibuka Senin 14 Desember 2026 dan ditutup bersama batas akhir. Rekap per mahasiswa kami kirim kepada Bapak/Ibu sebagai bahan nilai kontribusi individu.
+5. _Kontribusi anggota tim._ Form Penilaian 360 putaran kedua dibuka Senin 14 Desember 2026 dan ditutup bersama batas akhir. Hasilnya kami teruskan kepada Bapak/Ibu. Mohon Bapak/Ibu memeriksa kontribusi mahasiswa di mata kuliah masing-masing: bandingkan poin dari teman setim dengan Bab 5.2, logbook, dan repositori; bila selisihnya lebih dari 15 poin, mintalah penjelasan tim. Koordinator tidak memberi nilai.
 
 _Form pengumpulan:_ menyusul (TBA), akan diumumkan di grup ini
 _SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing

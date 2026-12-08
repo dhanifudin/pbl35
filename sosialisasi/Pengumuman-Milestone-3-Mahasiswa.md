@@ -6,7 +6,7 @@ _Program Studi TI dan SIB · Semester 3 dan 5 · Jurusan Teknologi Informasi, Po
 Halo, teman-teman 👋 Ini tahap terakhir PBL semester ini. Berikut yang perlu disiapkan.
 
 *1. Demo Day*
-Senin 14 sampai Jumat 18 Desember 2026. Hari dan sesi kelas kalian ada di Jadwal Demo Day PBL (folder dokumen PBL). Bentuk demo ditentukan dosen kelas masing-masing. Untuk TI Semester 5, demo dilakukan langsung (live), bukan lewat video.
+Senin 14 sampai Jumat 18 Desember 2026. Hari dan sesi kelas kalian ada di Jadwal Demo Day PBL (folder dokumen PBL). Semua kelas wajib demo secara langsung (live): aplikasi dijalankan saat sesi demo, tidak boleh diganti video.
 
 *2. Yang dikumpulkan*
 Satu tim mengumpulkan satu paket. Form diisi oleh Ketua Tim.
