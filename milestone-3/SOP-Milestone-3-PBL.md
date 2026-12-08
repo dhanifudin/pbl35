@@ -86,8 +86,6 @@ Laporan akhir adalah **Laporan Milestone 2 yang dilengkapi**. Tim tidak menulis 
 | Tambah logbook Minggu 13–17 | Di Lampiran B |
 | Perbarui lampiran | Tangkapan layar (A), dokumen rujukan (C), dokumen tambahan dosen (D), daftar tautan (E), catatan model ML (F, TI Semester 5), catatan kueri (G, Semester 3), dan pernyataan pemakaian AI (H) |
 
-Untuk **Semester 5**, QA akhir ditulis di Bab 4: rencana uji, kasus uji yang dijalankan, dan daftar bug. Untuk **TI Semester 5**, evaluasi akhir model ML ditulis di Lampiran F. Tulis satu kali saja, lalu sebut di bab yang membutuhkan.
-
 Aturan di Template Laporan Milestone 2 tetap dipakai. Setiap tabel, gambar, dan potongan kode diberi nomor dan disebut di teks. Tautan ke luar mengikuti aturan di SOP Milestone 2 Bagian 13.
 
 **Demo.** Setiap kelas demo pada hari dan sesi di Jadwal Demo Day PBL. **Semua kelas wajib demo secara langsung** (*live*): aplikasi dijalankan dan ditunjukkan saat sesi demo, bukan diganti dengan video.

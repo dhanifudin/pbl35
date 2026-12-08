@@ -124,8 +124,6 @@ Laporan akhir adalah #strong[Laporan Milestone 2 yang dilengkapi];. Tim tidak me
   , kind: table
   )
 
-Untuk #strong[Semester 5];, QA akhir ditulis di Bab 4: rencana uji, kasus uji yang dijalankan, dan daftar bug. Untuk #strong[TI Semester 5];, evaluasi akhir model ML ditulis di Lampiran F. Tulis satu kali saja, lalu sebut di bab yang membutuhkan.
-
 Aturan di Template Laporan Milestone 2 tetap dipakai. Setiap tabel, gambar, dan potongan kode diberi nomor dan disebut di teks. Tautan ke luar mengikuti aturan di SOP Milestone 2 Bagian 13.
 
 #strong[Demo.] Setiap kelas demo pada hari dan sesi di Jadwal Demo Day PBL. #strong[Semua kelas wajib demo secara langsung] (#emph[live];): aplikasi dijalankan dan ditunjukkan saat sesi demo, bukan diganti dengan video.
