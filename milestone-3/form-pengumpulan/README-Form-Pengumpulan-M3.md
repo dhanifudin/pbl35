@@ -33,10 +33,6 @@ Berkas `Buat-Form-Pengumpulan-M3.gs` membuat Google Form pengumpulan dokumen akh
 - Pertanyaan unggah berkas mewajibkan peserta masuk dengan akun Google. Atur juga pembatasan ke akun Polinema di Pengaturan form.
 - Form tidak ditutup otomatis. Setelah batas akhir, matikan "Menerima tanggapan" di tab Tanggapan. Tanggal 25 Desember adalah hari libur nasional, jadi form tetap terbuka sampai pukul 23.59. Untuk tim yang menghubungi koordinator sebelum batas akhir, aktifkan kembali sementara atau terima berkasnya lewat jalur lain, sesuai aturan mata kuliah.
 
-## Pemeriksaan kelengkapan oleh koordinator
-
-Setelah batas akhir, periksa tiap tanggapan (SOP Bagian 15): ketujuh hal di SOP Bagian 5 ada, berformat benar, dan bisa dibuka. Beri hasil **Lengkap** atau **Perlu dilengkapi** secara tertulis. Penilaian 360 putaran kedua diperiksa di lembar tanggapan form terpisah.
-
 ## Daftar periksa sebelum membagikan
 
 - [ ] Empat pertanyaan unggah berkas sudah ditambahkan: wajib, hanya PDF, 1 berkas, 100 MB.

@@ -20,7 +20,7 @@ SOP ini memakai enam prinsip berikut.
 | Satu kali pengumpulan | Semua dokumen dikumpulkan bersamaan melalui satu Google Form (Bagian 5 dan 13) |
 | Melanjutkan laporan sebelumnya | Laporan akhir dibuat dengan melengkapi Laporan Milestone 2, bukan menulis dari awal (Bagian 6) |
 | Desain bebas | Tim menentukan sendiri desain laporan, buku manual, poster, dan video. Yang diperiksa adalah kelengkapan dan isi wajibnya (Bagian 6 sampai 9) |
-| Pembagian peran yang jelas | Koordinator mengatur jalannya PBL dan tidak memberi nilai. Dosen memeriksa kontribusi mahasiswanya dan menilai hasil kerja (Bagian 11 dan 15) |
+| Pembagian peran yang jelas | Koordinator mengatur jalannya PBL dan tidak memberi nilai. Dosen memeriksa kontribusi mahasiswanya dan menilai hasil kerja (Bagian 11) |
 | Kontribusi setiap anggota terlihat | Dosen tiap mata kuliah memeriksanya dari Penilaian 360 putaran kedua, logbook, dan tabel kontribusi di laporan (Bagian 11) |
 | Mengutamakan pengguna | Buku manual, poster, dan video dibuat agar mudah dipahami pengguna atau mitra, bukan ditujukan kepada dosen (Bagian 7 sampai 9) |
 
@@ -215,25 +215,14 @@ Tabel kontribusi di Bab 5.2 tetap diisi tim, dengan bukti yang bisa diperiksa.
 - [ ] Semua tautan sudah dicoba di mode *incognito*.
 - [ ] Nama berkas sesuai Bagian 5 dan tiap berkas paling besar 100 MB.
 
-## 15. Pemeriksaan Kelengkapan dan Penilaian
-
-**Koordinator hanya memeriksa kelengkapan.** Koordinator memastikan ketujuh hal di Bagian 5 ada, bentuknya benar, dan bisa dibuka. Koordinator tidak menilai bagus tidaknya isi dan tidak memberi nilai.
-
-| Hasil pemeriksaan | Arti | Yang dilakukan |
-|---|---|---|
-| **Lengkap** | Semua dokumen wajib ada dan bisa dibuka | Dokumen diteruskan ke dosen untuk dinilai |
-| **Perlu dilengkapi** | Ada dokumen yang belum ada, tidak bisa dibuka, atau bentuknya salah | Tim melengkapinya paling lambat 3 hari setelah diberi tahu secara tertulis |
-
-**Dosen yang menilai isinya dan memeriksa kontribusi tiap anggota** (Bagian 11). Dosen tiap mata kuliah menilai sesuai aturan mata kuliahnya, dan memberi tahu kelas berapa porsi nilainya serta apa saja yang dinilai. SOP ini tidak membuat rubrik bersama untuk buku manual, poster, dan video. Bagian laporan yang dinilai tiap mata kuliah mengikuti tabel di SOP Milestone 2 Bagian 6.
-
-## 16. Etika Akademik, Hak Cipta, dan Privasi
+## 15. Etika Akademik, Hak Cipta, dan Privasi
 
 - Aturan keaslian karya dan pemakaian AI mengikuti RPP PBL. AI boleh dipakai sebagai alat bantu. Semua anggota harus paham dan bisa menjelaskan hasilnya. Pemakaian AI ditulis di Lampiran H laporan.
 - Musik, gambar, huruf, dan potongan video di poster, video, dan buku manual harus yang boleh dipakai. Sebut sumbernya bila perlu.
 - Jangan tampilkan data pribadi pengguna atau mitra (nama, nomor telepon, email, foto) tanpa izin mereka. Pakai data contoh, atau ganti data aslinya dengan data palsu.
 - Kata sandi, kunci API, dan rahasia lain tidak boleh ada di buku manual, poster, video, laporan, atau repositori.
 
-## 17. Kontak
+## 16. Kontak
 
 Koordinator PBL: Dian Hanifudin Subhi, S.Kom., M.Kom. (dhanifudin@polinema.ac.id)
 
