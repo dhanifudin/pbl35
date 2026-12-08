@@ -12,7 +12,7 @@ Masukan:
 - HARI_HADIR: hari kehadiran dosen tertentu yang dibaca dari docs/jadwal-per-dosen.pdf
   (4 Dosen LB, Usman Nurhasan, Luqman Affandi, Rudy Ariyanto, Ahmadi Yuli Ananta, Yan Watequlis Syaifudin, dan Budi Harijanto).
   Dosen lain dianggap dapat hadir pada semua hari demo.
-- PENGECUALIAN: izin khusus dari koordinator di luar hari hadir (Usman Nurhasan: satu sesi pada Senin).
+- PENGECUALIAN: izin khusus dari koordinator di luar hari hadir (saat ini tidak ada).
 - KELAS_INTERNASIONAL: kelas dengan jumlah grup paling sedikit; dijadwalkan pada hari Jumat.
 
 Keluaran (di folder skrip ini):
@@ -20,7 +20,7 @@ Keluaran (di folder skrip ini):
 - jadwal-demo-day.csv     : satu baris per kelas.
 
 Aturan keras: satu sesi per kelas; seluruh dosen PBL kelas itu wajib hadir; satu dosen paling banyak satu
-kelas per sesi (tidak ada sesi ganda); Rabu dimulai setelah makan siang (sesi Siang); kelas internasional
+kelas per sesi (tidak ada sesi ganda); Senin dan Selasa hanya sesi Siang; kelas internasional
 pada hari Jumat. Prioritas (dioptimalkan berurutan): hari Jumat dikosongkan dari kelas lain sejauh
 memungkinkan, lalu jadwal diselesaikan secepat mungkin, lalu ruang paralel paling sedikit.
 """
@@ -44,15 +44,15 @@ for i, a in enumerate(sys.argv):
     if a == "--ruang":
         RUANG_MAKS = int(sys.argv[i + 1])
 
-# Hanya dua sesi per hari. Rabu dimulai setelah makan siang. Jumat pagi selesai sebelum salat Jumat.
+# Hanya dua sesi per hari. Senin dan Selasa hanya siang. Jumat pagi selesai sebelum salat Jumat.
 SESI_JAM = {"Pagi": "08:00–11:30", "Siang": "13:00–16:30"}
 SESI_JAM_JUMAT = {"Pagi": "07:30–11:15", "Siang": "13:00–16:30"}
 HARI = [
-    ("Rabu", "16 Desember 2026", ["Siang"]),
+    ("Senin", "14 Desember 2026", ["Siang"]),
+    ("Selasa", "15 Desember 2026", ["Siang"]),
+    ("Rabu", "16 Desember 2026", ["Pagi", "Siang"]),
     ("Kamis", "17 Desember 2026", ["Pagi", "Siang"]),
     ("Jumat", "18 Desember 2026", ["Pagi", "Siang"]),
-    ("Senin", "21 Desember 2026", ["Pagi", "Siang"]),
-    ("Selasa", "22 Desember 2026", ["Pagi", "Siang"]),
 ]
 
 # Hari dosen berada di kampus menurut docs/jadwal-per-dosen.pdf (Semester Ganjil TA 2026/2027).
@@ -71,9 +71,8 @@ HARI_HADIR = {
 }
 
 # Izin khusus koordinator: dosen -> (hari di luar jadwal hadir, jumlah sesi maksimal pada hari itu).
-# Usman Nurhasan punya 6 kelas tetapi hanya 5 sesi pada hari hadirnya (Rabu siang, Kamis pagi dan siang,
-# Jumat pagi dan siang), sehingga satu sesi dijadwalkan pada hari Senin atas arahan koordinator.
-PENGECUALIAN = {"usman nurhasan": ("Senin", 1)}
+# Saat ini tidak ada izin khusus: semua dosen dijadwalkan pada hari hadirnya.
+PENGECUALIAN = {}
 
 # Kelas dengan jumlah grup paling sedikit (kelas internasional): dijadwalkan pada hari Jumat.
 KELAS_INTERNASIONAL = ["TI-2I", "TI-3I"]
@@ -248,7 +247,7 @@ def main():
                 assert d in PENGECUALIAN and all(x["hari"] == PENGECUALIAN[d][0] for x in luar) \
                     and len(luar) <= PENGECUALIAN[d][1], "Hari tidak cocok: " + d
                 pengecualian_dipakai[d] = luar
-    assert all(j["grup"] == "Siang" for j in jadwal if j["hari"] == "Rabu"), "Rabu hanya sesi siang"
+    assert all(j["grup"] == "Siang" for j in jadwal if j["hari"] in ("Senin", "Selasa")), "Senin dan Selasa hanya sesi siang"
     assert all(j["hari"] == "Jumat" for j in jadwal if j["kelas"] in KELAS_INTERNASIONAL), "Kelas internasional pada Jumat"
     paralel = max(len(v) for v in per_slot.values())
 
@@ -269,7 +268,7 @@ def main():
 
     L = []
     L.append("# Jadwal Demo Day PBL\n")
-    L.append("**Rabu 16 Desember – Selasa 22 Desember 2026**\n")
+    L.append("**Senin 14 Desember – Jumat 18 Desember 2026**\n")
     L.append("## Ringkasan\n")
     L.append("| Hari | Sesi Pagi | Sesi Siang |")
     L.append("|---|---|---|")
