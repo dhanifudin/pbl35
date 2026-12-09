@@ -32,8 +32,9 @@ const PERNYATAAN = [
   'Poster berukuran A2 tegak, PDF siap cetak, dan memuat semua isi wajib pada SOP Bagian 8.',
   'Video promosi sudah diunggah ke YouTube berstatus unlisted, bisa dibuka tanpa login, dan memuat isi wajib pada SOP Bagian 9.',
   'Slide presentasi dikumpulkan dalam satu PDF.',
-  'Repositori memiliki tag milestone-3 dan README, tidak memuat rahasia (kata sandi, kunci API, berkas .env), dan bisa dibuka oleh dosen kelas dan koordinator.',
+  'Repositori memiliki tag milestone-3 dan README, tidak memuat rahasia (kata sandi, kunci API, berkas .env), dan bisa dibuka oleh dosen kelas Anda.',
   'Semua anggota sudah mengisi Penilaian 360 putaran kedua.',
+  'Semua anggota sudah mengisi survei pelaksanaan PBL (wajib, di luar tujuh dokumen).',
   'Semua tautan sudah diuji di mode incognito. Nama berkas sesuai SOP Bagian 5 dan tiap berkas tidak lebih dari 100 MB.',
 ];
 
@@ -44,7 +45,7 @@ function buatFormPengumpulanM3() {
     'Form ini digunakan untuk mengumpulkan dokumen akhir PBL (Milestone 3, Demo Day).\n\n' +
     '• Satu tim mengumpulkan satu paket. Form diisi oleh Ketua Tim.\n' +
     '• Batas akhir pengumpulan: ' + BATAS_AKHIR + '. Tanggal ini hari libur nasional, form tetap terbuka sampai pukul 23.59.\n' +
-    '• Yang dikumpulkan: laporan akhir, buku manual, poster (A2 tegak), dan slide presentasi dalam bentuk PDF; tautan repositori kode dan tautan video promosi (YouTube unlisted). Penilaian 360 putaran kedua diisi tiap anggota lewat form terpisah.\n' +
+    '• Yang dikumpulkan: laporan akhir, buku manual, poster (A2 tegak), dan slide presentasi dalam bentuk PDF; tautan repositori kode dan tautan video promosi (YouTube unlisted). Penilaian 360 putaran kedua dan survei pelaksanaan PBL diisi tiap anggota lewat form terpisah.\n' +
     '• Aturan lengkap ada di SOP Milestone 3, di folder berikut: ' + LINK_INFORMASI + '\n' +
     '• Nama berkas: M3_<Kelas>_<NamaTim>_Laporan.pdf, _Manual.pdf, _Poster.pdf, dan _Slide.pdf.'
   );

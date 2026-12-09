@@ -1,6 +1,6 @@
 # Form Pengumpulan Milestone 3 (Final)
 
-Berkas `Buat-Form-Pengumpulan-M3.gs` membuat Google Form pengumpulan dokumen akhir PBL secara otomatis, sesuai `../SOP-Milestone-3-PBL.md` (Bagian 5, 13, dan 14). Batas akhir pengumpulan: **Jumat 25 Desember 2026, pukul 23.59 WIB**. Penilaian 360 putaran kedua memakai form terpisah (lihat `../../milestone-2/penilaian-360/`).
+Berkas `Buat-Form-Pengumpulan-M3.gs` membuat Google Form pengumpulan dokumen akhir PBL secara otomatis, sesuai `../SOP-Milestone-3-PBL.md` (Bagian 5, 13, dan 14). Batas akhir pengumpulan: **Jumat 25 Desember 2026, pukul 23.59 WIB**. Penilaian 360 putaran kedua memakai form terpisah (lihat `../penilaian-360/`).
 
 ## Langkah
 
@@ -25,7 +25,7 @@ Berkas `Buat-Form-Pengumpulan-M3.gs` membuat Google Form pengumpulan dokumen akh
 
 - **Identitas tim:** Program Studi, Tingkat dan Semester, Kelas (32 kelas), Nama Tim, Judul Produk, Nama dan NIM Ketua Tim (NIM 12 digit).
 - **Tautan:** repositori kode (Git, dengan tag `milestone-3`) dan video promosi (hanya tautan YouTube).
-- **Berkas:** empat PDF (ditambahkan manual), lalu pernyataan kelengkapan (sembilan butir, semuanya wajib dicentang) dan catatan tambahan.
+- **Berkas:** empat PDF (ditambahkan manual), lalu pernyataan kelengkapan (sepuluh butir, semuanya wajib dicentang) dan catatan tambahan.
 
 ## Pengaturan yang dipakai
 
