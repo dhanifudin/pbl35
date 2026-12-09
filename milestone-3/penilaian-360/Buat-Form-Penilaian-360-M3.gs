@@ -8,7 +8,7 @@
  * proyek sampai Milestone 3 (tim 4-6 orang) untuk memberi kredit dan memvalidasi kontribusi.
  * Rekap membandingkan hasil dengan putaran 1 (Rekap Milestone 2) bila REKAP_PUTARAN_1_ID diisi.
  * Setiap anggota menilai seluruh rekan DAN dirinya sendiri (360 derajat). Tidak ada pembatasan
- * privasi penilai: koordinator dan dosen dapat melihat siapa menilai siapa.
+ * privasi penilai: dosen PBL kelas dapat melihat siapa menilai siapa.
  *
  * Form ini TIDAK memakai daftar tim. Pengisi memilih kelas, mengetik nama tim, lalu
  * mengisi anggota satu per satu (termasuk dirinya sendiri) dengan mengetik nama.
@@ -45,9 +45,9 @@ const KELAS = [
 const ALIAS_TIM = {};
 const ALIAS_NAMA = {};
 
-// Diri sendiri dihitung sama dengan satu penilai lain. Ubah bila koordinator ingin
-// bobot lain (0 = penilaian diri tidak masuk Skor 360 dan Poin 360).
-const BOBOT_DIRI = 1;
+// SOP Milestone 3 Bagian 11: penilaian diri sendiri tidak dihitung dalam rata-rata poin dari teman setim.
+// Penilaian diri tetap dikumpulkan dan dibandingkan (kolom Poin diri dan penanda selisih).
+const BOBOT_DIRI = 0;
 
 const AMBANG = {
   menonjol: 1.5,    // poin rekan > 1,5 x bagian adil (100/N)
@@ -79,7 +79,8 @@ function buatFormPenilaian360() {
     'Nilailah seluruh perjalanan proyek, dengan perhatian khusus pada pekerjaan Minggu 13 sampai 17: fitur akhir, laporan akhir, buku manual, poster, video promosi, demo, dan perbaikan setelah Demo Day. ' +
     'Anda mengisi anggota tim satu per satu, termasuk diri Anda sendiri (penilaian 360 derajat). ' +
     'Isi sendiri, jujur, dan jangan berdiskusi dengan rekan satu tim. Tulis juga pekerjaan konkret tiap orang beserta buktinya.\n\n' +
-    'Hasil dilihat koordinator PBL dan dosen pengampu, termasuk siapa memberi penilaian apa. Rekan satu tim tidak melihat hasilnya.\n\n' +
+    'Jawaban Anda rahasia. Hanya dosen PBL kelas Anda yang memakainya, dan tidak ditulis di laporan. Rekan satu tim tidak melihat hasilnya. ' +
+    'Penilaian untuk diri Anda sendiri tidak dihitung dalam rata-rata poin dari teman setim.\n\n' +
     'Estimasi waktu sekitar 10 sampai 15 menit untuk tim 6 orang. Batas akhir: ' + BATAS_AKHIR + '. ' +
     'Jawaban dapat diubah sampai batas akhir lewat tautan "Edit jawaban".'
   );
@@ -89,7 +90,7 @@ function buatFormPenilaian360() {
   form.setShowLinkToRespondAgain(false);
   form.setProgressBar(true);
   form.setConfirmationMessage(
-    'Terima kasih. Penilaian 360 putaran kedua Anda sudah tercatat dan dilihat koordinator PBL serta dosen pengampu. ' +
+    'Terima kasih. Penilaian 360 putaran kedua Anda sudah tercatat. Jawaban Anda rahasia dan hanya dipakai dosen PBL kelas Anda. ' +
     'Jawaban dapat diubah sampai batas akhir lewat tautan "Edit jawaban".'
   );
   try { form.setRequireLogin(true); } catch (e) { /* hanya tersedia di akun Workspace */ }

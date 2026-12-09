@@ -44,7 +44,7 @@ function buatFormPengumpulanM3() {
   form.setDescription(
     'Form ini digunakan untuk mengumpulkan dokumen akhir PBL (Milestone 3, Demo Day).\n\n' +
     '• Satu tim mengumpulkan satu paket. Form diisi oleh Ketua Tim.\n' +
-    '• Batas akhir pengumpulan: ' + BATAS_AKHIR + '. Tanggal ini hari libur nasional, form tetap terbuka sampai pukul 23.59.\n' +
+    '• Batas akhir pengumpulan: ' + BATAS_AKHIR + '.\n' +
     '• Yang dikumpulkan: laporan akhir, buku manual, poster (A2 tegak), dan slide presentasi dalam bentuk PDF; tautan repositori kode dan tautan video promosi (YouTube unlisted). Penilaian 360 putaran kedua dan survei pelaksanaan PBL diisi tiap anggota lewat form terpisah.\n' +
     '• Aturan lengkap ada di SOP Milestone 3, di folder berikut: ' + LINK_INFORMASI + '\n' +
     '• Nama berkas: M3_<Kelas>_<NamaTim>_Laporan.pdf, _Manual.pdf, _Poster.pdf, dan _Slide.pdf.'
@@ -54,7 +54,7 @@ function buatFormPengumpulanM3() {
   form.setShowLinkToRespondAgain(false);
   form.setProgressBar(true);
   form.setConfirmationMessage(
-    'Terima kasih. Paket Milestone 3 tim telah diterima. Koordinator akan memeriksa kelengkapannya dan memberi tahu hasilnya secara tertulis. Jawaban dapat diubah sampai batas akhir lewat tautan "Edit jawaban".'
+    'Terima kasih. Paket Milestone 3 tim telah diterima. Jawaban dapat diubah sampai batas akhir lewat tautan "Edit jawaban".'
   );
   try { form.setRequireLogin(true); } catch (e) { /* hanya tersedia di akun Workspace */ }
 

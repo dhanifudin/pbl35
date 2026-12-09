@@ -30,6 +30,8 @@ Tab **Rekap Mahasiswa** mendapat empat kolom setelah Poin 360:
 | Poin rekan putaran 1 | Rerata poin dari rekan di putaran 1 |
 | Skor 360 putaran 1 | Skor 360 (skala 1–5) di putaran 1 |
 
+**Penilaian diri tidak dihitung.** Sesuai SOP Bagian 11, `BOBOT_DIRI` bernilai 0: Skor 360 dan Poin 360 hanya dari teman setim. Penilaian diri tetap tampil di kolom Nilai diri dan Poin diri untuk dibandingkan. Rekap Milestone 2 menghitung penilaian diri (bobot 1), jadi perbandingan dengan putaran 1 hanya petunjuk kasar.
+
 Pencocokan dengan putaran 1: tim dicocokkan per kelas lewat nama tim (sama atau mirip). Bila nama tim berubah, tim dicocokkan lewat anggota yang sama (minimal separuh anggota). Nama anggota dicocokkan dengan aturan yang sama seperti pengenalan nama di Rekap. Ambang ada pada `AMBANG.perubahan`.
 
 Penanda baru (juga ada di tab Penanda):
