@@ -1,9 +1,8 @@
-#let horizontalrule = line(start: (25%, 0%), end: (75%, 0%), stroke: 0.5pt + rgb("#c3d8cf"))
-#import "../milestone-2/style.typ": *
-#show: doc => conf(title: "SOP Pengumpulan Milestone 3 (Final) PBL", doc)
+#import "style.typ": *
+#show: doc => conf(title: "SOP Pengumpulan Milestone 3 (Final) PBL", lang: "id", doc)
 = SOP Pengumpulan Milestone 3 (Final) PBL
 <sop-pengumpulan-milestone-3-final-pbl>
-SOP ini untuk Anda, mahasiswa PBL Program Studi Teknik Informatika dan Sistem Informasi Bisnis, Semester 3 dan 5, Jurusan Teknologi Informasi, Politeknik Negeri Malang, Semester Gasal 2026/2027.
+SOP ini untuk Mahasiswa PBL Program Studi Teknik Informatika dan Sistem Informasi Bisnis, Semester 3 dan 5, Jurusan Teknologi Informasi, Politeknik Negeri Malang, Semester Gasal 2026/2027.
 
 #horizontalrule
 
@@ -16,11 +15,11 @@ Milestone 3 adalah tahap terakhir PBL. SOP ini menjelaskan apa yang harus tim An
 
 == 2. Prinsip Pelaksanaan
 <prinsip-pelaksanaan>
-Ingat enam hal ini.
+#block(sticky: true)[Ingat enam hal ini.]
 
 #figure(
   align(left)[#table(
-    columns: (50%, 50%),
+    columns: (30%, 70%),
     align: (auto,auto,),
     table.header([Prinsip], [Artinya untuk tim Anda],),
     table.hline(),
@@ -37,7 +36,8 @@ Ingat enam hal ini.
 == 3. Siapa yang Mengikuti SOP Ini
 <siapa-yang-mengikuti-sop-ini>
 - Semua tim PBL TI dan SIB, Semester 3 dan 5, di semua kelas.
-- #strong[Aturannya sama untuk semua kelas:] dokumen yang dikumpulkan, batas akhir, cara mengumpulkan, demo langsung, dan Penilaian 360. Yang berbeda hanya isi yang bergantung pada mata kuliah, yaitu QA akhir (Semester 5), evaluasi model ML (TI Semester 5), dan catatan kueri (Semester 3).
+- #strong[Aturannya sama untuk semua kelas];, yaitu dokumen yang dikumpulkan, batas akhir, cara mengumpulkan, demo langsung, dan Penilaian 360.
+- Yang berbeda hanya isi yang bergantung pada mata kuliah: QA akhir (Semester 5), evaluasi model ML (TI Semester 5), dan catatan kueri (Semester 3).
 - Satu tim mengumpulkan #strong[satu set dokumen];. Ketua Tim yang mengisi form.
 - Aturan isi laporan di SOP Milestone 2 dan Template Laporan Milestone 2 tetap berlaku. SOP ini hanya menambah hal baru di tahap akhir.
 
@@ -45,7 +45,7 @@ Ingat enam hal ini.
 <peta-dokumen>
 #figure(
   align(left)[#table(
-    columns: (50%, 50%),
+    columns: (30%, 70%),
     align: (auto,auto,),
     table.header([Pertanyaan], [Yang Anda siapkan],),
     table.hline(),
@@ -62,7 +62,7 @@ Ingat enam hal ini.
 <waktu>
 #figure(
   align(left)[#table(
-    columns: (50%, 50%),
+    columns: (30%, 70%),
     align: (auto,auto,),
     table.header([Kegiatan], [Waktu],),
     table.hline(),
@@ -76,11 +76,11 @@ Ingat enam hal ini.
 
 == 5. Dokumen yang Wajib Dikumpulkan
 <dokumen-yang-wajib-dikumpulkan>
-Tim Anda mengumpulkan tujuh hal berikut. Nama berkas PDF mengikuti pola `M3_<Kelas>_<NamaTim>_<Jenis>.pdf`. Di tabel, bagian `M3_<Kelas>_<NamaTim>` disingkat menjadi `M3_…`.
+#block(sticky: true)[Tim Anda mengumpulkan tujuh hal berikut. Nama berkas PDF mengikuti pola `M3_<Kelas>_<NamaTim>_<Jenis>.pdf`. Dalam tabel, `M3_…` adalah singkatan dari `M3_<Kelas>_<NamaTim>`.]
 
 #figure(
   align(left)[#table(
-    columns: (25%, 25%, 25%, 25%),
+    columns: (6.02%, 26.51%, 33.73%, 33.73%),
     align: (auto,auto,auto,auto,),
     table.header([No], [Dokumen], [Bentuk], [Nama berkas atau tautan],),
     table.hline(),
@@ -95,26 +95,26 @@ Tim Anda mengumpulkan tujuh hal berikut. Nama berkas PDF mengikuti pola `M3_<Kel
   , kind: table
   )
 
-Contoh nama berkas: `M3_TI-2A_SIMPAN_Laporan.pdf`. Nomor 1 sampai 4 diunggah ke form. Nomor 5 dan 6 ditulis sebagai tautan. Nomor 7 Anda isi sendiri.
+Contoh nama berkas: `M3_TI-2A_SIMPAN_Laporan.pdf`. Nomor 1 sampai 4 diunggah ke form. Nomor 5 dan 6 ditulis sebagai tautan. Nomor 7 diisi sendiri oleh setiap anggota.
 
-#strong[Anda juga wajib mengisi survei pelaksanaan PBL];, satu kali, secara pribadi. Survei ini untuk memperbaiki cara PBL dijalankan, bukan untuk menilai Anda. Survei tidak dihitung dalam kelengkapan dan tidak memengaruhi nilai. Tautannya diumumkan di grup WhatsApp PBL dan folder dokumen PBL.
+#strong[Anda juga wajib mengisi survei pelaksanaan PBL];, satu kali, secara pribadi. Survei ini untuk memperbaiki cara PBL dijalankan, bukan untuk menilai Anda. Survei ini tidak termasuk tujuh dokumen di atas dan tidak memengaruhi nilai. Tautannya diumumkan di grup WhatsApp PBL dan folder dokumen PBL.
 
 Laporan QA akhir (Semester 5) dan evaluasi model ML (TI Semester 5) #strong[tidak] dibuat sebagai berkas terpisah. Masukkan ke laporan akhir: QA di Bab 4, evaluasi model di Lampiran F.
 
 == 6. Laporan Akhir
 <laporan-akhir>
-Laporan akhir adalah #strong[Laporan Milestone 2 yang Anda lengkapi];. Tidak perlu menulis ulang.
+#block(sticky: true)[Laporan akhir adalah #strong[Laporan Milestone 2 yang Anda lengkapi];. Tidak perlu menulis ulang.]
 
 #figure(
   align(left)[#table(
-    columns: (50%, 50%),
+    columns: (30%, 70%),
     align: (auto,auto,),
     table.header([Yang Anda lakukan], [Keterangan],),
     table.hline(),
     [Ganti judul sampul], [\"Laporan Milestone 2\" menjadi \"Laporan Akhir\", dengan bulan dan tahun yang baru],
     [Hapus Lembar Status], [Lembar Status hanya dipakai di Milestone 2],
     [Lengkapi Bab 3 dan Bab 4], [Tambahkan fitur yang selesai di Minggu 13--16 dan hasil ujinya],
-    [Tulis Bab 4.6], [Penilaian atas hasil uji akhir],
+    [Tulis Bab 4.6], [Bandingkan hasil akhir dengan kriteria keberhasilan di Bab 1.5],
     [Tulis Bab 5.4 dan Bab 5.5], [Kesimpulan, lalu pelajaran dan saran. Tulis juga masukan dari Demo Day dan apa yang tim lakukan setelahnya],
     [Lengkapi Bab 5.1--5.3], [Rencana dan hasilnya, kontribusi anggota, perubahan dan risiko sampai akhir],
     [Tambah logbook Minggu 13--17], [Di Lampiran B],
@@ -123,7 +123,7 @@ Laporan akhir adalah #strong[Laporan Milestone 2 yang Anda lengkapi];. Tidak per
   , kind: table
   )
 
-Beri nomor setiap tabel, gambar, dan potongan kode, lalu sebut di teks. Tautan ke luar mengikuti aturan di SOP Milestone 2 Bagian 13.
+Beri nomor setiap tabel, gambar, dan potongan kode, lalu sebut di teks. Tautan ke situs atau berkas lain mengikuti aturan di SOP Milestone 2 Bagian 13.
 
 #strong[Demo.] Hadir pada hari dan sesi kelas Anda di Jadwal Demo Day PBL. #strong[Demo wajib langsung] (#emph[live];): jalankan dan tunjukkan aplikasinya saat sesi demo. Video tidak menggantikan demo.
 
@@ -133,11 +133,11 @@ Buku manual adalah petunjuk memakai produk tim Anda. Tulis untuk #strong[penggun
 
 #strong[Bentuk.] Satu berkas PDF. Desain bebas dan jumlah halaman tidak dibatasi. Biasanya 10 sampai 25 halaman sudah cukup.
 
-#strong[Isi wajib.]
+#block(sticky: true)[#strong[Isi wajib.]]
 
 #figure(
   align(left)[#table(
-    columns: (50%, 50%),
+    columns: (30%, 70%),
     align: (auto,auto,),
     table.header([Bagian], [Isi],),
     table.hline(),
@@ -159,9 +159,9 @@ Buku manual adalah petunjuk memakai produk tim Anda. Tulis untuk #strong[penggun
 <poster>
 Poster Anda harus membuat orang mengerti produk tim dalam sekali lihat.
 
-#strong[Bentuk.] PDF #strong[ukuran A2 tegak] (42 × 59,4 cm), siap cetak, resolusi minimal 150 dpi pada ukuran cetak. Desain bebas. Anda boleh menambahkan gambar contoh berformat PNG. Poster tidak wajib dicetak.
+#strong[Bentuk.] PDF #strong[ukuran A2 tegak] (42 × 59,4 cm), siap cetak, resolusi minimal 150 dpi pada ukuran cetak. Desain bebas. Anda boleh menambahkan salinan poster berformat PNG agar mudah dilihat. Poster tidak wajib dicetak.
 
-#strong[Isi wajib.]
+#block(sticky: true)[#strong[Isi wajib.]]
 
 - Judul produk dan satu kalimat penjelasannya.
 - Nama tim, kelas, dan program studi.
@@ -179,14 +179,14 @@ Video promosi mengenalkan produk tim kepada calon pengguna dengan cara yang mena
 
 #strong[Bentuk.] Tautan #strong[YouTube #emph[unlisted];];. Video seperti ini tidak muncul di pencarian, tetapi bisa dibuka siapa saja yang punya tautannya. Lamanya bebas. Saran saja: buat singkat supaya orang menontonnya sampai selesai.
 
-#strong[Isi wajib.]
+#block(sticky: true)[#strong[Isi wajib.]]
 
 - Masalah yang dialami pengguna.
 - Produk yang sedang dipakai, bukan hanya gambar diam.
 - Manfaatnya bagi pengguna.
 - Nama produk dan nama tim.
 
-#strong[Aturan.]
+#block(sticky: true)[#strong[Aturan.]]
 
 + Pastikan tautan bisa dibuka #strong[tanpa login] dan video tidak Anda ubah menjadi privat.
 + Suara jelas dan tulisan di layar bisa dibaca.
@@ -208,18 +208,22 @@ Video promosi mengenalkan produk tim kepada calon pengguna dengan cara yang mena
 <penilaian-360-putaran-kedua>
 Kontribusi Anda diperiksa sekali lagi lewat form Penilaian 360.
 
-#strong[Cara mengisi] (sama dengan SOP Milestone 2 Bagian 9.3):
+=== Cara mengisi
+<cara-mengisi>
+Caranya sama dengan SOP Milestone 2 Bagian 9.3.
 
 - Isi sendiri, satu kali, dengan akun Polinema.
-- Nilai diri sendiri dan tiap teman setim pada empat hal, lalu bagi 100 poin kontribusi.
+- Beri nilai untuk diri sendiri dan tiap teman setim pada empat hal: kontribusi pekerjaan; tanggung jawab dan ketepatan waktu; kerja sama dan komunikasi; serta kehadiran dan keterlibatan dalam rapat.
+- Bagikan 100 poin kontribusi kepada semua anggota, termasuk diri sendiri.
 
 Form dibuka Senin 14 Desember 2026 dan ditutup bersamaan dengan batas akhir. Tautannya diumumkan di grup WhatsApp PBL dan folder dokumen PBL.
 
-#strong[Bagaimana kontribusi Anda diperiksa:]
-
+=== Bagaimana kontribusi Anda diperiksa
+<bagaimana-kontribusi-anda-diperiksa>
 - Jawaban Anda rahasia. Hanya dosen PBL kelas Anda yang memakainya, dan tidak ditulis di laporan.
-- Setiap dosen mata kuliah membandingkan rata-rata poin dari teman setim (tanpa penilaian diri sendiri) dengan perkiraan kontribusi di Bab 5.2, logbook, dan riwayat repositori.
-- Jika selisihnya lebih dari 15 poin, tim diminta menjelaskan sebabnya.
+- Setiap dosen mata kuliah menghitung rata-rata poin yang Anda terima dari teman setim (penilaian diri sendiri tidak dihitung).
+- Dosen membandingkan angka itu dengan perkiraan kontribusi di Bab 5.2, logbook, dan riwayat repositori.
+- Jika selisihnya dengan angka di Bab 5.2 lebih dari 15 poin, tim diminta menjelaskan sebabnya.
 - Dosen memutuskan apakah nilai kontribusi perlu disesuaikan.
 
 Isi tabel kontribusi di Bab 5.2 bersama tim, dengan bukti yang bisa diperiksa.
@@ -228,7 +232,7 @@ Isi tabel kontribusi di Bab 5.2 bersama tim, dengan bukti yang bisa diperiksa.
 <pilihan-dan-kondisi-tim>
 #figure(
   align(left)[#table(
-    columns: (50%, 50%),
+    columns: (30%, 70%),
     align: (auto,auto,),
     table.header([Jika], [Yang Anda lakukan],),
     table.hline(),
@@ -255,17 +259,28 @@ Isi tabel kontribusi di Bab 5.2 bersama tim, dengan bukti yang bisa diperiksa.
 
 == 14. Daftar Periksa Kelengkapan
 <daftar-periksa-kelengkapan>
-- ☐ Laporan akhir: sampul berjudul \"Laporan Akhir\", Lembar Status sudah dihapus, Bab 1--5 lengkap (termasuk 4.6, 5.4, dan 5.5), logbook Minggu 13--17 ada, dan lampiran sudah diperbarui.
-- ☐ Semester 5: QA akhir ada di Bab 4. TI Semester 5: evaluasi akhir model ML ada di Lampiran F.
-- ☐ Buku manual berisi semua bagian di Bagian 7 dan membahas semua fitur utama.
-- ☐ Poster ukuran A2 tegak, PDF siap cetak, dan berisi semua isi wajib di Bagian 8.
-- ☐ Video promosi sudah ada di YouTube (#emph[unlisted];), bisa dibuka tanpa login, dan berisi isi wajib di Bagian 9.
-- ☐ Slide presentasi dalam satu PDF.
-- ☐ Repositori punya #emph[tag] `milestone-3` dan `README`, dan tidak berisi rahasia.
-- ☐ Semua anggota sudah mengisi Penilaian 360 putaran kedua.
-- ☐ Semua anggota sudah mengisi survei pelaksanaan PBL (wajib, tetapi tidak dihitung dalam kelengkapan).
-- ☐ Semua tautan sudah dicoba di mode #emph[incognito];.
-- ☐ Nama berkas sesuai Bagian 5 dan tiap berkas paling besar 100 MB.
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Laporan akhir: sampul berjudul \"Laporan Akhir\", Lembar Status sudah dihapus, Bab 1--5 lengkap (termasuk 4.6, 5.4, dan 5.5), logbook Minggu 13--17 ada, dan lampiran sudah diperbarui.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Semester 5: QA akhir ada di Bab 4. TI Semester 5: evaluasi akhir model ML ada di Lampiran F.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Buku manual berisi semua bagian di Bagian 7 dan membahas semua fitur utama.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Poster ukuran A2 tegak, PDF siap cetak, dan berisi semua isi wajib di Bagian 8.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Video promosi sudah ada di YouTube (#emph[unlisted];), bisa dibuka tanpa login, dan berisi isi wajib di Bagian 9.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Slide presentasi dalam satu PDF.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Repositori punya #emph[tag] `milestone-3` dan `README`, dan tidak berisi rahasia.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Semua anggota sudah mengisi Penilaian 360 putaran kedua.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Semua anggota sudah mengisi survei pelaksanaan PBL (wajib, di luar tujuh dokumen).]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Semua tautan sudah dicoba di mode #emph[incognito];.]
+
+#par(hanging-indent: 1.6em)[☐#h(0.7em)Nama berkas sesuai Bagian 5 dan tiap berkas paling besar 100 MB.]
+
 
 == 15. Etika Akademik, Hak Cipta, dan Privasi
 <etika-akademik-hak-cipta-dan-privasi>

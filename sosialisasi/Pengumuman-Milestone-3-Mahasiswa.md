@@ -21,7 +21,7 @@ Satu tim mengumpulkan satu paket. Form diisi oleh Ketua Tim.
 *Wajib diisi juga: survei pelaksanaan PBL.* Setiap mahasiswa mengisi sendiri, satu kali, mulai Senin 14 Desember 2026 sampai batas akhir. Survei ini untuk memperbaiki cara PBL dijalankan, tidak memengaruhi nilai. Tautannya menyusul di grup.
 
 *3. Batas akhir*
-Jumat 25 Desember 2026, pukul 23.59 WIB, untuk semua dokumen. Batasnya setelah demo, jadi poster dan video tidak harus siap pada hari demo. Tanggal ini hari libur nasional, tetapi form tetap terbuka sampai pukul 23.59. Kirim lebih awal supaya aman.
+Jumat 25 Desember 2026, pukul 23.59 WIB, untuk semua dokumen. Kirim lebih awal supaya aman.
 
 *4. Aturan berkas*
 • Nama berkas: M3_<Kelas>_<NamaTim>_Laporan.pdf, _Manual.pdf, _Poster.pdf, dan _Slide.pdf. Contoh: M3_TI-2A_SIMPAN_Laporan.pdf.
@@ -29,8 +29,10 @@ Jumat 25 Desember 2026, pukul 23.59 WIB, untuk semua dokumen. Batasnya setelah d
 • Semua tautan harus bisa dibuka tanpa login. Uji dulu di mode incognito.
 • Jangan menampilkan data pribadi pengguna atau mitra tanpa persetujuan, dan jangan menaruh kata sandi di dokumen atau repositori.
 
-*5. Pemeriksaan*
-Koordinator memeriksa kelengkapan paketnya. Nilai isi dokumen ditentukan dosen mata kuliah. Kalau ada yang kurang, kalian diberi tahu secara tertulis dan diberi waktu singkat untuk melengkapinya. Kalau terlambat atau ada kendala, hubungi koordinator sebelum batas akhir.
+*5. Kontribusi dan kendala*
+• Dosen mata kuliah menilai hasil kerja dan memeriksa kontribusi kalian dari Penilaian 360, tabel kontribusi di Bab 5.2, logbook, dan riwayat repositori. Kalau selisihnya lebih dari 15 poin, tim diminta menjelaskan.
+• Akan terlambat, atau ada anggota tidak aktif atau keluar? Beri tahu dosen rujukan kelas *sebelum* batas akhir.
+• Aplikasi tidak bisa jalan di kelas? Bicarakan dengan dosen kelas sebelum jadwal demo. Demo tetap dilakukan secara langsung.
 
 _Form pengumpulan:_ menyusul (TBA), akan diumumkan di grup ini
 _SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing

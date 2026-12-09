@@ -1,6 +1,6 @@
 # SOP Pengumpulan Milestone 3 (Final) PBL
 
-SOP ini untuk Anda, mahasiswa PBL Program Studi Teknik Informatika dan Sistem Informasi Bisnis, Semester 3 dan 5, Jurusan Teknologi Informasi, Politeknik Negeri Malang, Semester Gasal 2026/2027.
+SOP ini untuk Mahasiswa PBL Program Studi Teknik Informatika dan Sistem Informasi Bisnis, Semester 3 dan 5, Jurusan Teknologi Informasi, Politeknik Negeri Malang, Semester Gasal 2026/2027.
 
 ---
 
@@ -16,7 +16,7 @@ Milestone 3 adalah tahap terakhir PBL. SOP ini menjelaskan apa yang harus tim An
 Ingat enam hal ini.
 
 | Prinsip | Artinya untuk tim Anda |
-|---|---|
+|------------------------|--------------------------------------------------------|
 | Satu kali pengumpulan | Semua dokumen tim dikirim bersamaan melalui satu Google Form (Bagian 5 dan 13) |
 | Melanjutkan laporan sebelumnya | Anda melengkapi Laporan Milestone 2, tidak menulis dari awal (Bagian 6) |
 | Desain bebas | Tim bebas menentukan desain laporan, buku manual, poster, dan video. Yang penting lengkap dan memuat isi wajib (Bagian 6 sampai 9) |
@@ -27,14 +27,15 @@ Ingat enam hal ini.
 ## 3. Siapa yang Mengikuti SOP Ini
 
 - Semua tim PBL TI dan SIB, Semester 3 dan 5, di semua kelas.
-- **Aturannya sama untuk semua kelas:** dokumen yang dikumpulkan, batas akhir, cara mengumpulkan, demo langsung, dan Penilaian 360. Yang berbeda hanya isi yang bergantung pada mata kuliah, yaitu QA akhir (Semester 5), evaluasi model ML (TI Semester 5), dan catatan kueri (Semester 3).
+- **Aturannya sama untuk semua kelas**, yaitu dokumen yang dikumpulkan, batas akhir, cara mengumpulkan, demo langsung, dan Penilaian 360.
+- Yang berbeda hanya isi yang bergantung pada mata kuliah: QA akhir (Semester 5), evaluasi model ML (TI Semester 5), dan catatan kueri (Semester 3).
 - Satu tim mengumpulkan **satu set dokumen**. Ketua Tim yang mengisi form.
 - Aturan isi laporan di SOP Milestone 2 dan Template Laporan Milestone 2 tetap berlaku. SOP ini hanya menambah hal baru di tahap akhir.
 
 ### Peta dokumen
 
 | Pertanyaan | Yang Anda siapkan |
-|---|---|
+|------------------------|--------------------------------------------------------|
 | Apa yang tim kerjakan dan apa hasilnya? | Laporan akhir (Bagian 6) |
 | Bagaimana orang memakai produk tim? | Buku manual (Bagian 7) |
 | Bagaimana mengenalkan produk ke orang lain? | Poster (Bagian 8) dan video promosi (Bagian 9) |
@@ -44,7 +45,7 @@ Ingat enam hal ini.
 ## 4. Waktu
 
 | Kegiatan | Waktu |
-|---|---|
+|------------------------|--------------------------------------------------------|
 | Demo Day (Minggu 17) | **Senin 14 sampai Jumat 18 Desember 2026**. Cek hari dan sesi kelas Anda di Jadwal Demo Day PBL (folder dokumen PBL). Semua kelas demo secara langsung (*live*) |
 | Form Penilaian 360 putaran kedua dibuka | Senin 14 Desember 2026. Ditutup bersamaan dengan batas akhir pengumpulan |
 | Survei pelaksanaan PBL dibuka | Senin 14 Desember 2026. Ditutup bersamaan dengan batas akhir pengumpulan |
@@ -52,10 +53,10 @@ Ingat enam hal ini.
 
 ## 5. Dokumen yang Wajib Dikumpulkan
 
-Tim Anda mengumpulkan tujuh hal berikut. Nama berkas PDF mengikuti pola `M3_<Kelas>_<NamaTim>_<Jenis>.pdf`. Di tabel, bagian `M3_<Kelas>_<NamaTim>` disingkat menjadi `M3_…`.
+Tim Anda mengumpulkan tujuh hal berikut. Nama berkas PDF mengikuti pola `M3_<Kelas>_<NamaTim>_<Jenis>.pdf`. Dalam tabel, `M3_…` adalah singkatan dari `M3_<Kelas>_<NamaTim>`.
 
 | No | Dokumen | Bentuk | Nama berkas atau tautan |
-|---|---|---|---|
+|-----|----------------------|----------------------------|----------------------------|
 | 1 | Laporan akhir | Satu berkas PDF | `M3_…_Laporan.pdf` |
 | 2 | Buku manual | Satu berkas PDF | `M3_…_Manual.pdf` |
 | 3 | Poster | PDF ukuran A2 tegak, siap cetak | `M3_…_Poster.pdf` |
@@ -64,9 +65,9 @@ Tim Anda mengumpulkan tujuh hal berikut. Nama berkas PDF mengikuti pola `M3_<Kel
 | 6 | Video promosi | Tautan YouTube *unlisted* | Ditulis di form |
 | 7 | Penilaian 360 putaran kedua | Form terpisah, diisi tiap anggota | Tautan diumumkan di grup WhatsApp PBL dan folder dokumen PBL |
 
-Contoh nama berkas: `M3_TI-2A_SIMPAN_Laporan.pdf`. Nomor 1 sampai 4 diunggah ke form. Nomor 5 dan 6 ditulis sebagai tautan. Nomor 7 Anda isi sendiri.
+Contoh nama berkas: `M3_TI-2A_SIMPAN_Laporan.pdf`. Nomor 1 sampai 4 diunggah ke form. Nomor 5 dan 6 ditulis sebagai tautan. Nomor 7 diisi sendiri oleh setiap anggota.
 
-**Anda juga wajib mengisi survei pelaksanaan PBL**, satu kali, secara pribadi. Survei ini untuk memperbaiki cara PBL dijalankan, bukan untuk menilai Anda. Survei tidak dihitung dalam kelengkapan dan tidak memengaruhi nilai. Tautannya diumumkan di grup WhatsApp PBL dan folder dokumen PBL.
+**Anda juga wajib mengisi survei pelaksanaan PBL**, satu kali, secara pribadi. Survei ini untuk memperbaiki cara PBL dijalankan, bukan untuk menilai Anda. Survei ini tidak termasuk tujuh dokumen di atas dan tidak memengaruhi nilai. Tautannya diumumkan di grup WhatsApp PBL dan folder dokumen PBL.
 
 Laporan QA akhir (Semester 5) dan evaluasi model ML (TI Semester 5) **tidak** dibuat sebagai berkas terpisah. Masukkan ke laporan akhir: QA di Bab 4, evaluasi model di Lampiran F.
 
@@ -75,17 +76,17 @@ Laporan QA akhir (Semester 5) dan evaluasi model ML (TI Semester 5) **tidak** di
 Laporan akhir adalah **Laporan Milestone 2 yang Anda lengkapi**. Tidak perlu menulis ulang.
 
 | Yang Anda lakukan | Keterangan |
-|---|---|
+|------------------------|--------------------------------------------------------|
 | Ganti judul sampul | "Laporan Milestone 2" menjadi "Laporan Akhir", dengan bulan dan tahun yang baru |
 | Hapus Lembar Status | Lembar Status hanya dipakai di Milestone 2 |
 | Lengkapi Bab 3 dan Bab 4 | Tambahkan fitur yang selesai di Minggu 13–16 dan hasil ujinya |
-| Tulis Bab 4.6 | Penilaian atas hasil uji akhir |
+| Tulis Bab 4.6 | Bandingkan hasil akhir dengan kriteria keberhasilan di Bab 1.5 |
 | Tulis Bab 5.4 dan Bab 5.5 | Kesimpulan, lalu pelajaran dan saran. Tulis juga masukan dari Demo Day dan apa yang tim lakukan setelahnya |
 | Lengkapi Bab 5.1–5.3 | Rencana dan hasilnya, kontribusi anggota, perubahan dan risiko sampai akhir |
 | Tambah logbook Minggu 13–17 | Di Lampiran B |
 | Perbarui lampiran | Tangkapan layar (A), dokumen rujukan (C), dokumen tambahan dosen (D), daftar tautan (E), catatan model ML (F, TI Semester 5), catatan kueri (G, Semester 3), dan pernyataan pemakaian AI (H) |
 
-Beri nomor setiap tabel, gambar, dan potongan kode, lalu sebut di teks. Tautan ke luar mengikuti aturan di SOP Milestone 2 Bagian 13.
+Beri nomor setiap tabel, gambar, dan potongan kode, lalu sebut di teks. Tautan ke situs atau berkas lain mengikuti aturan di SOP Milestone 2 Bagian 13.
 
 **Demo.** Hadir pada hari dan sesi kelas Anda di Jadwal Demo Day PBL. **Demo wajib langsung** (*live*): jalankan dan tunjukkan aplikasinya saat sesi demo. Video tidak menggantikan demo.
 
@@ -98,7 +99,7 @@ Buku manual adalah petunjuk memakai produk tim Anda. Tulis untuk **pengguna atau
 **Isi wajib.**
 
 | Bagian | Isi |
-|---|---|
+|------------------------|--------------------------------------------------------|
 | Sampul | Nama produk, nama tim, kelas, bulan dan tahun |
 | Pengantar | Gunanya produk dan siapa yang memakainya |
 | Cara membuka produk | Perangkat atau peramban yang dibutuhkan, alamat aplikasi atau cara memasang APK, dan cara masuk |
@@ -114,7 +115,7 @@ Buku manual adalah petunjuk memakai produk tim Anda. Tulis untuk **pengguna atau
 
 Poster Anda harus membuat orang mengerti produk tim dalam sekali lihat.
 
-**Bentuk.** PDF **ukuran A2 tegak** (42 × 59,4 cm), siap cetak, resolusi minimal 150 dpi pada ukuran cetak. Desain bebas. Anda boleh menambahkan gambar contoh berformat PNG. Poster tidak wajib dicetak.
+**Bentuk.** PDF **ukuran A2 tegak** (42 × 59,4 cm), siap cetak, resolusi minimal 150 dpi pada ukuran cetak. Desain bebas. Anda boleh menambahkan salinan poster berformat PNG agar mudah dilihat. Poster tidak wajib dicetak.
 
 **Isi wajib.**
 
@@ -163,18 +164,22 @@ Video promosi mengenalkan produk tim kepada calon pengguna dengan cara yang mena
 
 Kontribusi Anda diperiksa sekali lagi lewat form Penilaian 360.
 
-**Cara mengisi** (sama dengan SOP Milestone 2 Bagian 9.3):
+### Cara mengisi
+
+Caranya sama dengan SOP Milestone 2 Bagian 9.3.
 
 - Isi sendiri, satu kali, dengan akun Polinema.
-- Nilai diri sendiri dan tiap teman setim pada empat hal, lalu bagi 100 poin kontribusi.
+- Beri nilai untuk diri sendiri dan tiap teman setim pada empat hal: kontribusi pekerjaan; tanggung jawab dan ketepatan waktu; kerja sama dan komunikasi; serta kehadiran dan keterlibatan dalam rapat.
+- Bagikan 100 poin kontribusi kepada semua anggota, termasuk diri sendiri.
 
 Form dibuka Senin 14 Desember 2026 dan ditutup bersamaan dengan batas akhir. Tautannya diumumkan di grup WhatsApp PBL dan folder dokumen PBL.
 
-**Bagaimana kontribusi Anda diperiksa:**
+### Bagaimana kontribusi Anda diperiksa
 
 - Jawaban Anda rahasia. Hanya dosen PBL kelas Anda yang memakainya, dan tidak ditulis di laporan.
-- Setiap dosen mata kuliah membandingkan rata-rata poin dari teman setim (tanpa penilaian diri sendiri) dengan perkiraan kontribusi di Bab 5.2, logbook, dan riwayat repositori.
-- Jika selisihnya lebih dari 15 poin, tim diminta menjelaskan sebabnya.
+- Setiap dosen mata kuliah menghitung rata-rata poin yang Anda terima dari teman setim (penilaian diri sendiri tidak dihitung).
+- Dosen membandingkan angka itu dengan perkiraan kontribusi di Bab 5.2, logbook, dan riwayat repositori.
+- Jika selisihnya dengan angka di Bab 5.2 lebih dari 15 poin, tim diminta menjelaskan sebabnya.
 - Dosen memutuskan apakah nilai kontribusi perlu disesuaikan.
 
 Isi tabel kontribusi di Bab 5.2 bersama tim, dengan bukti yang bisa diperiksa.
@@ -182,7 +187,7 @@ Isi tabel kontribusi di Bab 5.2 bersama tim, dengan bukti yang bisa diperiksa.
 ## 12. Pilihan dan Kondisi Tim
 
 | Jika | Yang Anda lakukan |
-|---|---|
+|------------------------|--------------------------------------------------------|
 | Ingin mengganti demo dengan video | Tidak bisa. Semua kelas wajib demo langsung (*live*) pada hari dan sesi sesuai Jadwal Demo Day PBL |
 | Aplikasi tidak bisa jalan di kelas | Bicarakan dengan dosen kelas **sebelum** jadwal demo, supaya ada jalan keluar, misalnya menjalankannya dari laptop tim. Demo tetap dilakukan secara langsung |
 | Ada anggota tidak aktif atau keluar | Catat di tabel kontribusi beserta buktinya, dan beri tahu dosen rujukan kelas sebelum batas akhir |
@@ -211,7 +216,7 @@ Isi tabel kontribusi di Bab 5.2 bersama tim, dengan bukti yang bisa diperiksa.
 - [ ] Slide presentasi dalam satu PDF.
 - [ ] Repositori punya *tag* `milestone-3` dan `README`, dan tidak berisi rahasia.
 - [ ] Semua anggota sudah mengisi Penilaian 360 putaran kedua.
-- [ ] Semua anggota sudah mengisi survei pelaksanaan PBL (wajib, tetapi tidak dihitung dalam kelengkapan).
+- [ ] Semua anggota sudah mengisi survei pelaksanaan PBL (wajib, di luar tujuh dokumen).
 - [ ] Semua tautan sudah dicoba di mode *incognito*.
 - [ ] Nama berkas sesuai Bagian 5 dan tiap berkas paling besar 100 MB.
 

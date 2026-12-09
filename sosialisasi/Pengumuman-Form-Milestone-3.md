@@ -6,7 +6,7 @@ _Program Studi TI dan SIB · Semester 3 dan 5 · Jurusan Teknologi Informasi, Po
 Form pengumpulan Milestone 3 sudah bisa diisi 🙏
 
 _Form pengumpulan:_ [link form]
-_Batas akhir:_ Jumat 25 Desember 2026, pukul 23.59 WIB (hari libur nasional, form tetap terbuka sampai pukul 23.59)
+_Batas akhir:_ Jumat 25 Desember 2026, pukul 23.59 WIB
 _SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
 
 Cara mengisi:
@@ -24,8 +24,7 @@ Yang perlu diingat:
 • *Setiap mahasiswa wajib mengisi survei pelaksanaan PBL* (dibuka Senin 14 Desember 2026, tautannya diumumkan di grup). Survei tidak memengaruhi nilai.
 • Form ini hanya untuk paket tim. *Penilaian 360 putaran kedua diisi tiap anggota lewat form terpisah* (dibuka Senin 14 Desember 2026).
 • Berkas lebih dari 100 MB: kompres, atau tulis tautannya di kolom catatan form.
-• Setelah batas akhir, koordinator memeriksa kelengkapan. Kalau ada yang kurang, tim diberi tahu secara tertulis dan diberi waktu singkat untuk melengkapinya.
-• Kalau ada kendala atau akan terlambat, hubungi koordinator *sebelum* batas akhir.
+• Akan terlambat, atau ada anggota tidak aktif atau keluar? Beri tahu dosen rujukan kelas *sebelum* batas akhir.
 
 Mohon Bapak/Ibu dosen meneruskan pengumuman ini kepada kelas masing-masing 🙏
 
