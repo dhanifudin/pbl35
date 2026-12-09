@@ -64,10 +64,10 @@ function buatFormPengumpulanM3() {
   form.addMultipleChoiceItem().setTitle('Tingkat dan Semester').setChoiceValues([
     'Tingkat 2, Semester 3', 'Tingkat 3, Semester 5']).setRequired(true);
   form.addListItem().setTitle('Kelas').setChoiceValues(KELAS).setRequired(true);
-  form.addTextItem().setTitle('Nama Tim').setHelpText('Sama dengan proposal dan laporan.').setRequired(true);
-  form.addTextItem().setTitle('Judul Produk').setHelpText('Sama dengan laporan akhir.').setRequired(true);
-  form.addTextItem().setTitle('Nama Ketua Tim').setHelpText('Nama lengkap sesuai data akademik.').setRequired(true);
-  form.addTextItem().setTitle('NIM Ketua Tim').setHelpText('Hanya angka, 12 digit.').setRequired(true)
+  form.addTextItem().setTitle('Nama Tim').setHelpText('Sama dengan proposal dan laporan. Contoh: SIMPAN').setRequired(true);
+  form.addTextItem().setTitle('Judul Produk').setHelpText('Sama dengan laporan akhir. Contoh: SIMPAN, Aplikasi Manajemen Inventaris UMKM').setRequired(true);
+  form.addTextItem().setTitle('Nama Ketua Tim').setHelpText('Nama lengkap sesuai data akademik. Contoh: Budi Santoso').setRequired(true);
+  form.addTextItem().setTitle('NIM Ketua Tim').setHelpText('Hanya angka, 12 digit, tanpa spasi atau tanda baca. Contoh: 244107020001').setRequired(true)
     .setValidation(FormApp.createTextValidation()
       .setHelpText('Isi 12 digit angka.')
       .requireTextMatchesPattern('^\\d{12}$')
@@ -77,14 +77,14 @@ function buatFormPengumpulanM3() {
   form.addPageBreakItem().setTitle('Tautan')
     .setHelpText('Semua tautan harus bisa dibuka tanpa login. Uji di mode incognito sebelum mengirim.');
   form.addTextItem().setTitle('Tautan repositori kode (Git)')
-    .setHelpText('Repositori dengan tag milestone-3. Cantumkan tautan yang menuju repositori atau tag tersebut.')
+    .setHelpText('Repositori dengan tag milestone-3. Cantumkan tautan yang menuju repositori atau tag tersebut. Contoh: https://github.com/nama-tim/simpan atau https://github.com/nama-tim/simpan/releases/tag/milestone-3')
     .setRequired(true)
     .setValidation(FormApp.createTextValidation()
       .setHelpText('Isi tautan yang diawali http:// atau https://.')
       .requireTextIsUrl()
       .build());
   form.addTextItem().setTitle('Tautan video promosi (YouTube unlisted)')
-    .setHelpText('Video berstatus unlisted, bisa dibuka tanpa login, dan tidak berstatus privat.')
+    .setHelpText('Video berstatus unlisted, bisa dibuka tanpa login, dan tidak berstatus privat. Contoh: https://youtu.be/AbCdEfGhIjK')
     .setRequired(true)
     .setValidation(FormApp.createTextValidation()
       .setHelpText('Isi tautan YouTube (youtube.com atau youtu.be).')
@@ -105,7 +105,7 @@ function buatFormPengumpulanM3() {
       .requireSelectExactly(PERNYATAAN.length)
       .build());
   form.addParagraphTextItem().setTitle('Catatan tambahan (opsional)')
-    .setHelpText('Tautan berkas yang terlalu besar, kendala, atau informasi untuk koordinator.');
+    .setHelpText('Tautan berkas yang terlalu besar, kendala, atau informasi untuk koordinator. Contoh: Poster berukuran 120 MB, tautan Google Drive: https://drive.google.com/... (akses siapa saja dengan tautan). Kosongkan bila tidak ada.');
 
   Logger.log('Form peserta : ' + form.getPublishedUrl());
   Logger.log('Form edit    : ' + form.getEditUrl());

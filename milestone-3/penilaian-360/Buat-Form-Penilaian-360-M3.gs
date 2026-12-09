@@ -98,7 +98,7 @@ function buatFormPenilaian360() {
   // Halaman identitas
   const kelasId = form.addListItem().setTitle('Kelas').setChoiceValues(KELAS).setRequired(true).getId();
   const timId = form.addTextItem().setTitle('Nama Tim')
-    .setHelpText('Tulis persis seperti nama tim pada proposal. Semua anggota tim harus menulis nama tim yang sama.')
+    .setHelpText('Tulis persis seperti nama tim pada proposal. Semua anggota tim harus menulis nama tim yang sama. Contoh: SIMPAN')
     .setRequired(true).getId();
   form.addSectionHeaderItem()
     .setTitle('Sebelum mulai')
@@ -113,7 +113,7 @@ function buatFormPenilaian360() {
     hal.push(form.addPageBreakItem().setTitle('Anggota ' + k)
       .setHelpText('Isi satu anggota tim di halaman ini. Bila anggota ini adalah Anda sendiri, pilih "Ya" pada pertanyaan kedua. ' +
                    'Semua isian wajib.'));
-    const namaId = form.addTextItem().setTitle('Nama anggota ke-' + k + ' (nama lengkap)').setRequired(true).getId();
+    const namaId = form.addTextItem().setTitle('Nama anggota ke-' + k + ' (nama lengkap)').setHelpText('Ketik nama lengkap, sama setiap kali disebut. Contoh: Budi Santoso').setRequired(true).getId();
     const diriId = form.addMultipleChoiceItem().setTitle('Apakah anggota ini adalah Anda sendiri?')
       .setChoiceValues(['Ya, ini saya', 'Bukan, ini rekan saya']).setRequired(true).getId();
     const gridId = form.addGridItem().setTitle('Penilaian anggota ke-' + k)
@@ -121,10 +121,10 @@ function buatFormPenilaian360() {
       .setRows(ASPEK.map(function (a) { return a[0]; }))
       .setColumns(['1', '2', '3', '4', '5']).setRequired(true).getId();
     const poinId = form.addTextItem().setTitle('Poin kontribusi anggota ke-' + k + ' (0 sampai 100)')
-      .setHelpText('Bagikan 100 poin untuk seluruh anggota, menurut kontribusi sepanjang proyek sampai Milestone 3. Usahakan jumlahnya 100; bila tidak tepat 100, sistem menyesuaikan secara proporsional.')
+      .setHelpText('Bagikan 100 poin untuk seluruh anggota, menurut kontribusi sepanjang proyek sampai Milestone 3. Contoh: tim 4 orang, 30 + 25 + 25 + 20 = 100. Usahakan jumlahnya 100; bila tidak tepat 100, sistem menyesuaikan secara proporsional.')
       .setRequired(true).setValidation(angka).getId();
     const uraianId = form.addParagraphTextItem().setTitle('Apa saja yang dikerjakan anggota ke-' + k + '?')
-      .setHelpText('Tulis tugas konkret sepanjang proyek sampai Milestone 3, terutama Minggu 13 sampai 17 (fitur akhir, laporan akhir, buku manual, poster, video, demo, perbaikan setelah Demo Day), beserta buktinya (modul, halaman laporan, commit, dokumen). Bila ini Anda sendiri, tulis apa yang Anda kerjakan.')
+      .setHelpText('Tulis tugas konkret sepanjang proyek sampai Milestone 3, terutama Minggu 13 sampai 17 (fitur akhir, laporan akhir, buku manual, poster, video, demo, perbaikan setelah Demo Day), beserta buktinya (modul, halaman laporan, commit, dokumen). Bila ini Anda sendiri, tulis apa yang Anda kerjakan. Contoh: Membuat modul login dan dashboard admin (commit a1b2c3d), menulis Bab 4.2 dan 4.3 laporan, mengambil tangkapan layar untuk buku manual.')
       .setRequired(true).getId();
     slots.push({ namaId: namaId, diriId: diriId, gridId: gridId, poinId: poinId, uraianId: uraianId });
     if (k === UKURAN_TIM.min || k === UKURAN_TIM.min + 1) {
@@ -135,13 +135,14 @@ function buatFormPenilaian360() {
   // Halaman penutup
   const halPenutup = form.addPageBreakItem().setTitle('Penutup');
   const buktiId = form.addParagraphTextItem().setTitle('Bukti kontribusi Anda (opsional)')
-    .setHelpText('Tautan commit, berkas, atau dokumen yang menunjukkan pekerjaan Anda.').getId();
+    .setHelpText('Tautan commit, berkas, atau dokumen yang menunjukkan pekerjaan Anda. Contoh: https://github.com/nama-tim/simpan/commits?author=budi').getId();
   const terbaikId = form.addParagraphTextItem().setTitle('Siapa yang paling berkontribusi dalam tim sampai akhir proyek, dan mengapa?')
+    .setHelpText('Tulis nama lengkap dan alasannya dengan pekerjaan nyata. Contoh: Budi Santoso, karena menyelesaikan modul pembayaran dan memperbaiki bug sebelum Demo Day.')
     .setRequired(true).getId();
   const pasifId = form.addParagraphTextItem().setTitle('Adakah anggota yang hampir tidak berkontribusi? Jelaskan.')
-    .setHelpText('Tulis nama dan alasannya. Bila tidak ada, tulis "Tidak ada".').setRequired(true).getId();
+    .setHelpText('Tulis nama dan alasannya. Bila tidak ada, tulis "Tidak ada". Contoh: Ani Lestari, tidak mengerjakan tugas modul laporan dan jarang hadir rapat.').setRequired(true).getId();
   const komentarId = form.addParagraphTextItem().setTitle('Komentar tambahan (opsional)')
-    .setHelpText('Hal lain yang perlu diketahui koordinator.').getId();
+    .setHelpText('Hal lain yang perlu diketahui dosen atau koordinator. Contoh: Ada anggota yang keluar di Minggu 14. Kosongkan bila tidak ada.').getId();
 
   // Percabangan: setelah anggota ke-4 dan ke-5, tanyakan apakah ada anggota berikutnya
   [UKURAN_TIM.min, UKURAN_TIM.min + 1].forEach(function (k) {

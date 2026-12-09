@@ -151,7 +151,7 @@ function buatFormSurveiPBL() {
     .setChoiceValues(MASALAH).showOtherOption(true).setRequired(true).setValidation(maksimal_(3));
   form.addParagraphTextItem()
     .setTitle('Saran perbaikan atau hal baik yang sebaiknya dipertahankan (opsional) / Suggestions for improvement or good things to keep (optional)')
-    .setHelpText('Jangan menulis nama orang. Do not write anyone\'s name.');
+    .setHelpText('Jangan menulis nama orang. Do not write anyone\'s name. Contoh / Example: Jadwal konsultasi dengan dosen sebaiknya tetap tiap minggu. / Weekly consultation slots with lecturers should be kept.');
 
   // Navigasi: pilihan kelompok membuka bagiannya, lalu semua lanjut ke bagian umum.
   qKelompok.setChoices(KELOMPOK.map(function (k, i) { return qKelompok.createChoice(k.label, halaman[i]); }));
