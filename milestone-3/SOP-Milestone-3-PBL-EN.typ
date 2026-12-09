@@ -293,8 +293,6 @@ Fill in the contribution table in Section 5.2 together as a team, with evidence 
 
 == 16. Contacts
 <contacts>
-Class reference lecturer: see the list in the PBL document folder.
-
 PBL Coordinator: Dian Hanifudin Subhi, S.Kom., M.Kom. (dhanifudin\@polinema.ac.id)
 
 PBL document folder: https:\/\/drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing

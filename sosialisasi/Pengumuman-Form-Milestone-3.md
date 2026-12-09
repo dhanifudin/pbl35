@@ -8,6 +8,7 @@ Form pengumpulan Milestone 3 sudah bisa diisi 🙏
 _Form pengumpulan:_ [link form]
 _Batas akhir:_ Jumat 25 Desember 2026, pukul 23.59 WIB
 _SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
+SOP tersedia dalam bahasa Indonesia dan Inggris (_English version available_). Jika ada perbedaan, versi bahasa Indonesia yang berlaku.
 
 Cara mengisi:
 1. *Yang mengisi adalah Ketua Tim*, satu kali untuk satu tim. Masuk dengan akun Polinema.

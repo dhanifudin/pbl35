@@ -23,6 +23,7 @@ Milestone 3 adalah tahap akhir PBL semester ini. Ringkasnya:
 
 _Form pengumpulan:_ menyusul (TBA), akan diumumkan di grup ini
 _SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
+SOP tersedia dalam bahasa Indonesia dan Inggris (_English version available_). Jika ada perbedaan, versi bahasa Indonesia yang berlaku.
 
 Mohon Bapak/Ibu meneruskan informasi ini kepada mahasiswa di kelas masing-masing, dan mengingatkan mereka membaca SOP Milestone 3 lebih dulu, terutama bagian isi buku manual, poster, dan video.
 

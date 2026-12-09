@@ -36,6 +36,7 @@ Jumat 25 Desember 2026, pukul 23.59 WIB, untuk semua dokumen. Kirim lebih awal s
 
 _Form pengumpulan:_ menyusul (TBA), akan diumumkan di grup ini
 _SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
+SOP tersedia dalam bahasa Indonesia dan Inggris (_English version available_). Jika ada perbedaan, versi bahasa Indonesia yang berlaku.
 
 Baca SOP Milestone 3 dulu, terutama bagian buku manual, poster, dan video, supaya tidak ada yang terlewat.
 

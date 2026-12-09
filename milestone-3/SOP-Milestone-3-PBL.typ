@@ -291,8 +291,6 @@ Isi tabel kontribusi di Bab 5.2 bersama tim, dengan bukti yang bisa diperiksa.
 
 == 16. Kontak
 <kontak>
-Dosen rujukan kelas: lihat daftar di folder dokumen PBL.
-
 Koordinator PBL: Dian Hanifudin Subhi, S.Kom., M.Kom. (dhanifudin\@polinema.ac.id)
 
 Folder dokumen PBL: https:\/\/drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
