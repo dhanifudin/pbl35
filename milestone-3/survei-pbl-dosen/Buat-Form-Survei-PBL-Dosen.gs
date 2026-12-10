@@ -6,7 +6,7 @@
  *
  * Isi diadopsi dari survei monev dosen sebelumnya (monev/Survei-Monev-PBL-Dosen.md dan
  * monev/Prompt-Claude-Chrome-Form-Dosen.md): kode butir, teks pertanyaan, dan pilihan jawaban sama,
- * sehingga hasilnya sebanding. Penyesuaian hanya judul, batas akhir, dan rujukan "Milestone 2".
+ * sehingga hasilnya sebanding. Penyesuaian: judul, batas akhir, rujukan "Milestone 2", dan tambahan bagian pelaksanaan pembelajaran per mata kuliah serta koordinasi dan beban dosen (butir A, B, K).
  *
  * Cara pakai: buka https://script.google.com dengan akun Polinema koordinator, buat proyek baru,
  * tempel berkas ini, jalankan buatFormSurveiPBLDosen, dan beri izin. Tautan form dan tautan edit
@@ -65,6 +65,103 @@ const P1_DOSEN = [
   'Mitra atau calon pengguna', 'Penggunaan AI oleh mahasiswa', 'Beban mengampu dan membimbing PBL',
 ];
 
+// ---- Pelaksanaan pembelajaran per mata kuliah yang diampu (blok diulang sampai 3 kali; tiap dosen mengampu maks. 3 mata kuliah PBL)
+const BLOK_MK_DOSEN = 3;
+const YA_SEBAGIAN_DOSEN = ['Ya', 'Sebagian', 'Tidak'];
+const TUGAS_BENTUK_DOSEN = [
+  'Hasil kerja proyek tim PBL', 'Latihan dengan konteks proyek', 'Latihan umum di luar proyek',
+  'Tugas individu di luar proyek', 'Kuis atau ujian',
+];
+const TUGAS_PORSI_DOSEN = ['Tidak dinilai dari proyek', '1-25%', '26-50%', '> 50%'];
+const TUGAS_FREKUENSI_DOSEN = ['Satu kali di awal', 'Tiap milestone', 'Tiap minggu', 'Tiap pertemuan'];
+const TUGAS_DISUSUN_DOSEN = [
+  'Saya susun sendiri', 'Disusun bersama dosen mata kuliah lain', 'Mengikuti panduan koordinator PBL',
+  'Disesuaikan dengan proyek tiap tim', 'Sama untuk semua tim',
+];
+const RUBRIK_DOSEN = [
+  'Sebelum semester dimulai', 'Di awal semester', 'Menjelang tiap milestone',
+  'Setelah tugas dikumpulkan', 'Tidak ada rubrik tertulis',
+];
+const WAKTU_KELAS_DOSEN = [
+  'Penjelasan materi', 'Praktik atau latihan', 'Konsultasi proyek tim', 'Presentasi dan review',
+];
+const WAKTU_KELAS_KOLOM_DOSEN = ['Hampir tidak ada', 'Sebagian kecil', 'Sekitar separuh', 'Sebagian besar'];
+const METODE_DOSEN = [
+  'Kuliah tatap muka', 'Demonstrasi atau live coding', 'Studi kasus', 'Diskusi kelompok', 'Konsultasi per tim',
+  'Materi dipelajari mahasiswa sebelum kelas', 'Proyek dikerjakan di kelas',
+];
+const KAITAN_PROYEK_DOSEN = [
+  'Materi diberikan sebelum tim membutuhkannya untuk milestone.',
+  'Contoh dan latihan memakai konteks proyek tim.',
+  'Urutan materi disesuaikan dengan jadwal milestone.',
+];
+const KONSULTASI_JUMLAH_DOSEN = ['0 kali', '1-2 kali', '3-5 kali', 'Lebih dari 5 kali'];
+const KONSULTASI_BENTUK_DOSEN = [
+  'Terjadwal, tatap muka', 'Sesuai permintaan tim', 'Daring atau lewat pesan', 'Review tiap milestone',
+];
+const UMPAN_BALIK_DOSEN = ['Paling lama 1 minggu', '1-2 minggu', 'Lebih dari 2 minggu', 'Hanya saat milestone'];
+const KEBIJAKAN_AI_DOSEN = ['Dilarang', 'Boleh dengan pernyataan penggunaan', 'Dibebaskan', 'Belum ada kebijakan'];
+const KOORDINASI_DOSEN = [
+  'Dosen mata kuliah lain mengetahui progres proyek tim.',
+  'Arahan dosen antar mata kuliah konsisten satu sama lain.',
+  'Tenggat tugas antar mata kuliah dikoordinasikan.',
+  'Tim tahu harus menghubungi dosen siapa ketika ada kendala proyek.',
+];
+const SERING_DOSEN = ['1 - Tidak pernah', '2 - Jarang', '3 - Kadang-kadang', '4 - Sering', '5 - Selalu'];
+const KOORDINASI_FREKUENSI_DOSEN = [
+  'Tenggat tugas antar mata kuliah bertabrakan.',
+  'Kendala tim baru diketahui dosen saat review milestone.',
+];
+const WAKTU_PERSIAPAN_DOSEN = ['Kurang dari 1 jam', '1-3 jam', '4-6 jam', 'Lebih dari 6 jam'];
+const BENTUK_KOORDINASI_DOSEN = ['Rapat koordinasi', 'Grup WhatsApp', 'Dokumen bersama', 'Tidak ada koordinasi khusus'];
+
+/** Satu blok pertanyaan untuk satu mata kuliah yang diampu. Mengembalikan {halaman, lanjut}. */
+function tambahBlokMkDosen_(form, k) {
+  const hal = form.addPageBreakItem().setTitle('Mata Kuliah yang Diampu ' + k + ' dari ' + BLOK_MK_DOSEN)
+    .setHelpText('Jawab untuk satu mata kuliah PBL yang Bapak/Ibu ampu: cara memberi tugas dan cara mengajar.');
+  form.addListItem().setTitle('Mata kuliah (' + k + ')').setChoiceValues(MK_DOSEN).setRequired(true);
+
+  // Pemberian tugas
+  form.addCheckboxItem().setTitle('Bentuk tugas utama pada mata kuliah ini (maksimal 2) (' + k + ')')
+    .setChoiceValues(TUGAS_BENTUK_DOSEN).showOtherOption(true).setRequired(true).setValidation(maksimalDosen_(2));
+  form.addMultipleChoiceItem().setTitle('Tugas mata kuliah ini merupakan bagian dari proyek tim, bukan tugas tambahan. (' + k + ')')
+    .setChoiceValues(YA_SEBAGIAN_DOSEN).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('Porsi nilai mata kuliah ini yang berasal dari proyek PBL (' + k + ')')
+    .setChoiceValues(TUGAS_PORSI_DOSEN).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('Seberapa sering tugas diberikan? (' + k + ')')
+    .setChoiceValues(TUGAS_FREKUENSI_DOSEN).showOtherOption(true).setRequired(true);
+  form.addCheckboxItem().setTitle('Bagaimana tugas disusun? (' + k + ')')
+    .setChoiceValues(TUGAS_DISUSUN_DOSEN).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('Kapan rubrik atau kriteria penilaian disampaikan kepada mahasiswa? (' + k + ')')
+    .setChoiceValues(RUBRIK_DOSEN).setRequired(true);
+
+  // Cara mengajar
+  form.addGridItem().setTitle('Bagaimana waktu kelas dipakai? (' + k + ')')
+    .setRows(WAKTU_KELAS_DOSEN).setColumns(WAKTU_KELAS_KOLOM_DOSEN).setRequired(true);
+  form.addCheckboxItem().setTitle('Metode mengajar utama (maksimal 3) (' + k + ')')
+    .setChoiceValues(METODE_DOSEN).showOtherOption(true).setRequired(true).setValidation(maksimalDosen_(3));
+  form.addGridItem().setTitle('Kaitan materi dengan proyek (' + k + ')')
+    .setRows(KAITAN_PROYEK_DOSEN).setColumns(YA_SEBAGIAN_DOSEN).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('Sejak awal semester, berapa kali Bapak/Ibu berkonsultasi dengan tiap tim di luar jam kuliah? (' + k + ')')
+    .setChoiceValues(KONSULTASI_JUMLAH_DOSEN).setRequired(true);
+  form.addCheckboxItem().setTitle('Bentuk konsultasi dengan tim (' + k + ')')
+    .setChoiceValues(KONSULTASI_BENTUK_DOSEN).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('Berapa lama umpan balik atas tugas atau milestone biasanya diberikan? (' + k + ')')
+    .setChoiceValues(UMPAN_BALIK_DOSEN).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('Kebijakan penggunaan AI pada tugas mata kuliah ini (' + k + ')')
+    .setChoiceValues(KEBIJAKAN_AI_DOSEN).setRequired(true);
+  form.addParagraphTextItem().setTitle('Apa kendala terbesar saat mengajar mata kuliah ini dalam PBL? (' + k + ')')
+    .setHelpText('Jangan menulis nama orang. Contoh: Materi sering terlambat dibanding kebutuhan milestone; tim lebih mengutamakan tugas mata kuliah lain.')
+    .setRequired(true);
+
+  let lanjut = null;
+  if (k < BLOK_MK_DOSEN) {
+    lanjut = form.addMultipleChoiceItem().setTitle('Apakah Bapak/Ibu mengampu mata kuliah PBL lain yang ingin dijawab? (' + k + ')')
+      .setRequired(true);
+  }
+  return { halaman: hal, lanjut: lanjut };
+}
+
 function maksimalDosen_(n) {
   return FormApp.createCheckboxValidation().setHelpText('Pilih paling banyak ' + n + '.').requireSelectAtMost(n).build();
 }
@@ -74,7 +171,7 @@ function buatFormSurveiPBLDosen() {
   form.setDescription(
     'Survei ini bertujuan mengetahui pendapat dosen pengampu tentang pelaksanaan PBL: hal yang sudah baik, hal yang perlu diperbaiki, dan saran untuk semester berikutnya. ' +
     'Hasilnya dipakai manajemen jurusan untuk memeriksa pelaksanaan PBL dari sudut pandang dosen. ' +
-    'Pengisian membutuhkan sekitar 8 menit dan diisi satu kali sampai ' + BATAS_AKHIR_SURVEI_DOSEN + '. ' +
+    'Pengisian membutuhkan sekitar 15 sampai 18 menit (bagian per mata kuliah diisi untuk tiap mata kuliah PBL yang diampu, maksimal tiga) dan diisi satu kali sampai ' + BATAS_AKHIR_SURVEI_DOSEN + '. ' +
     'Bagi dosen yang mengampu lebih dari satu kelas, jawablah berdasarkan gambaran umum seluruh kelas yang diampu.\n\n' +
     'Privasi. Data yang terkumpul akan disimpan dalam bentuk anonim dan data individu tidak akan ditampilkan kepada siapa pun. ' +
     'Alamat email hanya dipakai untuk memastikan satu dosen mengisi satu kali, lalu dipisahkan dari jawaban sebelum analisis. ' +
@@ -102,7 +199,31 @@ function buatFormSurveiPBLDosen() {
   form.addMultipleChoiceItem().setTitle('Berapa semester Bapak/Ibu telah mengampu PBL sebelum semester ini?').setRequired(true)
     .setChoiceValues(['Belum pernah', '1 semester', '2 semester', '3 semester atau lebih']);
 
-  // Bagian 2: Opini tentang Pelaksanaan PBL (O1-O12, M1, M2)
+  // Bagian 2: pelaksanaan pembelajaran di mata kuliah yang diampu (maks. 3 blok) lalu koordinasi
+  const blok = [];
+  for (let k = 1; k <= BLOK_MK_DOSEN; k++) blok.push(tambahBlokMkDosen_(form, k));
+
+  const halKoordinasi = form.addPageBreakItem().setTitle('Koordinasi dan Beban Dosen')
+    .setHelpText('Bagian ini sekali saja, berlaku untuk seluruh mata kuliah PBL yang Bapak/Ibu ampu.');
+  form.addGridItem().setTitle('Koordinasi antar dosen')
+    .setRows(KOORDINASI_DOSEN).setColumns(YA_SEBAGIAN_DOSEN).setRequired(true);
+  form.addGridItem().setTitle('Sejak awal semester...')
+    .setRows(KOORDINASI_FREKUENSI_DOSEN).setColumns(SERING_DOSEN).setRequired(true);
+  form.addMultipleChoiceItem().setTitle('Rata-rata waktu per minggu untuk menyiapkan dan membimbing PBL di luar jam tatap muka')
+    .setChoiceValues(WAKTU_PERSIAPAN_DOSEN).setRequired(true);
+  form.addCheckboxItem().setTitle('Bentuk koordinasi antar dosen yang berjalan').setChoiceValues(BENTUK_KOORDINASI_DOSEN)
+    .showOtherOption(true).setRequired(true);
+
+  // Percabangan: "ada mata kuliah lain?" membuka blok berikutnya, selain itu lanjut ke koordinasi
+  blok.forEach(function (b, i) {
+    if (!b.lanjut) return;
+    b.lanjut.setChoices([
+      b.lanjut.createChoice('Ya, ada mata kuliah berikutnya', blok[i + 1].halaman),
+      b.lanjut.createChoice('Tidak, hanya mata kuliah ini', halKoordinasi),
+    ]);
+  });
+
+  // Bagian 3: Opini tentang Pelaksanaan PBL (O1-O12, M1, M2)
   form.addPageBreakItem().setTitle('Opini tentang Pelaksanaan PBL');
   form.addGridItem().setTitle('Seberapa setuju Bapak/Ibu dengan pernyataan berikut?')
     .setRows(O_DOSEN).setColumns(SETUJU_DOSEN).setRequired(true);
