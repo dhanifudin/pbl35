@@ -1,7 +1,11 @@
 /**
  * Membuat Google Form "Survei Pelaksanaan PBL untuk Dosen" (akhir semester, Milestone 3).
  *
- * Versi ringkas dari survei monev dosen (monev/Survei-Monev-PBL-Dosen.md), sekitar 5 sampai 8 menit.
+ * Tujuan: bahan bagi manajemen jurusan untuk memeriksa pelaksanaan PBL dari sudut pandang dosen
+ * pengampu (alur, jadwal, bimbingan, penilaian, koordinasi, beban mengampu, dan dukungan jurusan).
+ * Hasil dilaporkan kepada manajemen jurusan dalam bentuk gabungan.
+ *
+ * Versi ringkas dari survei monev dosen (monev/Survei-Monev-PBL-Dosen.md), sekitar 8 menit.
  * Kode butir pada bagian yang sebanding sama dengan survei mahasiswa (Buat-Form-Survei-PBL.gs) agar
  * hasilnya bisa dibandingkan: pernyataan pelaksanaan, manfaat, hal baik, dan hal bermasalah.
  *
@@ -47,6 +51,13 @@ const M3_DOSEN = [
   'Demo Day langsung membantu saya menilai capaian tim.',
   'Form pengumpulan dan survei mahasiswa tidak merepotkan saya sebagai dosen.',
 ];
+const J_DOSEN = [
+  'J1. Koordinator PBL memberi informasi, jadwal, dan arahan yang jelas dan tepat waktu.',
+  'J2. Beban mengampu PBL (bimbingan, penilaian, rapat koordinasi) diakui dan sesuai dengan pembagian beban kerja dosen.',
+  'J3. Jadwal kuliah, ruang, dan hari hadir dosen mendukung pelaksanaan bimbingan dan Demo Day PBL.',
+  'J4. Ruang, perangkat, server, dan anggaran yang dibutuhkan PBL disediakan jurusan dengan memadai.',
+  'J5. Masukan dosen tentang pelaksanaan PBL ditindaklanjuti oleh jurusan.',
+];
 const L_DOSEN = [
   'L1. PBL meningkatkan keterampilan teknis mahasiswa.',
   'L2. PBL meningkatkan kemampuan kerja sama dan komunikasi mahasiswa.',
@@ -75,9 +86,9 @@ function maksimalDosen_(n) {
 function buatFormSurveiPBLDosen() {
   const form = FormApp.create(JUDUL_FORM_SURVEI_DOSEN);
   form.setDescription(
-    'Survei ini mengumpulkan pendapat dosen pengampu tentang pelaksanaan PBL semester ini: hal yang sudah baik, hal yang perlu diperbaiki, dan saran untuk semester berikutnya. ' +
-    'Sekitar 5 sampai 8 menit. Mohon diisi satu kali sampai ' + BATAS_AKHIR_SURVEI_DOSEN + '. Bagi dosen yang mengampu lebih dari satu kelas, jawablah berdasarkan gambaran umum seluruh kelas yang diampu.\n\n' +
-    'Privasi: data disimpan anonim dan jawaban individu tidak akan ditampilkan kepada siapa pun. Alamat email hanya dipakai agar satu dosen mengisi satu kali dan untuk mengingatkan yang belum mengisi, lalu dipisahkan dari jawaban sebelum dianalisis. Hasil hanya dilaporkan dalam bentuk gabungan.'
+    'Survei ini dipakai manajemen jurusan untuk memeriksa pelaksanaan PBL dari sudut pandang dosen pengampu: alur dan jadwal, bimbingan, penilaian, koordinasi antar dosen, beban mengampu, dan dukungan jurusan. ' +
+    'Hasilnya menjadi bahan evaluasi dan perbaikan PBL di semester berikutnya. Sekitar 8 menit. Mohon diisi satu kali sampai ' + BATAS_AKHIR_SURVEI_DOSEN + '. Bagi dosen yang mengampu lebih dari satu kelas, jawablah berdasarkan gambaran umum seluruh kelas yang diampu.\n\n' +
+    'Privasi: data disimpan anonim dan jawaban individu tidak akan ditampilkan kepada siapa pun. Alamat email hanya dipakai agar satu dosen mengisi satu kali dan untuk mengingatkan yang belum mengisi, lalu dipisahkan dari jawaban sebelum dianalisis. Hasil dilaporkan kepada manajemen jurusan hanya dalam bentuk gabungan.'
   );
   form.setCollectEmail(true);
   form.setLimitOneResponsePerUser(true);   // butuh login akun Google
@@ -110,7 +121,15 @@ function buatFormSurveiPBLDosen() {
   form.addCheckboxItem().setTitle('M2. Mata kuliah mana yang paling perlu diselaraskan dengan proyek? (maks. 2)')
     .setChoiceValues(MK_DOSEN.concat(['Tidak ada'])).setRequired(true).setValidation(maksimalDosen_(2));
 
-  // Bagian 3: manfaat, baik, bermasalah
+  // Bagian 3: dukungan jurusan dan pengelolaan
+  form.addPageBreakItem().setTitle('Dukungan Jurusan dan Pengelolaan PBL')
+    .setHelpText('Bagian ini untuk manajemen jurusan: apa yang sudah mendukung dan apa yang perlu diputuskan atau disediakan jurusan.');
+  form.addGridItem().setTitle('Dukungan jurusan (skala 1-5)').setRows(J_DOSEN).setColumns(SETUJU_DOSEN).setRequired(true);
+  form.addParagraphTextItem().setTitle('J6. Hal apa yang perlu diputuskan atau disediakan jurusan agar PBL berjalan lebih baik?')
+    .setHelpText('Contoh: Jadwal bimbingan PBL diberi slot tetap di jadwal kuliah; beban mengampu PBL dihitung pada pembagian SKS. Jangan menulis nama orang.')
+    .setRequired(true);
+
+  // Bagian 4: manfaat, baik, bermasalah
   form.addPageBreakItem().setTitle('Manfaat, Hal Baik, dan Perbaikan');
   form.addGridItem().setTitle('Manfaat PBL (skala 1-5)').setRows(L_DOSEN).setColumns(SETUJU_DOSEN).setRequired(true);
   form.addCheckboxItem().setTitle('G1. Hal apa yang paling baik dari pelaksanaan PBL sejauh ini? (maks. 3)')
