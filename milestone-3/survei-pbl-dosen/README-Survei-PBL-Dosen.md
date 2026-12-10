@@ -1,20 +1,22 @@
 # Survei Pelaksanaan PBL untuk Dosen
 
-`Buat-Form-Survei-PBL-Dosen.gs` membuat Google Form survei untuk dosen pengampu PBL, pasangan survei mahasiswa di `../survei-pbl/`. Versi ringkas dari `../../monev/Survei-Monev-PBL-Dosen.md`, sekitar 8 menit. **Tujuan:** bahan bagi manajemen jurusan untuk memeriksa pelaksanaan PBL dari sudut pandang dosen pengampu (alur, jadwal, bimbingan, penilaian, koordinasi, beban mengampu, dan dukungan jurusan), lalu memperbaikinya di semester berikutnya. Hasil dilaporkan kepada manajemen jurusan dalam bentuk gabungan. Batas akhir bawaan: **Jumat 25 Desember 2026, pukul 23.59 WIB** (`BATAS_AKHIR_SURVEI_DOSEN`).
+`Buat-Form-Survei-PBL-Dosen.gs` membuat Google Form survei untuk dosen pengampu PBL, pasangan survei mahasiswa di `../survei-pbl/`.
+
+**Tujuan:** bahan bagi manajemen jurusan untuk memeriksa pelaksanaan PBL dari sudut pandang dosen pengampu. Hasil dilaporkan kepada manajemen jurusan hanya dalam bentuk gabungan (agregat).
+
+**Isi diadopsi dari survei monev dosen sebelumnya** (`../../monev/Survei-Monev-PBL-Dosen.md` dan `../../monev/Prompt-Claude-Chrome-Form-Dosen.md`). Kode butir, teks pertanyaan, dan pilihan jawaban sama, sehingga hasilnya sebanding. Penyesuaian hanya judul, batas akhir (**Jumat 25 Desember 2026, pukul 23.59 WIB**, `BATAS_AKHIR_SURVEI_DOSEN`), dan rujukan "menuju Milestone 2" yang diganti "untuk semester berikutnya". Sekitar 8 menit.
 
 ## Isi
 
-- **Persetujuan dan identitas:** program studi, semester, mata kuliah, kelas yang diampu, pengalaman mengampu PBL (C0, I2 sampai I6).
-- **Pelaksanaan PBL:** dua belas pernyataan skala 1–5 (O1 sampai O12, sama dengan survei monev dosen), empat pernyataan tentang Milestone 3 (Penilaian 360, dokumen akhir, Demo Day, beban form), serta mata kuliah yang paling membantu dan yang paling perlu diselaraskan (M1, M2).
-- **Dukungan jurusan dan pengelolaan:** lima pernyataan skala 1–5 (J1 sampai J5: informasi koordinator, pengakuan beban mengampu, jadwal dan ruang, ruang dan anggaran, tindak lanjut masukan) dan satu isian wajib J6 tentang hal yang perlu diputuskan atau disediakan jurusan. Butir J adalah butir baru, khusus untuk manajemen.
-- **Manfaat, hal baik, dan perbaikan:** lima pernyataan manfaat (L1 sampai L5), hal paling baik (G1, maks. 3), hal paling bermasalah (P1, maks. 3), dampak (P2), beban mengampu (P3), saran konkret (P4), dan praktik yang dipertahankan (G2).
-
-Kode butir O, L, G, dan P sama dengan survei monev dosen dan sebanding dengan survei mahasiswa, sehingga hasil dosen dan mahasiswa bisa dibandingkan. Empat pernyataan Milestone 3 adalah butir baru.
+1. **Persetujuan dan identitas:** persetujuan privasi, program studi, semester, mata kuliah (13 pilihan), kelas, pengalaman mengampu PBL. Email dikumpulkan otomatis.
+2. **Opini tentang pelaksanaan PBL:** kisi skala 1–5 dengan 12 pernyataan (O1 sampai O12), serta mata kuliah yang paling membantu dan paling perlu diselaraskan (M1, M2; maks. 2).
+3. **Opini tentang manfaat PBL:** kisi 5 pernyataan (L1 sampai L5).
+4. **Hal yang baik dan yang perlu diperbaiki:** hal paling baik (G1, maks. 3), hal paling bermasalah (P1, maks. 3), dampak (P2), beban mengampu (P3), saran perbaikan konkret (P4), dan praktik yang dipertahankan (G2, opsional).
 
 ## Langkah
 
-1. Buka https://script.google.com dengan akun Polinema koordinator, buat proyek baru, tempel isi `.gs`, jalankan `buatFormSurveiPBLDosen`, dan beri izin. Konstanta dan fungsi memakai akhiran `_DOSEN` / `Dosen`, jadi file ini boleh berada di proyek yang sama dengan skrip lain di folder `milestone-3`.
-2. Kirim satu tanggapan uji, pastikan semua halaman tampil, lalu hapus tanggapan uji.
+1. Buka https://script.google.com dengan akun Polinema koordinator, buat proyek baru, tempel isi `.gs`, jalankan `buatFormSurveiPBLDosen`, dan beri izin. Konstanta dan fungsi memakai akhiran `_DOSEN` / `Dosen`, jadi berkas ini boleh berada di proyek yang sama dengan skrip lain di folder `milestone-3`.
+2. Kirim satu tanggapan uji, pastikan semua bagian tampil, lalu hapus tanggapan uji.
 3. Hubungkan tanggapan ke Google Sheets.
 4. Bagikan tautan peserta di grup WhatsApp dosen PBL.
 5. Setelah batas akhir, matikan "Menerima tanggapan".
