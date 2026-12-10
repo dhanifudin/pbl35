@@ -10,8 +10,8 @@
  * Execution log. Lihat README-Survei-PBL.md.
  */
 
-const BATAS_AKHIR = 'Jumat 25 Desember 2026, pukul 23.59 WIB';
-const JUDUL_FORM = 'Survei Pelaksanaan PBL (Semester Gasal 2026/2027)';
+const BATAS_AKHIR_SURVEI = 'Jumat 25 Desember 2026, pukul 23.59 WIB';
+const JUDUL_FORM_SURVEI = 'Survei Pelaksanaan PBL (Semester Gasal 2026/2027)';
 
 const KELOMPOK = [
   { label: 'TI Semester 3', kode: 'TI-2', huruf: 'ABCDEFGHI',
@@ -82,9 +82,9 @@ function maksimal_(n) {
 }
 
 function buatFormSurveiPBL() {
-  const form = FormApp.create(JUDUL_FORM);
+  const form = FormApp.create(JUDUL_FORM_SURVEI);
   form.setDescription(
-    'Survei ini WAJIB diisi setiap mahasiswa PBL, satu kali, sampai ' + BATAS_AKHIR + '. Waktu mengisi sekitar 5 menit.\n\n' +
+    'Survei ini WAJIB diisi setiap mahasiswa PBL, satu kali, sampai ' + BATAS_AKHIR_SURVEI + '. Waktu mengisi sekitar 5 menit.\n\n' +
     'Tujuannya memperbaiki cara PBL dijalankan, bukan menilai mahasiswa. Jawaban tidak memengaruhi nilai.\n\n' +
     'Privasi: alamat email hanya dipakai supaya satu orang mengisi satu kali dan untuk mengingatkan yang belum mengisi. ' +
     'Email dipisahkan dari jawaban sebelum dianalisis, dan hasil hanya dilaporkan dalam bentuk gabungan.'

@@ -13,11 +13,11 @@
  * Form ini tidak ditutup otomatis. Koordinator menutupnya secara manual setelah batas akhir.
  */
 
-const BATAS_AKHIR = 'Jumat 25 Desember 2026, pukul 23.59 WIB';
-const JUDUL_FORM = 'Pengumpulan Milestone 3 (Final) PBL';
+const BATAS_AKHIR_PENGUMPULAN = 'Jumat 25 Desember 2026, pukul 23.59 WIB';
+const JUDUL_FORM_PENGUMPULAN = 'Pengumpulan Milestone 3 (Final) PBL';
 const LINK_INFORMASI = 'https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing';
 
-const KELAS = [
+const KELAS_PENGUMPULAN = [
   'TI-2A', 'TI-2B', 'TI-2C', 'TI-2D', 'TI-2E', 'TI-2F', 'TI-2G', 'TI-2H', 'TI-2I',
   'TI-3A', 'TI-3B', 'TI-3C', 'TI-3D', 'TI-3E', 'TI-3F', 'TI-3G', 'TI-3H', 'TI-3I',
   'SIB-2A', 'SIB-2B', 'SIB-2C', 'SIB-2D', 'SIB-2E', 'SIB-2F', 'SIB-2G',
@@ -39,12 +39,12 @@ const PERNYATAAN = [
 ];
 
 function buatFormPengumpulanM3() {
-  const form = FormApp.create(JUDUL_FORM);
+  const form = FormApp.create(JUDUL_FORM_PENGUMPULAN);
 
   form.setDescription(
     'Form ini digunakan untuk mengumpulkan dokumen akhir PBL (Milestone 3, Demo Day).\n\n' +
     '• Satu tim mengumpulkan satu paket. Form diisi oleh Ketua Tim.\n' +
-    '• Batas akhir pengumpulan: ' + BATAS_AKHIR + '.\n' +
+    '• Batas akhir pengumpulan: ' + BATAS_AKHIR_PENGUMPULAN + '.\n' +
     '• Yang dikumpulkan: laporan akhir, buku manual, poster (A2 tegak), dan slide presentasi dalam bentuk PDF; tautan repositori kode dan tautan video promosi (YouTube unlisted). Penilaian 360 putaran kedua dan survei pelaksanaan PBL diisi tiap anggota lewat form terpisah.\n' +
     '• Aturan lengkap ada di SOP Milestone 3, di folder berikut: ' + LINK_INFORMASI + '\n' +
     '• Nama berkas: M3_<Kelas>_<NamaTim>_Laporan.pdf, _Manual.pdf, _Poster.pdf, dan _Slide.pdf.'
@@ -63,7 +63,7 @@ function buatFormPengumpulanM3() {
     'Teknik Informatika (TI)', 'Sistem Informasi Bisnis (SIB)']).setRequired(true);
   form.addMultipleChoiceItem().setTitle('Tingkat dan Semester').setChoiceValues([
     'Tingkat 2, Semester 3', 'Tingkat 3, Semester 5']).setRequired(true);
-  form.addListItem().setTitle('Kelas').setChoiceValues(KELAS).setRequired(true);
+  form.addListItem().setTitle('Kelas').setChoiceValues(KELAS_PENGUMPULAN).setRequired(true);
   form.addTextItem().setTitle('Nama Tim').setHelpText('Sama dengan proposal dan laporan. Contoh: SIMPAN').setRequired(true);
   form.addTextItem().setTitle('Judul Produk').setHelpText('Sama dengan laporan akhir. Contoh: SIMPAN, Aplikasi Manajemen Inventaris UMKM').setRequired(true);
   form.addTextItem().setTitle('Nama Ketua Tim').setHelpText('Nama lengkap sesuai data akademik. Contoh: Budi Santoso').setRequired(true);

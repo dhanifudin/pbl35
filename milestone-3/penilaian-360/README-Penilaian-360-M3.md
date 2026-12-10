@@ -12,7 +12,7 @@ Form dibuka **Senin 14 Desember 2026** dan ditutup **Jumat 25 Desember 2026, puk
 1. Buka https://script.google.com dengan akun Polinema koordinator dan buat **proyek baru** (bukan proyek Milestone 2, karena ID form dan Rekap disimpan di Script Properties proyek). Tempel isi `Buat-Form-Penilaian-360-M3.gs`.
 2. Buka spreadsheet "Rekap Penilaian 360 PBL (Milestone 2)", salin ID-nya (bagian antara `/d/` dan `/edit` pada tautan), lalu isikan ke `REKAP_PUTARAN_1_ID`. Bila dikosongkan, perbandingan dilewati dan Rekap sama seperti Milestone 2. Akun skrip harus punya akses baca ke spreadsheet itu.
 3. Salin juga `ALIAS_TIM` dan `ALIAS_NAMA` dari proyek Milestone 2 bila sudah dipakai, agar nama yang sudah dikoreksi tetap cocok.
-4. Pastikan `BATAS_AKHIR` dan daftar `KELAS` sudah benar, jalankan `buatFormPenilaian360`, dan beri izin. Execution log memuat tautan form peserta, tautan edit, spreadsheet data mentah (hanya koordinator), dan spreadsheet Rekap.
+4. Pastikan `BATAS_AKHIR_360` dan daftar `KELAS_360` sudah benar, jalankan `buatFormPenilaian360`, dan beri izin. Execution log memuat tautan form peserta, tautan edit, spreadsheet data mentah (hanya koordinator), dan spreadsheet Rekap.
 5. Jalankan `pasangTrigger` satu kali.
 6. Kirim satu tanggapan uji (empat anggota), pastikan Rekap terisi, hapus tanggapan uji dari data mentah, lalu jalankan `hitungRekap` lagi.
 7. Bagikan tautan peserta di grup WhatsApp PBL dan folder dokumen PBL pada 14 Desember 2026.

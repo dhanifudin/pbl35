@@ -17,7 +17,7 @@
  *
  * Cara pakai (README-Penilaian-360.md memuat rincian):
  * 1. Buka https://script.google.com dengan akun Polinema koordinator, buat proyek baru.
- * 2. Tempel seluruh isi berkas ini, cek BATAS_AKHIR, dan isi REKAP_PUTARAN_1_ID (ID spreadsheet
+ * 2. Tempel seluruh isi berkas ini, cek BATAS_AKHIR_360, dan isi REKAP_PUTARAN_1_ID (ID spreadsheet
  *    "Rekap Penilaian 360 PBL (Milestone 2)", bagian antara /d/ dan /edit pada tautannya).
  * 3. Jalankan buatFormPenilaian360 (beri izin). Tautan form, spreadsheet data mentah,
  *    dan spreadsheet Rekap muncul di Execution log.
@@ -27,13 +27,13 @@
  * 6. Jalankan salinPerKelas bila rekap perlu dibagikan per kelas kepada dosen.
  */
 
-const BATAS_AKHIR = 'Jumat 25 Desember 2026, pukul 23.59 WIB';
-const JUDUL_FORM = 'Penilaian 360 PBL (Milestone 3, Putaran Kedua)';
+const BATAS_AKHIR_360 = 'Jumat 25 Desember 2026, pukul 23.59 WIB';
+const JUDUL_FORM_360 = 'Penilaian 360 PBL (Milestone 3, Putaran Kedua)';
 // ID spreadsheet Rekap putaran 1. Kosong = perbandingan dengan putaran 1 dilewati.
 const REKAP_PUTARAN_1_ID = '';
 const UKURAN_TIM = { min: 4, maks: 6 };
 
-const KELAS = [
+const KELAS_360 = [
   'TI-2A', 'TI-2B', 'TI-2C', 'TI-2D', 'TI-2E', 'TI-2F', 'TI-2G', 'TI-2H', 'TI-2I',
   'TI-3A', 'TI-3B', 'TI-3C', 'TI-3D', 'TI-3E', 'TI-3F', 'TI-3G', 'TI-3H', 'TI-3I',
   'SIB-2A', 'SIB-2B', 'SIB-2C', 'SIB-2D', 'SIB-2E', 'SIB-2F', 'SIB-2G',
@@ -71,7 +71,7 @@ const ASPEK = [
 // ===================================================================== membuat form
 
 function buatFormPenilaian360() {
-  const form = FormApp.create(JUDUL_FORM);
+  const form = FormApp.create(JUDUL_FORM_360);
 
   form.setDescription(
     'Ini Penilaian 360 putaran kedua (akhir proyek). Form ini mengumpulkan informasi tentang kontribusi nyata setiap anggota tim ' +
@@ -81,7 +81,7 @@ function buatFormPenilaian360() {
     'Isi sendiri, jujur, dan jangan berdiskusi dengan rekan satu tim. Tulis juga pekerjaan konkret tiap orang beserta buktinya.\n\n' +
     'Jawaban Anda rahasia. Hanya dosen PBL kelas Anda yang memakainya, dan tidak ditulis di laporan. Rekan satu tim tidak melihat hasilnya. ' +
     'Penilaian untuk diri Anda sendiri tidak dihitung dalam rata-rata poin dari teman setim.\n\n' +
-    'Estimasi waktu sekitar 10 sampai 15 menit untuk tim 6 orang. Batas akhir: ' + BATAS_AKHIR + '. ' +
+    'Estimasi waktu sekitar 10 sampai 15 menit untuk tim 6 orang. Batas akhir: ' + BATAS_AKHIR_360 + '. ' +
     'Jawaban dapat diubah sampai batas akhir lewat tautan "Edit jawaban".'
   );
   form.setCollectEmail(true);
@@ -96,7 +96,7 @@ function buatFormPenilaian360() {
   try { form.setRequireLogin(true); } catch (e) { /* hanya tersedia di akun Workspace */ }
 
   // Halaman identitas
-  const kelasId = form.addListItem().setTitle('Kelas').setChoiceValues(KELAS).setRequired(true).getId();
+  const kelasId = form.addListItem().setTitle('Kelas').setChoiceValues(KELAS_360).setRequired(true).getId();
   const timId = form.addTextItem().setTitle('Nama Tim')
     .setHelpText('Tulis persis seperti nama tim pada proposal. Semua anggota tim harus menulis nama tim yang sama. Contoh: SIMPAN')
     .setRequired(true).getId();
@@ -154,9 +154,9 @@ function buatFormPenilaian360() {
   });
 
   // Data mentah dan Rekap
-  const mentah = SpreadsheetApp.create(JUDUL_FORM + ' - Data Mentah');
+  const mentah = SpreadsheetApp.create(JUDUL_FORM_360 + ' - Data Mentah');
   form.setDestination(FormApp.DestinationType.SPREADSHEET, mentah.getId());
-  const rekap = SpreadsheetApp.create('Rekap ' + JUDUL_FORM);
+  const rekap = SpreadsheetApp.create('Rekap ' + JUDUL_FORM_360);
 
   PropertiesService.getScriptProperties().setProperties({
     FORM_ID: form.getId(), REKAP_ID: rekap.getId(), MENTAH_ID: mentah.getId(),
