@@ -16,8 +16,8 @@ Hello, everyone 👋 This is the last stage of PBL this semester.
 • Code repository
 
 *Filled in by every student* (opens Monday 14 December 2026):
-• Second-round 360 assessment
-• PBL operation survey
+• Second-round 360 assessment: https://forms.gle/71U8bkJbGWWR1h1z7
+• PBL operation survey: https://forms.gle/nw8yNeeoL1BLQ8Zn8
 
 *Deadline:* Friday 25 December 2026, 23.59 WIB.
 
@@ -25,7 +25,7 @@ Contents, format, file names and full rules are in the Milestone 3 SOP. Read it 
 
 _Milestone 3 SOP and Demo Day Schedule:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
 The SOP is available in Indonesian and English. If they differ, the Indonesian version applies.
-_Submission form:_ to be announced in this group
+_Submission form (team leader):_ https://forms.gle/G6V7YGFwEJHbSDhe9
 
 Going to be late, or is a member inactive? Tell your class's reference lecturer (dosen rujukan) before the deadline.
 

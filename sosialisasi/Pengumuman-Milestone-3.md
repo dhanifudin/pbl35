@@ -21,7 +21,9 @@ Milestone 3 adalah tahap akhir PBL semester ini. Ringkasnya:
 5. _Survei pelaksanaan PBL._ Wajib diisi setiap mahasiswa (14–25 Desember 2026). Survei ini untuk memperbaiki cara PBL dijalankan dan tidak memengaruhi nilai. Mohon Bapak/Ibu ikut mengingatkan mahasiswa.
 6. _Dosen rujukan kelas._ Tim yang akan terlambat mengumpulkan, atau yang anggotanya tidak aktif atau keluar, memberi tahu dosen rujukan kelas sebelum batas akhir.
 
-_Form pengumpulan:_ menyusul (TBA), akan diumumkan di grup ini
+_Form pengumpulan (Ketua Tim):_ https://forms.gle/G6V7YGFwEJHbSDhe9
+_Form Penilaian 360 putaran kedua:_ https://forms.gle/71U8bkJbGWWR1h1z7
+_Survei pelaksanaan PBL:_ https://forms.gle/nw8yNeeoL1BLQ8Zn8
 _SOP Milestone 3 dan panduan:_ https://drive.google.com/drive/folders/1ihojXCwWLVCHyIHmGIm5OHN0xkZ8PXPU?usp=sharing
 SOP tersedia dalam bahasa Indonesia dan Inggris (_English version available_). Jika ada perbedaan, versi bahasa Indonesia yang berlaku.
 
