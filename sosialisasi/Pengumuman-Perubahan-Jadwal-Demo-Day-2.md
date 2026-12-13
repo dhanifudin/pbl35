@@ -29,6 +29,8 @@ Kelas yang tidak disebut *tidak berubah*.
 _Jam sesi:_ pagi 08.00–11.30 (Jumat 07.30–11.15), siang 13.00–16.30
 _Jadwal lengkap dan ruang:_ https://docs.google.com/spreadsheets/d/1DI5RvaIJwU142hZyI7Jhy8bIgD13ZAFA/edit?usp=sharing
 
+_Pengecualian:_ Dosen LB boleh mengikuti demo secara *daring*. Teknisnya (tautan dan cara pelaksanaan) mohon didiskusikan dengan mahasiswa di kelas terkait sebelum sesi demo. Mahasiswa tetap demo langsung di ruang.
+
 Mohon memakai jadwal baru ini. Jika ada bentrok, segera beri tahu koordinator PBL.
 
 Terima kasih atas pengertiannya 🙏

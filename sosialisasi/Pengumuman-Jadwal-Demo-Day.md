@@ -16,6 +16,7 @@ Mohon diperhatikan:
 • Cek hari dan sesi kelas masing-masing di tautan di atas.
 • Semua kelas wajib demo secara langsung (live).
 • Bapak/Ibu dosen mohon hadir pada sesi kelasnya. Jika ada bentrok, mohon segera beri tahu koordinator PBL.
+• _Pengecualian:_ Dosen LB boleh mengikuti demo secara *daring*. Teknisnya (tautan dan cara pelaksanaan) mohon didiskusikan dengan mahasiswa di kelas terkait sebelum sesi demo. Mahasiswa tetap demo langsung di ruang.
 
 Terima kasih, dan selamat menjalani Demo Day 🚀
 

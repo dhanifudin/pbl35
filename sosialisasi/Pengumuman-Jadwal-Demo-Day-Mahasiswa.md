@@ -28,6 +28,8 @@ https://docs.google.com/spreadsheets/d/1DI5RvaIJwU142hZyI7Jhy8bIgD13ZAFA/edit?us
 
 Mohon datang sebelum sesi dimulai. Semua kelas wajib demo secara langsung (live).
 
+_Pengecualian untuk Dosen LB:_ dosen LB boleh mengikuti demo secara *daring*. Bila dosen kelas kalian dosen LB, diskusikan teknisnya dengan beliau sebelum sesi demo. Kalian tetap demo langsung di ruang.
+
 ✨ Selamat menyiapkan Demo Day. Semangat! 🙏🚀
 
 Salam,
