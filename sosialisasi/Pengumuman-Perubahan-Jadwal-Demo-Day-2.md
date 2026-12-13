@@ -27,7 +27,7 @@ Jadwal Demo Day PBL diperbarui. *18 kelas* berganti hari atau sesi, mohon dicek 
 Kelas yang tidak disebut *tidak berubah*.
 
 _Jam sesi:_ pagi 08.00–11.30 (Jumat 07.30–11.15), siang 13.00–16.30
-_Jadwal lengkap dan ruang:_ https://docs.google.com/spreadsheets/d/1Z-lV_eYnS7cBk9n6JFTOEwTYtt7GQprM/edit?gid=1859248746#gid=1859248746
+_Jadwal lengkap dan ruang:_ https://docs.google.com/spreadsheets/d/1DI5RvaIJwU142hZyI7Jhy8bIgD13ZAFA/edit?usp=sharing
 
 Mohon memakai jadwal baru ini. Jika ada bentrok, segera beri tahu koordinator PBL.
 

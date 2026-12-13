@@ -10,7 +10,7 @@ _Demo Day:_ Senin 14 sampai Jumat 18 Desember 2026
 • Rabu 16 dan Kamis 17: sesi pagi (08.00–11.30) dan siang (13.00–16.30)
 • Jumat 18: sesi pagi (07.30–11.15) dan siang (13.00–16.30)
 
-_Jadwal per kelas:_ https://docs.google.com/spreadsheets/d/1Z-lV_eYnS7cBk9n6JFTOEwTYtt7GQprM/edit?gid=1859248746#gid=1859248746
+_Jadwal per kelas:_ https://docs.google.com/spreadsheets/d/1DI5RvaIJwU142hZyI7Jhy8bIgD13ZAFA/edit?usp=sharing
 
 Mohon diperhatikan:
 • Cek hari dan sesi kelas masing-masing di tautan di atas.

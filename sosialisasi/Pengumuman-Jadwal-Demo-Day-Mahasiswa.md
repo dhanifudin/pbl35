@@ -24,7 +24,7 @@ Halo, teman-teman 👋 Demo Day dilaksanakan *Senin 14 sampai Jumat 18 Desember 
 • Siang: TI-2C
 
 *Jam dan ruang tiap kelas:*
-https://docs.google.com/spreadsheets/d/1Z-lV_eYnS7cBk9n6JFTOEwTYtt7GQprM/edit?gid=1859248746#gid=1859248746
+https://docs.google.com/spreadsheets/d/1DI5RvaIJwU142hZyI7Jhy8bIgD13ZAFA/edit?usp=sharing
 
 Mohon datang sebelum sesi dimulai. Semua kelas wajib demo secara langsung (live).
 
