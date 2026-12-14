@@ -12,10 +12,16 @@ di sheet Petunjuk). Pemeriksaan kontribusi mengikuti SOP Milestone 3, Bagian 11.
 
 Jalankan dari akar repositori:
     uv run --with openpyxl python xlsx/gen_rubrik_pwl_final.py [berkas_keluaran.xlsx]
+        [--daftar-kelas FOLDER] [--kelompok-3a "Kelompok PBL SIB 3A.xlsx"]
 
 Nama tim dan judul produk dibaca dari docs/Pengumpulan Proposal PBL (Jawaban).xlsx (semester 5, kelas A-D).
-Nama mahasiswa dan NIM dikosongkan (sel kuning) karena tidak ada daftar anggota SIB di repositori.
+Tanpa opsi, nama mahasiswa dan NIM dikosongkan (sel kuning). Daftar mahasiswa tidak disimpan di repositori
+(repositori ini publik). Untuk mengisinya, arahkan --daftar-kelas ke folder berisi "PWL SIB-3A.pdf" sampai
+"PWL SIB-3D.pdf" (daftar kelas dari SIAKAD); hanya NIM dan nama yang dibaca, nilai diabaikan. Opsi
+--kelompok-3a mengisi kolom Tim untuk kelas 3A dari berkas pembagian kelompok. Simpan hasilnya di luar Git.
 """
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -216,6 +222,34 @@ def baca_tim():
     return hasil
 
 
+def title(nama):
+    t = " ".join(nama.split()).title()
+    return re.sub(r"'(\w)", lambda m: "'" + m.group(1).lower(), t)
+
+
+def baca_daftar_kelas(folder):
+    """{'A': [(nim, nama)], ...} dari PDF daftar kelas; hanya NIM dan nama."""
+    hasil = {}
+    for k in KELAS:
+        pdf = Path(folder) / f"PWL SIB-3{k}.pdf"
+        teks = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+        hasil[k] = [(m[1], title(m[2])) for m in
+                    (re.match(r"^(\d{12})\s+(.+?)\s{2,}\S", ln) for ln in teks.splitlines()) if m]
+    return hasil
+
+
+def baca_kelompok(xlsx):
+    """{nomor kelompok: [nama anggota]}; tanda (PM) dihapus. Kolom 'Kelompok N' pada baris pertama."""
+    ws = openpyxl.load_workbook(xlsx, data_only=True).worksheets[0]
+    rows = list(ws.iter_rows(values_only=True))
+    hasil = {}
+    for c, h in enumerate(rows[0]):
+        m = re.search(r"(\d+)", str(h or ""))
+        if m and "elompok" in str(h):
+            hasil[int(m[1])] = [title(re.sub(r"\(PM\)", "", str(r[c]))) for r in rows[1:] if r[c]]
+    return hasil
+
+
 def sheet_petunjuk(wb):
     ws = wb.active
     ws.title = "Petunjuk"
@@ -317,7 +351,7 @@ def sheet_rubrik_individu(wb):
     return ws
 
 
-def sheet_kelas(wb, kode, tim):
+def sheet_kelas(wb, kode, tim, mahasiswa=()):
     ws = wb.create_sheet(f"SIB-3{kode}")
     nt = len(TIM)
     judul(ws, f"SIB-3{kode} - Penilaian Final Pemrograman Web Lanjut",
@@ -384,9 +418,10 @@ def sheet_kelas(wb, kode, tim):
     for n in range(MAKS_MHS):
         r = ma + n
         sel(ws, f"A{r}", n + 1, align=CENTER)
-        for c in "BC":
-            sel(ws, f"{c}{r}", None, fill=FILL_KUNING)
-        sel(ws, f"D{r}", None, fill=FILL_KUNING)
+        nm, nim, tm = mahasiswa[n] if n < len(mahasiswa) else (None, None, None)
+        sel(ws, f"B{r}", nm, fill=FILL_KUNING)
+        sel(ws, f"C{r}", nim, fill=FILL_KUNING)
+        sel(ws, f"D{r}", tm, fill=FILL_KUNING)
         dv2.add(f"D{r}")
         for c in "EFGH":
             sel(ws, f"{c}{r}", None, fill=FILL_KUNING, align=CENTER)
@@ -448,16 +483,41 @@ def sheet_rekap(wb, info):
     return ws
 
 
+def opsi(nama):
+    return sys.argv[sys.argv.index(nama) + 1] if nama in sys.argv else None
+
+
+def susun_mahasiswa(tim, daftar, kelompok_3a):
+    """{'A': [(nama, nim, nama_tim)]}. Kolom Tim hanya terisi untuk kelas 3A bila ada berkas kelompok."""
+    hasil = {k: [] for k in KELAS}
+    for k in KELAS:
+        for nim, nama in daftar.get(k, []):
+            hasil[k].append((nama, nim, None))
+    if kelompok_3a and daftar.get("A"):
+        nama_tim = {int(re.search(r"(\d+)", n)[1]): n for n, _ in tim["A"] if re.search(r"(\d+)", n)}
+        urut = {}
+        for no, anggota in kelompok_3a.items():
+            for a in anggota:
+                urut[a.lower()] = nama_tim.get(no)
+        hasil["A"] = sorted(((n, nim, urut.get(n.lower())) for n, nim, _ in hasil["A"]),
+                            key=lambda x: (x[2] is None, x[2] or "", x[0]))
+    return hasil
+
+
 def main():
-    keluaran = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "rpp" / "Rubrik-PWL-Final-SIB-Sem5-A-D.xlsx"
+    pos = [a for i, a in enumerate(sys.argv[1:], start=1) if not a.startswith("--") and sys.argv[i - 1] not in ("--daftar-kelas", "--kelompok-3a")]
+    keluaran = Path(pos[0]) if pos else ROOT / "rpp" / "Rubrik-PWL-Final-SIB-Sem5-A-D.xlsx"
     tim = baca_tim()
+    daftar = baca_daftar_kelas(opsi("--daftar-kelas")) if opsi("--daftar-kelas") else {}
+    kelompok = baca_kelompok(opsi("--kelompok-3a")) if opsi("--kelompok-3a") else None
+    mhs = susun_mahasiswa(tim, daftar, kelompok)
     wb = Workbook()
     sheet_petunjuk(wb)
     sheet_rubrik_tim(wb)
     sheet_rubrik_individu(wb)
     info = None
     for k in KELAS:
-        _, info = sheet_kelas(wb, k, tim[k])
+        _, info = sheet_kelas(wb, k, tim[k], mhs[k])
     sheet_rekap(wb, info)
     for ws in wb:  # cetak: lanskap, selebar satu halaman
         ws.page_setup.orientation = "landscape"
@@ -466,7 +526,8 @@ def main():
         ws.page_setup.fitToHeight = 0
         ws.sheet_properties.pageSetUpPr.fitToPage = True
     wb.save(keluaran)
-    print("disimpan:", keluaran, "| tim terisi:", {k: len(v) for k, v in tim.items()})
+    print("disimpan:", keluaran, "| tim terisi:", {k: len(v) for k, v in tim.items()},
+          "| mahasiswa terisi:", {k: len(v) for k, v in mhs.items()})
 
 
 if __name__ == "__main__":
