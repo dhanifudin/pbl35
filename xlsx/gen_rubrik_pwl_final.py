@@ -434,6 +434,9 @@ def sheet_kelas(wb, kode, tim, mahasiswa=()):
         sel(ws, f"N{r}", f'=IF(OR(L{r}="",M{r}=""),"",ABS(L{r}-M{r}))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
         sel(ws, f"O{r}", f'=IF(N{r}="","",IF(N{r}>Petunjuk!$C$7,"Minta penjelasan tim","Wajar"))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
         sel(ws, f"P{r}", None, fill=FILL_KUNING)
+        ws[f"Q{r}"] = f'=IF(D{r}="","",D{r}&"|"&COUNTIF($D${ma}:D{r},D{r}))'  # kunci bantu untuk lembar Demo
+    ws[f"Q{mh}"] = "Kunci (otomatis)"
+    ws.column_dimensions["Q"].hidden = True
     ws.conditional_formatting.add(f"N{ma}:O{mz}", FormulaRule(formula=[f'AND($N{ma}<>"",$N{ma}>Petunjuk!$C$7)'], fill=FILL_BAD,
                                                             font=Font_bad()))
     rr = mz + 1
@@ -517,6 +520,78 @@ def sheet_demo(wb):
     return ws
 
 
+def sheet_demo_tim(wb, kode, slot, info):
+    """Satu lembar daftar periksa untuk satu tim; kepala dan anggota terhubung ke sheet kelas."""
+    kls = f"'SIB-3{kode}'"
+    a, _ = info["tim"]
+    ma, mz = info["mhs"]
+    baris_tim = a + slot - 1
+    ws = wb.create_sheet(f"Demo 3{kode}-{slot}")
+    judul(ws, f"Daftar Periksa Demo - SIB-3{kode}, Tim {slot}",
+          "Tanya jawab 5 menit, hanya hal yang tidak bisa dinilai dari dokumen. Jawaban singkat cukup.", 8)
+    for c, w in zip("ABCDEFGH", [14, 34, 16, 9, 9, 9, 12, 30]):
+        ws.column_dimensions[c].width = w
+    nama = f"{kls}!$B${ma}:$B${mz}"
+    nim = f"{kls}!$C${ma}:$C${mz}"
+    tims = f"{kls}!$D${ma}:$D${mz}"
+    kepala = [("Kelas", f"SIB-3{kode}"),
+              ("Tim", f'=IF({kls}!B{baris_tim}="","",{kls}!B{baris_tim})'),
+              ("Produk", f'=IF({kls}!C{baris_tim}="","",{kls}!C{baris_tim})'),
+              ("Penguji", None), ("Tanggal / sesi", None)]
+    for i, (lab, val) in enumerate(kepala):
+        rr = 4 + i
+        sel(ws, f"A{rr}", lab, FONT_LABEL, FILL_COMPUTED)
+        ws.merge_cells(f"B{rr}:H{rr}")
+        sel(ws, f"B{rr}", val, FONT_COMPUTED if val else FONT_BODY, FILL_COMPUTED if val else FILL_KUNING)
+        for c in "CDEFGH":
+            ws[f"{c}{rr}"].border = BOX
+    r_ = 10
+    no = 1
+    for kel, qs in DEMO:
+        ws.merge_cells(f"A{r_}:H{r_}")
+        sel(ws, f"A{r_}", kel, FONT_SECTION, FILL_SECTION, border=False)
+        r_ += 1
+        if not kel.startswith("B.") or True:
+            header(ws, r_, 1, ["No", "Pertanyaan", "", "", "", "", "Sudah ditanya", "Catatan"])
+            ws.merge_cells(f"B{r_}:F{r_}")
+            r_ += 1
+        for q in qs:
+            sel(ws, f"A{r_}", no, align=CENTER)
+            ws.merge_cells(f"B{r_}:F{r_}")
+            sel(ws, f"B{r_}", q)
+            for c in "CDEF":
+                ws[f"{c}{r_}"].border = BOX
+            sel(ws, f"G{r_}", None, fill=FILL_KUNING, align=CENTER)
+            sel(ws, f"H{r_}", None, fill=FILL_KUNING)
+            ws.row_dimensions[r_].height = 30 if len(q) > 70 else 18
+            no += 1
+            r_ += 1
+        if kel.startswith("B."):
+            header(ws, r_, 1, ["No", "Nama anggota", "NIM", "Hadir", "No. 4", "No. 5", "No. 6", "Catatan"])
+            r_ += 1
+            for k in range(1, 7):
+                sel(ws, f"A{r_}", k, align=CENTER)
+                for col, rng in (("B", nama), ("C", nim)):
+                    f = f'=IF($B$5="","",IFERROR(INDEX({rng},MATCH($B$5&"|{k}",{kls}!$Q${ma}:$Q${mz},0)),""))'
+                    sel(ws, f"{col}{r_}", f, FONT_COMPUTED, FILL_COMPUTED)
+                for c in "DEFG":
+                    sel(ws, f"{c}{r_}", None, fill=FILL_KUNING, align=CENTER)
+                sel(ws, f"H{r_}", None, fill=FILL_KUNING)
+                r_ += 1
+        r_ += 1
+    ws.merge_cells(f"A{r_}:H{r_}")
+    sel(ws, f"A{r_}", "Catatan penguji", FONT_LABEL, FILL_COMPUTED)
+    r_ += 1
+    ws.merge_cells(f"A{r_}:H{r_ + 2}")
+    sel(ws, f"A{r_}", None, fill=FILL_KUNING)
+    r_ += 4
+    ws.merge_cells(f"A{r_}:H{r_}")
+    sel(ws, f"A{r_}", "Tidak ditanyakan saat demo, dinilai kemudian dari dokumen: isi laporan, buku manual, poster, video, slide, tag dan README repositori, catatan pengujian, logbook, riwayat commit, Bab 5.2, dan Penilaian 360.", border=False)
+    ws.row_dimensions[r_].height = 30
+    ws.page_setup.orientation = "portrait"
+    return ws
+
+
 def sheet_rekap(wb, info):
     ws = wb.create_sheet("Rekap")
     judul(ws, "Rekap Nilai Final - Pemrograman Web Lanjut SIB Semester 5", "Terisi otomatis dari sheet kelas. Sel kosong berarti belum ada nilai lengkap.", 9)
@@ -566,6 +641,8 @@ def main():
     pos = [a for i, a in enumerate(sys.argv[1:], start=1) if not a.startswith("--") and sys.argv[i - 1] not in ("--daftar-kelas", "--kelompok-3a")]
     keluaran = Path(pos[0]) if pos else ROOT / "rpp" / "Rubrik-PWL-Final-SIB-Sem5-A-D.xlsx"
     tim = baca_tim()
+    for k in tim:
+        tim[k].sort(key=lambda t: int((re.search(r"\d+", t[0]) or [99])[0]))
     daftar = baca_daftar_kelas(opsi("--daftar-kelas")) if opsi("--daftar-kelas") else {}
     kelompok = baca_kelompok(opsi("--kelompok-3a")) if opsi("--kelompok-3a") else None
     mhs = susun_mahasiswa(tim, daftar, kelompok)
@@ -577,12 +654,15 @@ def main():
     info = None
     for k in KELAS:
         _, info = sheet_kelas(wb, k, tim[k], mhs[k])
+    for k in KELAS:
+        for slot in range(1, max(5, len(tim[k])) + 1):
+            sheet_demo_tim(wb, k, slot, info)
     sheet_rekap(wb, info)
     for ws in wb:  # cetak: lanskap, selebar satu halaman
-        ws.page_setup.orientation = "landscape"
+        ws.page_setup.orientation = "portrait" if ws.title.startswith("Demo 3") else "landscape"
         ws.page_setup.paperSize = ws.PAPERSIZE_A4
         ws.page_setup.fitToWidth = 1
-        ws.page_setup.fitToHeight = 1 if ws.title == "Daftar Periksa Demo" else 0
+        ws.page_setup.fitToHeight = 1 if ws.title.startswith(("Daftar Periksa Demo", "Demo 3")) else 0
         ws.sheet_properties.pageSetUpPr.fitToPage = True
     wb.save(keluaran)
     print("disimpan:", keluaran, "| tim terisi:", {k: len(v) for k, v in tim.items()},
