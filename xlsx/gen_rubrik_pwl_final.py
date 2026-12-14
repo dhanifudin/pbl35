@@ -173,7 +173,7 @@ KELOMPOK = [("Dokumentasi", 5), ("Implementasi", 6), ("Proses dan demo", 2)]
 assert sum(t[2] for t in TIM) == 100 and len(TIM) == 13 and len(INDIVIDU) == 4
 
 IDX_DEMO = next(i for i, t in enumerate(TIM) if t[1].startswith("Demo langsung"))
-R_TIM, R_MEM = 22, 16  # baris nilai tim dan baris anggota pertama pada lembar Demo tiap tim
+R_TIM = 14  # baris nilai demo tim pada lembar Demo tiap tim
 
 THIN = Side(style="thin", color=COLOR_BORDER)
 BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
@@ -277,7 +277,7 @@ def sheet_petunjuk(wb):
         ("Cara memakai", [
             "1. Buka sheet kelas (SIB-3A sampai SIB-3D). Nama tim dan judul produk terisi dari formulir proposal; lengkapi atau ubah bila perlu. Tambahkan nama dan NIM mahasiswa pada tabel mahasiswa.",
             "2. Nilai setiap tim pada 13 kriteria (skor 1-5). Deskripsi tiap level ada di sheet Rubrik Tim, lengkap dengan bukti yang diperiksa. Nilai tim dihitung otomatis dengan bobot di sheet Rubrik Tim. Kriteria Demo langsung dan penjelasan keputusan teknis terisi otomatis dari sheet Demo tiap tim (Demo 3A-1 dst.), isi skor demo di sana saat sesi tanya jawab.",
-            "3. Nilai setiap mahasiswa pada 4 kriteria (skor 1-5, lihat Rubrik Individu). Pilih nama tim mahasiswa itu agar Nilai Tim ikut terhitung. Kolom pemahaman teknis dan kesiapan menjelaskan terisi otomatis dari sheet Demo tim itu, sehingga setelah demo tinggal menilai kontribusi dan kualitas hasil kerja dari dokumentasi dan repositori.",
+            "3. Nilai setiap mahasiswa pada 4 kriteria (skor 1-5, lihat Rubrik Individu). Pilih nama tim mahasiswa itu agar Nilai Tim ikut terhitung.",
             "4. Isi rata-rata poin Penilaian 360 yang diterima mahasiswa dari teman setim (tanpa penilaian diri sendiri) dan perkiraan kontribusi di Bab 5.2. Selisih lebih dari batas akan diberi tanda merah.",
             "5. Nilai Akhir = porsi tim x Nilai Tim + porsi individu x Nilai Individu. Sheet Rekap menampilkan ringkasan per kelas.",
         ]),
@@ -389,7 +389,7 @@ def sheet_kelas(wb, kode, tim, mahasiswa=(), nslot=5):
         sel(ws, f"C{r}", jdl or None, fill=FILL_KUNING)
         for i in range(nt):
             if i == IDX_DEMO and n < nslot:
-                d = f"'Demo 3{kode}-{n + 1}'!$H${R_TIM}"
+                d = f"'Demo 3{kode}-{n + 1}'!$C${R_TIM}"
                 sel(ws, f"{kol(4 + i)}{r}", f'=IF({d}="","",{d})', FONT_COMPUTED, FILL_COMPUTED, CENTER)
             else:
                 sel(ws, f"{kol(4 + i)}{r}", None, fill=FILL_KUNING, align=CENTER)
@@ -414,7 +414,7 @@ def sheet_kelas(wb, kode, tim, mahasiswa=(), nslot=5):
     ws.merge_cells(f"A{m0}:V{m0}")
     sel(ws, f"A{m0}", "Penilaian Individu dan Pemeriksaan Kontribusi", FONT_SECTION, FILL_SECTION, border=False)
     mh = m0 + 1
-    header(ws, mh, 1, ["No", "Nama Mahasiswa", "NIM", "Tim"] + [t[0] + (" (dari sheet Demo)" if i >= 2 else "") for i, t in enumerate(INDIVIDU)] +
+    header(ws, mh, 1, ["No", "Nama Mahasiswa", "NIM", "Tim"] + [t[0] for t in INDIVIDU] +
            ["Nilai Individu (0-100)", "Nilai Tim", "Nilai Akhir", "Rata-rata poin 360 dari teman",
             "Kontribusi di Bab 5.2 (poin)", "Selisih (poin)", "Pemeriksaan", "Catatan"])
     ws.row_dimensions[mh].height = 62
@@ -431,14 +431,7 @@ def sheet_kelas(wb, kode, tim, mahasiswa=(), nslot=5):
         sel(ws, f"D{r}", tm, fill=FILL_KUNING)
         dv2.add(f"D{r}")
         for c in "EFGH":
-            if c in "GH":
-                kolom_demo = c
-                s_ = f"MATCH($D{r},$B${awal_tim}:$B${akhir_tim},0)"
-                k_ = f"COUNTIF($D${ma}:$D{r},$D{r})"
-                pil = ",".join(f"INDEX('Demo 3{kode}-{i}'!${kolom_demo}${R_MEM}:${kolom_demo}${R_MEM + 5},{k_})" for i in range(1, nslot + 1))
-                sel(ws, f"{c}{r}", f'=IF($D{r}="","",IFERROR(CHOOSE({s_},{pil}),""))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
-            else:
-                sel(ws, f"{c}{r}", None, fill=FILL_KUNING, align=CENTER)
+            sel(ws, f"{c}{r}", None, fill=FILL_KUNING, align=CENTER)
         sel(ws, f"I{r}", f'=IF(COUNT(E{r}:H{r})<4,"",ROUND(AVERAGE(E{r}:H{r})/5*100,1))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
         sel(ws, f"J{r}", f'=IFERROR(IF(INDEX(${kv[3]}${awal_tim}:${kv[3]}${akhir_tim},MATCH(D{r},$B${awal_tim}:$B${akhir_tim},0))="","",INDEX(${kv[3]}${awal_tim}:${kv[3]}${akhir_tim},MATCH(D{r},$B${awal_tim}:$B${akhir_tim},0))),"")',
             FONT_COMPUTED, FILL_COMPUTED, CENTER)
@@ -448,9 +441,6 @@ def sheet_kelas(wb, kode, tim, mahasiswa=(), nslot=5):
         sel(ws, f"N{r}", f'=IF(OR(L{r}="",M{r}=""),"",ABS(L{r}-M{r}))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
         sel(ws, f"O{r}", f'=IF(N{r}="","",IF(N{r}>Petunjuk!$C$7,"Minta penjelasan tim","Wajar"))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
         sel(ws, f"P{r}", None, fill=FILL_KUNING)
-        ws[f"Q{r}"] = f'=IF(D{r}="","",D{r}&"|"&COUNTIF($D${ma}:D{r},D{r}))'  # kunci bantu untuk lembar Demo
-    ws[f"Q{mh}"] = "Kunci (otomatis)"
-    ws.column_dimensions["Q"].hidden = True
     ws.conditional_formatting.add(f"N{ma}:O{mz}", FormulaRule(formula=[f'AND($N{ma}<>"",$N{ma}>Petunjuk!$C$7)'], fill=FILL_BAD,
                                                             font=Font_bad()))
     rr = mz + 1
@@ -477,69 +467,21 @@ def sheet_kelas(wb, kode, tim, mahasiswa=(), nslot=5):
 
 
 DEMO = [
-    ("Penilaian demo (sekitar 5 menit; beri skor 1-5 untuk setiap anggota)", [
-        "Produk: memahami masalah yang diselesaikan dan bagian yang dikerjakan, serta bisa menunjukkannya di aplikasi.",
-        "Teknis: memahami cara kerja bagian itu dan alasan dibuat seperti itu, serta bisa menunjukkannya di kode."]),
+    ("Produk", "memahami masalah yang diselesaikan dan manfaat produk bagi pengguna, serta bisa menunjukkannya di aplikasi."),
+    ("Teknis", "memahami teknologi dan cara kerja aplikasi serta alasan pilihannya, serta bisa menunjukkannya di kode."),
 ]
 
 
-def sheet_demo(wb):
-    ws = wb.create_sheet("Daftar Periksa Demo")
-    judul(ws, "Daftar Periksa Pertanyaan Saat Demo", "Tanya jawab 5 menit, hanya hal yang tidak bisa dinilai dari dokumen. Cetak satu lembar per tim.", 4)
-    for c, w in zip("ABCD", [11, 100, 12, 40]):
-        ws.column_dimensions[c].width = w
-    for i, t in enumerate(["Kelas:", "Tim:", "Penguji:", "Tanggal / sesi:"]):
-        pass
-    sel(ws, "A4", "Kelas / tim", FONT_LABEL, FILL_COMPUTED)
-    ws.merge_cells("B4:D4")
-    sel(ws, "B4", None, fill=FILL_KUNING)
-    sel(ws, "A5", "Penguji", FONT_LABEL, FILL_COMPUTED)
-    ws.merge_cells("B5:D5")
-    sel(ws, "B5", None, fill=FILL_KUNING)
-    r, no = 7, 1
-    for kel, qs in DEMO:
-        ws.merge_cells(f"A{r}:D{r}")
-        sel(ws, f"A{r}", kel, FONT_SECTION, FILL_SECTION, border=False)
-        r += 1
-        header(ws, r, 1, ["No", "Yang dinilai", "Sudah dinilai", "Catatan"])
-        r += 1
-        for q in qs:
-            sel(ws, f"A{r}", no, align=CENTER)
-            sel(ws, f"B{r}", q)
-            sel(ws, f"C{r}", None, fill=FILL_KUNING, align=CENTER)
-            sel(ws, f"D{r}", None, fill=FILL_KUNING)
-            ws.row_dimensions[r].height = 30 if len(q) > 95 else 18
-            no += 1
-            r += 1
-        if kel.startswith("Penilaian demo"):
-            header(ws, r, 1, ["", "Nama anggota", "Hadir", "Sudah dinilai (Produk / Teknis)"])
-            r += 1
-            for _ in range(6):
-                sel(ws, f"A{r}")
-                sel(ws, f"B{r}", None, fill=FILL_KUNING)
-                sel(ws, f"C{r}", None, fill=FILL_KUNING, align=CENTER)
-                sel(ws, f"D{r}", None, fill=FILL_KUNING)
-                r += 1
-        r += 1
-    ws.merge_cells(f"A{r}:D{r}")
-    sel(ws, f"A{r}", "Tidak ditanyakan saat demo, dinilai kemudian dari dokumen: isi laporan, buku manual, poster, video, slide, tag dan README repositori, catatan pengujian, logbook, riwayat commit, Bab 5.2, dan Penilaian 360.", border=False)
-    ws.row_dimensions[r].height = 30
-    return ws
-
-
 def sheet_demo_tim(wb, kode, slot, info):
-    """Lembar demo satu tim: dua pertanyaan untuk tiap anggota, skor 1-5, mengalir otomatis ke sheet kelas."""
+    """Lembar demo satu tim: dua skor 1-5 (Produk, Teknis); rata-ratanya mengalir ke sheet kelas."""
     kls = f"'SIB-3{kode}'"
     a, _ = info["tim"]
-    ma, mz = info["mhs"]
     baris_tim = a + slot - 1
     ws = wb.create_sheet(f"Demo 3{kode}-{slot}")
-    judul(ws, f"Daftar Periksa Demo - SIB-3{kode}, Tim {slot}",
-          "Tanya jawab 5 menit. Isi skor 1-5 pada sel kuning; nilai demo masuk otomatis ke sheet kelas.", 10)
-    for c, w in zip("ABCDEFGHIJ", [14, 34, 16, 9, 10, 10, 13, 13, 14, 20]):
+    judul(ws, f"Penilaian Demo - SIB-3{kode}, Tim {slot}",
+          "Beri skor 1-5 pada sel kuning. Nilai demo tim masuk otomatis ke sheet kelas.", 4)
+    for c, w in zip("ABCD", [16, 80, 14, 36]):
         ws.column_dimensions[c].width = w
-    nama = f"{kls}!$B${ma}:$B${mz}"
-    nim = f"{kls}!$C${ma}:$C${mz}"
     kepala = [("Kelas", f"SIB-3{kode}"),
               ("Tim", f'=IF({kls}!B{baris_tim}="","",{kls}!B{baris_tim})'),
               ("Produk", f'=IF({kls}!C{baris_tim}="","",{kls}!C{baris_tim})'),
@@ -547,61 +489,30 @@ def sheet_demo_tim(wb, kode, slot, info):
     for i, (lab, val) in enumerate(kepala):
         rr = 4 + i
         sel(ws, f"A{rr}", lab, FONT_LABEL, FILL_COMPUTED)
-        ws.merge_cells(f"B{rr}:J{rr}")
+        ws.merge_cells(f"B{rr}:D{rr}")
         sel(ws, f"B{rr}", val, FONT_COMPUTED if val else FONT_BODY, FILL_COMPUTED if val else FILL_KUNING)
-        for c in "CDEFGHIJ":
+        for c in "CD":
             ws[f"{c}{rr}"].border = BOX
-    ws.merge_cells("A9:J9")
-    sel(ws, "A9", "Skor: 1 tidak bisa menjawab, 2 menjawab sedikit, 3 menjawab sebagian, 4 menjawab dengan baik, 5 menjawab jelas dan meyakinkan.", border=False)
+    ws.merge_cells("A10:D10")
+    sel(ws, "A10", "Penilaian demo tim", FONT_SECTION, FILL_SECTION, border=False)
+    header(ws, 11, 1, ["Aspek", "Yang dinilai", "Skor (1-5)", "Catatan"])
     dv = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=True,
                         errorTitle="Skor tidak valid", error="Isi bilangan bulat 1 sampai 5.")
-    dv_hadir = DataValidation(type="list", formula1='"Hadir,Tidak"', allow_blank=True)
     ws.add_data_validation(dv)
-    ws.add_data_validation(dv_hadir)
-    kel, qs = DEMO[0]
-    ws.merge_cells("A10:J10")
-    sel(ws, "A10", kel, FONT_SECTION, FILL_SECTION, border=False)
-    header(ws, 11, 1, ["No", "Yang dinilai"] + [""] * 8)
-    ws.merge_cells("B11:J11")
-    for n, q in enumerate(qs):
+    for n, (aspek, teks) in enumerate(DEMO):
         rr = 12 + n
-        sel(ws, f"A{rr}", n + 1, align=CENTER)
-        ws.merge_cells(f"B{rr}:J{rr}")
-        sel(ws, f"B{rr}", q)
-        for c in "CDEFGHIJ":
-            ws[f"{c}{rr}"].border = BOX
-        ws.row_dimensions[rr].height = 20
-    header(ws, 15, 1, ["No", "Nama anggota", "NIM", "Hadir", "Produk (1-5)", "Teknis (1-5)", "Pemahaman teknis", "Kesiapan menjelaskan", "Catatan", ""])
-    ws.merge_cells("I15:J15")
-    ws.row_dimensions[15].height = 30
-    for k in range(1, 7):
-        rr = R_MEM + k - 1
-        sel(ws, f"A{rr}", k, align=CENTER)
-        for col, rng in (("B", nama), ("C", nim)):
-            f = f'=IF($B$5="","",IFERROR(INDEX({rng},MATCH($B$5&"|{k}",{kls}!$Q${ma}:$Q${mz},0)),""))'
-            sel(ws, f"{col}{rr}", f, FONT_COMPUTED, FILL_COMPUTED)
-        for c in "DEF":
-            sel(ws, f"{c}{rr}", None, fill=FILL_KUNING, align=CENTER)
-        dv_hadir.add(f"D{rr}")
-        dv.add(f"E{rr}:F{rr}")
-        sel(ws, f"G{rr}", f'=IF(ISNUMBER(F{rr}),F{rr},"")', FONT_COMPUTED, FILL_COMPUTED, CENTER)
-        sel(ws, f"H{rr}", f'=IF(ISNUMBER(E{rr}),E{rr},"")', FONT_COMPUTED, FILL_COMPUTED, CENTER)
-        ws.merge_cells(f"I{rr}:J{rr}")
-        sel(ws, f"I{rr}", None, fill=FILL_KUNING)
-        ws[f"J{rr}"].border = BOX
-    ws.merge_cells(f"A{R_TIM}:G{R_TIM}")
-    sel(ws, f"A{R_TIM}", "Nilai demo tim (rata-rata semua skor anggota, otomatis)", FONT_LABEL, FILL_COMPUTED)
-    sel(ws, f"H{R_TIM}", f'=IF(COUNT(E{R_MEM}:F{R_MEM + 5})=0,"",ROUND(AVERAGE(E{R_MEM}:F{R_MEM + 5}),1))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
-    r_ = R_TIM + 2
-    ws.merge_cells(f"A{r_}:J{r_}")
-    sel(ws, f"A{r_}", "Catatan penguji", FONT_LABEL, FILL_COMPUTED)
-    r_ += 1
-    ws.merge_cells(f"A{r_}:J{r_ + 2}")
-    sel(ws, f"A{r_}", None, fill=FILL_KUNING)
-    r_ += 4
-    ws.merge_cells(f"A{r_}:J{r_}")
-    sel(ws, f"A{r_}", "Tidak ditanyakan saat demo, dinilai kemudian dari dokumen: isi laporan, buku manual, poster, video, slide, tag dan README repositori, catatan pengujian, logbook, riwayat commit, Bab 5.2, dan Penilaian 360.", border=False)
-    ws.row_dimensions[r_].height = 30
+        sel(ws, f"A{rr}", aspek, FONT_LABEL, FILL_COMPUTED)
+        sel(ws, f"B{rr}", teks)
+        sel(ws, f"C{rr}", None, fill=FILL_KUNING, align=CENTER)
+        sel(ws, f"D{rr}", None, fill=FILL_KUNING)
+        dv.add(f"C{rr}")
+        ws.row_dimensions[rr].height = 32
+    assert 12 + len(DEMO) == R_TIM
+    sel(ws, f"A{R_TIM}", "Nilai demo tim", FONT_LABEL, FILL_COMPUTED)
+    sel(ws, f"B{R_TIM}", "Rata-rata skor Produk dan Teknis (otomatis)", FONT_LABEL, FILL_COMPUTED)
+    sel(ws, f"C{R_TIM}", f'=IF(COUNT(C12:C{R_TIM - 1})<{len(DEMO)},"",ROUND(AVERAGE(C12:C{R_TIM - 1}),1))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+    ws.merge_cells("A16:D16")
+    sel(ws, "A16", "Skor: 1 tidak bisa menjawab, 2 sedikit, 3 sebagian, 4 baik, 5 jelas dan meyakinkan. Sisanya dinilai dari dokumen dan repositori.", border=False)
     ws.page_setup.orientation = "portrait"
     return ws
 
@@ -664,7 +575,6 @@ def main():
     sheet_petunjuk(wb)
     sheet_rubrik_tim(wb)
     sheet_rubrik_individu(wb)
-    sheet_demo(wb)
     info = None
     for k in KELAS:
         _, info = sheet_kelas(wb, k, tim[k], mhs[k], max(5, len(tim[k])))

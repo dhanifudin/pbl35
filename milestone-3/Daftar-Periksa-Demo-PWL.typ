@@ -24,15 +24,13 @@
 #table(columns: (1fr, 1fr, 1fr, 1fr), inset: 4pt, stroke: 0.5pt + border-c,
   [*Kelas:*], [*Tim:*], [*Penguji:*], [*Tanggal / sesi:*])
 
-#bagian("Penilaian demo", catatan: "sekitar 5 menit; beri skor 1-5 untuk setiap anggota")
-#tanya(1, [*Produk:* memahami masalah yang diselesaikan dan bagian yang dikerjakan, serta bisa menunjukkannya di aplikasi.])
-#tanya(2, [*Teknis:* memahami cara kerja bagian itu dan alasan dibuat seperti itu, serta bisa menunjukkannya di kode.])
-#v(4pt)
-#table(columns: (2.4fr, 1fr, 1fr, 1fr, 2.4fr), inset: 4pt, stroke: 0.5pt + border-c, align: center,
+#bagian("Penilaian demo tim", catatan: "beri skor 1-5; skor: 1 tidak bisa menjawab, 3 sebagian, 5 jelas dan meyakinkan")
+#table(columns: (1.1fr, 5fr, 1fr, 2.6fr), inset: 6pt, stroke: 0.5pt + border-c, align: (left, left, center, left),
   fill: (_, y) => if y == 0 { light } else { none },
-  [*Nama anggota*], [*Hadir*], [*Produk (1-5)*], [*Teknis (1-5)*], [*Catatan*],
-  ..range(6).map(_ => ([#v(11pt)], [], [], [], [])).flatten())
-#text(size: 8pt, fill: muted)[Skor: 1 tidak bisa menjawab, 2 sedikit, 3 sebagian, 4 baik, 5 jelas dan meyakinkan.]
+  [*Aspek*], [*Yang dinilai*], [*Skor (1-5)*], [*Catatan*],
+  [*Produk*], [Memahami masalah yang diselesaikan dan manfaat produk bagi pengguna, serta bisa menunjukkannya di aplikasi.], [#v(18pt)], [],
+  [*Teknis*], [Memahami teknologi dan cara kerja aplikasi serta alasan pilihannya, serta bisa menunjukkannya di kode.], [#v(18pt)], [],
+  table.cell(colspan: 2)[*Nilai demo tim* (rata-rata Produk dan Teknis)], [], [])
 
 #v(5pt)
 #block(width: 100%, stroke: 0.5pt + border-c, inset: 5pt, radius: 2pt)[
