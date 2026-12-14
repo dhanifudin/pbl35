@@ -24,23 +24,15 @@
 #table(columns: (1fr, 1fr, 1fr, 1fr), inset: 4pt, stroke: 0.5pt + border-c,
   [*Kelas:*], [*Tim:*], [*Penguji:*], [*Tanggal / sesi:*])
 
-#bagian("A. Tim", catatan: "sekitar 2 menit; jawaban singkat cukup, sisanya dinilai dari demo dan dokumen")
-#tanya(1, [Apa yang terjadi bila halaman peran lain dibuka, atau data dikosongkan? Tunjukkan.])
-#tanya(2, [Apa risiko terbesar produk ini?])
-#tanya(3, [Bagian mana yang belum selesai?])
-
-#bagian("B. Setiap anggota", catatan: "sekitar 3 menit; tanya 4 dan 5 ke tiap anggota; jawaban singkat cukup")
-#tanya(4, [Bagian mana yang Anda kerjakan? Tunjukkan di kodenya.])
-#tanya(5, [Mengapa ditulis seperti itu, dan bantuan AI apa yang dipakai?])
-#tanya(6, [(Opsional, bila waktu masih ada) Ubah satu hal kecil di bagian Anda, misalnya teks atau aturan validasi.])
-#v(3pt)
-#table(columns: (2.2fr, 1fr, 1fr, 1fr, 1fr, 2fr), inset: 3.5pt, stroke: 0.5pt + border-c, align: center,
+#bagian("Pertanyaan", catatan: "sekitar 5 menit; tanya setiap anggota, jawaban singkat cukup, beri skor 1-5")
+#tanya(1, [*Produk:* masalah apa yang diselesaikan, dan bagian mana yang Anda kerjakan? Tunjukkan di aplikasi.])
+#tanya(2, [*Teknis:* bagaimana bagian itu bekerja, dan mengapa dibuat seperti itu? Tunjukkan di kodenya.])
+#v(4pt)
+#table(columns: (2.4fr, 1fr, 1fr, 1fr, 2.4fr), inset: 4pt, stroke: 0.5pt + border-c, align: center,
   fill: (_, y) => if y == 0 { light } else { none },
-  [*Nama anggota*], [*Hadir*], [*No. 4*], [*No. 5*], [*No. 6*], [*Catatan*],
-  ..range(6).map(_ => ([#v(9pt)], [], [], [], [], [])).flatten())
-
-#bagian("C. Hanya bila demo menimbulkan keraguan")
-#tanya(7, [Apakah semua anggota hadir, dan apakah ada bagian yang dikerjakan orang di luar tim? Bila ada anggota tidak aktif, apakah dosen rujukan sudah diberi tahu?])
+  [*Nama anggota*], [*Hadir*], [*Skor No. 1*], [*Skor No. 2*], [*Catatan*],
+  ..range(6).map(_ => ([#v(11pt)], [], [], [], [])).flatten())
+#text(size: 8pt, fill: muted)[Skor: 1 tidak bisa menjawab, 2 sedikit, 3 sebagian, 4 baik, 5 jelas dan meyakinkan.]
 
 #v(5pt)
 #block(width: 100%, stroke: 0.5pt + border-c, inset: 5pt, radius: 2pt)[
