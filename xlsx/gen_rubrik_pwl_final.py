@@ -459,6 +459,76 @@ def sheet_kelas(wb, kode, tim, mahasiswa=()):
     return ws, dict(tim=(awal_tim, akhir_tim), nilai_tim=kv, mhs=(ma, mz), kv=kv)
 
 
+DEMO = [
+    ("A. Menjalankan langsung (amati; tanyakan hanya bila belum jelas)", [
+        "Aplikasi dijalankan di mana (laptop tim, server, alamat daring)? Buka sekarang.",
+        "Tunjukkan alur utama dari awal sampai akhir untuk setiap peran. Siapa pengguna tiap peran?",
+        "Tunjukkan satu proses dari input sampai hasilnya muncul di peran lain (misalnya diajukan lalu disetujui).",
+        "Masuk dengan akun salah atau tanpa login, lalu buka halaman peran lain. Apa yang terjadi?",
+        "Masukkan data kosong atau tidak valid. Apa yang ditampilkan?",
+        "Tunjukkan API atau integrasi yang dipakai. Dari mana datanya dan ke mana dikirim?",
+        "Bagian mana yang belum selesai atau masih bermasalah saat ini?"]),
+    ("B. Keputusan teknis (dijawab tim)", [
+        "Mengapa fitur dan arsitektur dirancang seperti ini? Alternatif apa yang dipertimbangkan?",
+        "Bagaimana keamanan data dan peran pengguna dijaga? Di mana aturannya di kode?",
+        "Bagaimana aplikasi diuji, dan bug terakhir apa yang diperbaiki?",
+        "Apa risiko terbesar produk ini, dan rencana pengembangan berikutnya?"]),
+    ("C. Setiap anggota (tanyakan ke semua anggota, pertanyaan berbeda untuk tiap orang)", [
+        "Bagian mana yang Anda kerjakan sendiri? Tunjukkan di aplikasi dan di kodenya.",
+        "Jelaskan alur kode bagian itu: dari permintaan masuk sampai hasil tampil.",
+        "Mengapa ditulis seperti ini, dan apa yang terjadi jika diubah?",
+        "Ubah satu hal kecil di bagian Anda sekarang (misalnya aturan validasi atau teks), lalu tunjukkan hasilnya.",
+        "Bantuan alat AI apa yang dipakai untuk bagian itu, dan mana yang Anda tulis atau pahami sendiri?"]),
+    ("D. Tanyakan hanya bila demo menimbulkan keraguan", [
+        "Apakah semua anggota hadir? Bila ada yang tidak hadir atau tidak aktif, apa alasannya dan sudah diberi tahu ke dosen rujukan?",
+        "Apakah ada bagian yang dikerjakan orang di luar tim?"]),
+]
+
+
+def sheet_demo(wb):
+    ws = wb.create_sheet("Daftar Periksa Demo")
+    judul(ws, "Daftar Periksa Pertanyaan Saat Demo", "Hanya hal yang tidak bisa dinilai dari dokumen. Cetak satu lembar per tim.", 4)
+    for c, w in zip("ABCD", [11, 100, 12, 40]):
+        ws.column_dimensions[c].width = w
+    for i, t in enumerate(["Kelas:", "Tim:", "Penguji:", "Tanggal / sesi:"]):
+        pass
+    sel(ws, "A4", "Kelas / tim", FONT_LABEL, FILL_COMPUTED)
+    ws.merge_cells("B4:D4")
+    sel(ws, "B4", None, fill=FILL_KUNING)
+    sel(ws, "A5", "Penguji", FONT_LABEL, FILL_COMPUTED)
+    ws.merge_cells("B5:D5")
+    sel(ws, "B5", None, fill=FILL_KUNING)
+    r, no = 7, 1
+    for kel, qs in DEMO:
+        ws.merge_cells(f"A{r}:D{r}")
+        sel(ws, f"A{r}", kel, FONT_SECTION, FILL_SECTION, border=False)
+        r += 1
+        header(ws, r, 1, ["No", "Pertanyaan", "Sudah ditanya", "Catatan"])
+        r += 1
+        for q in qs:
+            sel(ws, f"A{r}", no, align=CENTER)
+            sel(ws, f"B{r}", q)
+            sel(ws, f"C{r}", None, fill=FILL_KUNING, align=CENTER)
+            sel(ws, f"D{r}", None, fill=FILL_KUNING)
+            ws.row_dimensions[r].height = 30 if len(q) > 95 else 18
+            no += 1
+            r += 1
+        if kel.startswith("C."):
+            header(ws, r, 1, ["", "Nama anggota", "Hadir", "Nomor yang dijawab (12-16)"])
+            r += 1
+            for _ in range(6):
+                sel(ws, f"A{r}")
+                sel(ws, f"B{r}", None, fill=FILL_KUNING)
+                sel(ws, f"C{r}", None, fill=FILL_KUNING, align=CENTER)
+                sel(ws, f"D{r}", None, fill=FILL_KUNING)
+                r += 1
+        r += 1
+    ws.merge_cells(f"A{r}:D{r}")
+    sel(ws, f"A{r}", "Tidak ditanyakan saat demo, dinilai kemudian dari dokumen: isi laporan, buku manual, poster, video, slide, tag dan README repositori, catatan pengujian, logbook, riwayat commit, Bab 5.2, dan Penilaian 360.", border=False)
+    ws.row_dimensions[r].height = 30
+    return ws
+
+
 def sheet_rekap(wb, info):
     ws = wb.create_sheet("Rekap")
     judul(ws, "Rekap Nilai Final - Pemrograman Web Lanjut SIB Semester 5", "Terisi otomatis dari sheet kelas. Sel kosong berarti belum ada nilai lengkap.", 9)
@@ -515,6 +585,7 @@ def main():
     sheet_petunjuk(wb)
     sheet_rubrik_tim(wb)
     sheet_rubrik_individu(wb)
+    sheet_demo(wb)
     info = None
     for k in KELAS:
         _, info = sheet_kelas(wb, k, tim[k], mhs[k])
@@ -523,7 +594,7 @@ def main():
         ws.page_setup.orientation = "landscape"
         ws.page_setup.paperSize = ws.PAPERSIZE_A4
         ws.page_setup.fitToWidth = 1
-        ws.page_setup.fitToHeight = 0
+        ws.page_setup.fitToHeight = 1 if ws.title == "Daftar Periksa Demo" else 0
         ws.sheet_properties.pageSetUpPr.fitToPage = True
     wb.save(keluaran)
     print("disimpan:", keluaran, "| tim terisi:", {k: len(v) for k, v in tim.items()},
