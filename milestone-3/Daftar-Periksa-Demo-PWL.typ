@@ -24,13 +24,13 @@
 #table(columns: (1fr, 1fr, 1fr, 1fr), inset: 4pt, stroke: 0.5pt + border-c,
   [*Kelas:*], [*Tim:*], [*Penguji:*], [*Tanggal / sesi:*])
 
-#bagian("Pertanyaan", catatan: "sekitar 5 menit; tanya setiap anggota, jawaban singkat cukup, beri skor 1-5")
-#tanya(1, [*Produk:* masalah apa yang diselesaikan, dan bagian mana yang Anda kerjakan? Tunjukkan di aplikasi.])
-#tanya(2, [*Teknis:* bagaimana bagian itu bekerja, dan mengapa dibuat seperti itu? Tunjukkan di kodenya.])
+#bagian("Penilaian demo", catatan: "sekitar 5 menit; beri skor 1-5 untuk setiap anggota")
+#tanya(1, [*Produk:* memahami masalah yang diselesaikan dan bagian yang dikerjakan, serta bisa menunjukkannya di aplikasi.])
+#tanya(2, [*Teknis:* memahami cara kerja bagian itu dan alasan dibuat seperti itu, serta bisa menunjukkannya di kode.])
 #v(4pt)
 #table(columns: (2.4fr, 1fr, 1fr, 1fr, 2.4fr), inset: 4pt, stroke: 0.5pt + border-c, align: center,
   fill: (_, y) => if y == 0 { light } else { none },
-  [*Nama anggota*], [*Hadir*], [*Skor No. 1*], [*Skor No. 2*], [*Catatan*],
+  [*Nama anggota*], [*Hadir*], [*Produk (1-5)*], [*Teknis (1-5)*], [*Catatan*],
   ..range(6).map(_ => ([#v(11pt)], [], [], [], [])).flatten())
 #text(size: 8pt, fill: muted)[Skor: 1 tidak bisa menjawab, 2 sedikit, 3 sebagian, 4 baik, 5 jelas dan meyakinkan.]
 

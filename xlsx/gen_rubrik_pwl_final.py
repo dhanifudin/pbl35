@@ -477,9 +477,9 @@ def sheet_kelas(wb, kode, tim, mahasiswa=(), nslot=5):
 
 
 DEMO = [
-    ("Pertanyaan (sekitar 5 menit; tanya setiap anggota, jawaban singkat cukup, skor 1-5)", [
-        "Produk: masalah apa yang diselesaikan, dan bagian mana yang Anda kerjakan? Tunjukkan di aplikasi.",
-        "Teknis: bagaimana bagian itu bekerja, dan mengapa dibuat seperti itu? Tunjukkan di kodenya."]),
+    ("Penilaian demo (sekitar 5 menit; beri skor 1-5 untuk setiap anggota)", [
+        "Produk: memahami masalah yang diselesaikan dan bagian yang dikerjakan, serta bisa menunjukkannya di aplikasi.",
+        "Teknis: memahami cara kerja bagian itu dan alasan dibuat seperti itu, serta bisa menunjukkannya di kode."]),
 ]
 
 
@@ -501,7 +501,7 @@ def sheet_demo(wb):
         ws.merge_cells(f"A{r}:D{r}")
         sel(ws, f"A{r}", kel, FONT_SECTION, FILL_SECTION, border=False)
         r += 1
-        header(ws, r, 1, ["No", "Pertanyaan", "Sudah ditanya", "Catatan"])
+        header(ws, r, 1, ["No", "Yang dinilai", "Sudah dinilai", "Catatan"])
         r += 1
         for q in qs:
             sel(ws, f"A{r}", no, align=CENTER)
@@ -511,8 +511,8 @@ def sheet_demo(wb):
             ws.row_dimensions[r].height = 30 if len(q) > 95 else 18
             no += 1
             r += 1
-        if kel.startswith("Pertanyaan"):
-            header(ws, r, 1, ["", "Nama anggota", "Hadir", "Nomor pertanyaan yang diajukan (1-2)"])
+        if kel.startswith("Penilaian demo"):
+            header(ws, r, 1, ["", "Nama anggota", "Hadir", "Sudah dinilai (Produk / Teknis)"])
             r += 1
             for _ in range(6):
                 sel(ws, f"A{r}")
@@ -561,7 +561,7 @@ def sheet_demo_tim(wb, kode, slot, info):
     kel, qs = DEMO[0]
     ws.merge_cells("A10:J10")
     sel(ws, "A10", kel, FONT_SECTION, FILL_SECTION, border=False)
-    header(ws, 11, 1, ["No", "Pertanyaan"] + [""] * 8)
+    header(ws, 11, 1, ["No", "Yang dinilai"] + [""] * 8)
     ws.merge_cells("B11:J11")
     for n, q in enumerate(qs):
         rr = 12 + n
@@ -571,7 +571,7 @@ def sheet_demo_tim(wb, kode, slot, info):
         for c in "CDEFGHIJ":
             ws[f"{c}{rr}"].border = BOX
         ws.row_dimensions[rr].height = 20
-    header(ws, 15, 1, ["No", "Nama anggota", "NIM", "Hadir", "Skor No. 1", "Skor No. 2", "Pemahaman teknis", "Kesiapan menjelaskan", "Catatan", ""])
+    header(ws, 15, 1, ["No", "Nama anggota", "NIM", "Hadir", "Produk (1-5)", "Teknis (1-5)", "Pemahaman teknis", "Kesiapan menjelaskan", "Catatan", ""])
     ws.merge_cells("I15:J15")
     ws.row_dimensions[15].height = 30
     for k in range(1, 7):
