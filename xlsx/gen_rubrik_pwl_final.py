@@ -1,0 +1,473 @@
+"""
+Rubrik penilaian Final (Milestone 3) mata kuliah Pemrograman Web Lanjut (PWL), SIB Semester 5, kelas A-D.
+
+Satu berkas Excel yang menilai seluruh proses PBL pada tahap akhir, dari dokumentasi sampai implementasi,
+untuk tim dan untuk tiap mahasiswa:
+  - Petunjuk, Rubrik Tim (13 kriteria dalam tiga kelompok), Rubrik Individu (4 kriteria)
+  - SIB-3A .. SIB-3D: lembar penilaian per kelas (tim, mahasiswa, pemeriksaan kontribusi)
+  - Rekap: ringkasan per kelas
+
+Nilai Akhir mahasiswa = porsi tim x Nilai Tim + porsi individu x Nilai Individu (bawaan 30:70, dapat diubah
+di sheet Petunjuk). Pemeriksaan kontribusi mengikuti SOP Milestone 3, Bagian 11.
+
+Jalankan dari akar repositori:
+    uv run --with openpyxl python xlsx/gen_rubrik_pwl_final.py [berkas_keluaran.xlsx]
+
+Nama tim dan judul produk dibaca dari docs/Pengumpulan Proposal PBL (Jawaban).xlsx (semester 5, kelas A-D).
+Nama mahasiswa dan NIM dikosongkan (sel kuning) karena tidak ada daftar anggota SIB di repositori.
+"""
+import sys
+from pathlib import Path
+
+import openpyxl
+from openpyxl import Workbook
+from openpyxl.formatting.rule import FormulaRule
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rubrik_common import (  # noqa: E402
+    COLOR_BAD, COLOR_BAD_TEXT, COLOR_BORDER, FILL_COMPUTED, FILL_HEADER, FILL_SECTION, FONT_BODY,
+    FONT_COMPUTED, FONT_HEADER, FONT_LABEL, FONT_SECTION, FONT_TITLE, FONT_SUBTITLE, ROOT,
+)
+
+SUMBER_TIM = ROOT / "docs" / "Pengumpulan Proposal PBL (Jawaban).xlsx"
+KELAS = ["A", "B", "C", "D"]
+MAKS_TIM = 8
+MAKS_MHS = 40
+LEVEL = ["Level 1 (Sangat Kurang)", "Level 2 (Kurang)", "Level 3 (Cukup)", "Level 4 (Baik)", "Level 5 (Sangat Baik)"]
+
+# (kelompok, kriteria, bobot %, bukti yang diperiksa, [level 1..5])
+TIM = [
+    ("Dokumentasi", "Laporan akhir", 10,
+     "PDF laporan: sampul, Bab 1-5 (termasuk 4.6, 5.4, 5.5), logbook Minggu 13-17, Lampiran A-H",
+     ["Laporan tidak ada, atau sebagian besar bab kosong.",
+      "Banyak bab atau lampiran wajib belum ada. Bab 4.6 dan 5.4-5.5 belum ditulis.",
+      "Bab 1-5 ada, tetapi ada bagian wajib yang kurang (misalnya logbook, Bab 4.6, atau lampiran). Hasil belum dibandingkan dengan kriteria di Bab 1.5.",
+      "Semua bab dan lampiran wajib ada. Hasil dibandingkan dengan Bab 1.5. Ada kekurangan kecil pada penjelasan atau penomoran tabel dan gambar.",
+      "Semua bab dan lampiran wajib lengkap dan sesuai dengan produk akhir. Hasil dibandingkan dengan Bab 1.5 secara jujur, termasuk kekurangannya. Masukan Demo Day dan tindak lanjutnya tertulis."]),
+    ("Dokumentasi", "Buku manual", 10,
+     "PDF buku manual. Coba ikuti langkahnya dari awal, memakai akun uji yang tertulis",
+     ["Buku manual tidak ada, atau tidak bisa dipakai untuk menjalankan produk.",
+      "Hanya sebagian kecil fitur dibahas, tanpa tangkapan layar atau akun uji. Sulit diikuti.",
+      "Bagian utama ada, tetapi beberapa fitur utama atau masalah umum belum dibahas. Sebagian tangkapan layar bukan dari versi akhir.",
+      "Semua bagian wajib dan semua fitur utama ada, dengan tangkapan layar. Pengguna baru bisa mengikuti dengan sedikit kebingungan.",
+      "Lengkap dan ditulis untuk pengguna, bukan untuk dosen. Alur dari awal sampai selesai bisa diikuti tanpa bantuan. Alamat dan akun uji masih berfungsi. Masalah umum dan kontak tim ada."]),
+    ("Dokumentasi", "Poster", 5,
+     "PDF poster: ukuran, resolusi, isi wajib (SOP Milestone 3 Bagian 8)",
+     ["Poster tidak ada, atau bukan PDF.",
+      "Ukuran atau resolusi tidak sesuai, dan banyak isi wajib tidak ada.",
+      "Berukuran A2 tegak, tetapi isi wajib baru sebagian atau tata letaknya kurang jelas.",
+      "Isi wajib hampir lengkap, tata letak jelas, resolusi memadai untuk dicetak.",
+      "A2 tegak, resolusi minimal 150 dpi, semua isi wajib ada (masalah, solusi, fitur dengan tangkapan layar, teknologi, hasil, kode QR, logo). Pesan dipahami dalam sekali lihat."]),
+    ("Dokumentasi", "Video promosi", 5,
+     "Tautan YouTube: buka tanpa login (mode incognito), tonton sampai selesai",
+     ["Video tidak ada, atau tautan tidak bisa dibuka.",
+      "Video bisa dibuka, tetapi hanya gambar diam dan tidak menunjukkan produk.",
+      "Menunjukkan produk, tetapi masalah atau manfaat tidak jelas. Suara atau tulisan di layar sulit dipahami.",
+      "Memuat masalah, produk yang sedang dipakai, manfaat, serta nama produk dan tim. Suara dan tulisan cukup jelas.",
+      "Menarik dan ringkas, semua isi wajib ada, bisa dibuka tanpa login. Musik dan gambar sah dipakai, dan tidak menampilkan data pribadi."]),
+    ("Dokumentasi", "Slide presentasi", 5,
+     "PDF slide dan penyajiannya saat demo",
+     ["Slide tidak ada.",
+      "Slide tidak sesuai dengan demo, atau hanya berisi teks panjang.",
+      "Slide ada, tetapi urutannya kurang jelas dan sebagian isi penting hilang.",
+      "Slide berurutan dan memuat masalah, solusi, fitur, serta hasil.",
+      "Slide ringkas dan visual, mengikuti alur demo, memuat arsitektur, hasil uji, dan pelajaran. Dikumpulkan dalam satu PDF."]),
+    ("Implementasi", "Kelengkapan fitur dan alur utama", 15,
+     "Demo langsung, Bab 3 laporan, buku manual. Bandingkan dengan cakupan di proposal",
+     ["Aplikasi tidak bisa dijalankan, atau alur utama gagal.",
+      "Hanya sebagian kecil fitur sesuai cakupan proposal. Banyak alur gagal.",
+      "Fitur utama berjalan, tetapi beberapa peran atau alur belum lengkap.",
+      "Fitur sesuai cakupan dan peran. Sebagian besar alur tuntas dengan validasi yang berjalan.",
+      "Semua fitur dan peran sesuai cakupan. Alur dari awal sampai akhir tuntas, data konsisten, dan kasus tepi ditangani."]),
+    ("Implementasi", "Kode dan arsitektur Laravel", 10,
+     "Repositori: struktur folder, routes, controller, model, migration, seeder",
+     ["Kode tidak bisa dijalankan, atau tidak memakai kerangka kerja dengan benar.",
+      "Kode berjalan, tetapi logika bercampur di view atau route dan banyak duplikasi.",
+      "Pola MVC dipakai sebagian. Relasi Eloquent sebagian. Masih ada duplikasi atau query kurang efisien.",
+      "Konvensi Laravel diikuti. Relasi dan migration rapi, query cukup efisien.",
+      "Struktur rapi dan konsisten (controller ramping, form request, relasi Eloquent, migration dan seeder lengkap). Query efisien tanpa N+1. Mudah dipelihara."]),
+    ("Implementasi", "Autentikasi, peran pengguna, dan keamanan", 10,
+     "Demo tiap peran, middleware atau policy, validasi, berkas .env dan riwayat repositori",
+     ["Tidak ada login, atau semua halaman terbuka tanpa pembatasan.",
+      "Login ada, tetapi peran tidak dipisahkan dan data sensitif tidak terlindungi.",
+      "Login dan peran ada, tetapi otorisasi tidak konsisten di sebagian halaman. Validasi input baru sebagian.",
+      "Login dan peran dibatasi dengan middleware atau policy. Validasi dan perlindungan CSRF berjalan. Kata sandi di-hash.",
+      "Semua halaman terlindungi sesuai peran. Validasi di sisi server, perlindungan CSRF dan injeksi, sesi aman, dan tidak ada rahasia di repositori."]),
+    ("Implementasi", "API dan integrasi", 5,
+     "Daftar endpoint, uji dengan alat seperti Postman, Bab 3. Bila proposal tidak memuat API, nilai integrasi yang dijanjikan",
+     ["Tidak ada API atau integrasi, atau tidak berfungsi.",
+      "Hanya sedikit endpoint, tanpa format respons atau penanganan galat.",
+      "Endpoint utama berfungsi, tetapi format respons dan kode status kurang konsisten.",
+      "Endpoint berfungsi dengan format respons konsisten, autentikasi API, dan penanganan galat dasar.",
+      "API terdokumentasi dan diuji. Respons konsisten, kode status tepat, ada autentikasi dan validasi, dan benar-benar dipakai oleh aplikasi."]),
+    ("Implementasi", "Pengujian dan penanganan bug", 5,
+     "Bab 4 laporan, folder pengujian di repositori, hasil saat demo",
+     ["Tidak ada pengujian pada fitur akhir, atau bug kritis tidak ditangani.",
+      "Pengujian sangat terbatas. Banyak bug belum ditangani.",
+      "Pengujian dilakukan pada sebagian besar fitur. Sebagian bug ditangani.",
+      "Pengujian menyeluruh pada fitur utama. Hampir semua bug ditangani.",
+      "Pengujian menyeluruh pada semua fitur akhir (termasuk pengujian otomatis atau kasus uji tercatat). Semua bug ditangani dan diuji ulang."]),
+    ("Implementasi", "Kesiapan dijalankan ulang", 5,
+     "Repositori: tag milestone-3, README, .env.example, seeder, akun uji, tidak ada rahasia",
+     ["Repositori tidak bisa dibuka, atau tag milestone-3 tidak ada.",
+      "Repositori ada, tetapi tanpa README dan produk sulit dijalankan.",
+      "Tag dan README ada, tetapi langkah menjalankan tidak lengkap, atau data awal dan akun uji tidak tersedia.",
+      "Tag, README, dan seeder tersedia. Produk bisa dijalankan dengan sedikit bantuan tim.",
+      "Tag milestone-3, README jelas (pasang, migrasi, seeder, akun uji), dan .env.example tersedia. Tidak ada rahasia di repositori. Dosen bisa menjalankannya tanpa bantuan tim."]),
+    ("Proses dan demo", "Demo langsung dan penjelasan keputusan teknis", 10,
+     "Sesi demo pada hari dan sesi kelas, termasuk tanya jawab",
+     ["Tidak melakukan demo langsung, atau tidak bisa menunjukkan produk.",
+      "Demo terbata-bata dengan banyak langkah gagal. Tim tidak bisa menjelaskan.",
+      "Demo berjalan dengan beberapa kegagalan. Keputusan teknis dijelaskan sebagian.",
+      "Demo lancar pada alur utama. Sebagian besar pertanyaan dijawab dengan jelas.",
+      "Demo langsung lancar dan tepat waktu, menunjukkan semua peran dan alur utama. Arsitektur, pilihan teknis, risiko, dan rencana pengembangan dijelaskan dengan meyakinkan."]),
+    ("Proses dan demo", "Proses kerja tim", 5,
+     "Bab 5.1-5.3, logbook Minggu 13-17, riwayat commit repositori",
+     ["Tidak ada bukti proses kerja.",
+      "Logbook tidak lengkap. Riwayat repositori hanya sedikit commit besar.",
+      "Logbook ada, tetapi tidak sesuai dengan riwayat repositori. Rencana dan hasil dibahas sekilas.",
+      "Logbook lengkap dan sesuai dengan riwayat repositori. Rencana dan hasil, perubahan, serta risiko dibahas.",
+      "Logbook rinci dan konsisten. Commit bertahap dari semua anggota. Perubahan dan risiko dikelola. Pelajaran dan saran konkret."]),
+]
+
+INDIVIDU = [
+    ("Kontribusi terhadap pekerjaan tim",
+     "Riwayat commit, logbook, tabel kontribusi Bab 5.2, hasil Penilaian 360",
+     ["Tidak ada bukti kontribusi.",
+      "Kontribusi sangat kecil dibanding anggota lain.",
+      "Berkontribusi pada bagian tanggung jawabnya, tetapi bukti terbatas atau tidak merata.",
+      "Kontribusi jelas dan terbukti di logbook dan riwayat repositori.",
+      "Kontribusi signifikan dan konsisten sepanjang semester. Terbukti dan sesuai dengan Bab 5.2 dan Penilaian 360."]),
+    ("Kualitas hasil kerja pada bagiannya",
+     "Kode atau dokumen bagian mahasiswa itu, dilihat di repositori dan laporan",
+     ["Hasil kerjanya tidak berfungsi atau tidak bisa dipakai.",
+      "Berfungsi sebagian, banyak kekurangan pada bagiannya.",
+      "Berfungsi cukup baik, tetapi ada kekurangan pada sebagian aspek.",
+      "Berfungsi dengan baik. Kekurangan kecil mudah diperbaiki.",
+      "Berfungsi dengan baik dan rapi, sesuai standar kualitas produk akhir."]),
+    ("Pemahaman teknis atas bagiannya",
+     "Tanya jawab saat demo tentang bagian yang ia kerjakan",
+     ["Tidak memahami bagian yang seharusnya ia kerjakan.",
+      "Memahami sebagian kecil.",
+      "Memahami sebagian besar, tetapi tidak konsisten.",
+      "Memahami bagiannya dengan baik.",
+      "Memahami menyeluruh, termasuk kaitannya dengan bagian anggota lain."]),
+    ("Kesiapan menjelaskan atau mengubah bagiannya",
+     "Minta mahasiswa menjelaskan satu bagian kodenya dan mengubahnya sedikit secara langsung",
+     ["Tidak mampu menjelaskan maupun mengubah.",
+      "Penjelasan sangat terbatas dan perubahan gagal.",
+      "Mampu menjelaskan sebagian. Perubahan berhasil dengan bantuan.",
+      "Menjelaskan dengan cukup jelas dan berhasil mengubah dengan sedikit petunjuk.",
+      "Menjelaskan dengan jelas dan meyakinkan, lalu mengubah kode dengan benar tanpa bantuan."]),
+]
+KELOMPOK = [("Dokumentasi", 5), ("Implementasi", 6), ("Proses dan demo", 2)]
+assert sum(t[2] for t in TIM) == 100 and len(TIM) == 13 and len(INDIVIDU) == 4
+
+THIN = Side(style="thin", color=COLOR_BORDER)
+BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
+WRAP = Alignment(wrap_text=True, vertical="top")
+CENTER = Alignment(horizontal="center", vertical="center", wrap_text=True)
+FILL_KUNING = PatternFill("solid", fgColor="FFF8E6")
+FILL_BAD = PatternFill("solid", bgColor=COLOR_BAD, fgColor=COLOR_BAD)
+
+
+def sel(ws, ref, value=None, font=FONT_BODY, fill=None, align=WRAP, border=True):
+    c = ws[ref]
+    if value is not None:
+        c.value = value
+    c.font = font
+    if fill:
+        c.fill = fill
+    c.alignment = align
+    if border:
+        c.border = BOX
+    return c
+
+
+def judul(ws, teks, sub, lebar):
+    ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=lebar)
+    ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=lebar)
+    sel(ws, "A1", teks, FONT_TITLE, FILL_SECTION, Alignment(vertical="center"), border=False)
+    sel(ws, "A2", sub, FONT_SUBTITLE, FILL_SECTION, Alignment(vertical="center", wrap_text=True), border=False)
+    ws.row_dimensions[1].height = 26
+    ws.row_dimensions[2].height = 32
+
+
+def header(ws, row, kolom_awal, teks):
+    for i, t in enumerate(teks):
+        c = ws.cell(row, kolom_awal + i, t)
+        c.font, c.fill, c.alignment, c.border = FONT_HEADER, FILL_HEADER, CENTER, BOX
+
+
+def baca_tim():
+    """{'A': [(nama_tim, judul)], ...} untuk SIB semester 5 kelas A-D."""
+    hasil = {k: [] for k in KELAS}
+    if not SUMBER_TIM.exists():
+        return hasil
+    ws = openpyxl.load_workbook(SUMBER_TIM, read_only=True, data_only=True).worksheets[0]
+    for r in list(ws.iter_rows(values_only=True))[1:]:
+        if r[1] and str(r[1]).strip() == "Semester 5" and r[2] and str(r[2]).strip() in KELAS and r[3]:
+            nama = " ".join(str(r[3]).split())
+            if nama not in [n for n, _ in hasil[str(r[2]).strip()]]:
+                hasil[str(r[2]).strip()].append((nama, " ".join(str(r[4] or "").split())))
+    return hasil
+
+
+def sheet_petunjuk(wb):
+    ws = wb.active
+    ws.title = "Petunjuk"
+    judul(ws, "Rubrik Penilaian Final (Milestone 3) - Pemrograman Web Lanjut, SIB Semester 5",
+          "Kelas A-D, Semester Gasal 2026/2027. Menilai proses PBL dari dokumentasi sampai implementasi, untuk tim dan untuk setiap mahasiswa.", 4)
+    ws.column_dimensions["A"].width = 4
+    ws.column_dimensions["B"].width = 34
+    ws.column_dimensions["C"].width = 16
+    ws.column_dimensions["D"].width = 90
+    sel(ws, "A4", "Pengaturan", FONT_SECTION, FILL_SECTION, border=False)
+    ws.merge_cells("A4:D4")
+    for r, (label, val, ket) in enumerate([
+            ("Porsi Nilai Tim", 0.3, "Bagian nilai akhir mahasiswa yang berasal dari nilai tim. Dapat diubah."),
+            ("Porsi Nilai Individu", "=1-C5", "Otomatis, sisanya dari porsi tim."),
+            ("Batas selisih kontribusi (poin)", 15, "Jika selisih rata-rata poin Penilaian 360 dengan Bab 5.2 lebih dari batas ini, tim diminta menjelaskan (SOP Milestone 3, Bagian 11).")], start=5):
+        sel(ws, f"B{r}", label, FONT_LABEL, FILL_COMPUTED)
+        sel(ws, f"C{r}", val, FONT_BODY, FILL_KUNING if r != 6 else FILL_COMPUTED, CENTER)
+        sel(ws, f"D{r}", ket)
+    ws["C5"].number_format = "0%"
+    ws["C6"].number_format = "0%"
+    baris = [
+        ("Cara memakai", [
+            "1. Buka sheet kelas (SIB-3A sampai SIB-3D). Nama tim dan judul produk terisi dari formulir proposal; lengkapi atau ubah bila perlu. Tambahkan nama dan NIM mahasiswa pada tabel mahasiswa.",
+            "2. Nilai setiap tim pada 13 kriteria (skor 1-5). Deskripsi tiap level ada di sheet Rubrik Tim, lengkap dengan bukti yang diperiksa. Nilai tim dihitung otomatis dengan bobot di sheet Rubrik Tim.",
+            "3. Nilai setiap mahasiswa pada 4 kriteria (skor 1-5, lihat Rubrik Individu). Pilih nama tim mahasiswa itu agar Nilai Tim ikut terhitung.",
+            "4. Isi rata-rata poin Penilaian 360 yang diterima mahasiswa dari teman setim (tanpa penilaian diri sendiri) dan perkiraan kontribusi di Bab 5.2. Selisih lebih dari batas akan diberi tanda merah.",
+            "5. Nilai Akhir = porsi tim x Nilai Tim + porsi individu x Nilai Individu. Sheet Rekap menampilkan ringkasan per kelas.",
+        ]),
+        ("Skala skor", [
+            "1 Sangat Kurang: tidak ada bukti, atau hasil tidak berfungsi.   2 Kurang: ada bukti, tetapi sebagian besar aspek penting belum terpenuhi.   3 Cukup: aspek utama terpenuhi, dengan kekurangan yang jelas.",
+            "4 Baik: hampir semua aspek terpenuhi, kekurangan kecil.   5 Sangat Baik: semua aspek terpenuhi dengan kualitas tinggi.",
+        ]),
+        ("Cakupan penilaian", [
+            "Dokumentasi (35%): laporan akhir, buku manual, poster, video promosi, slide. Implementasi (50%): fitur, kode, keamanan, API, pengujian, kesiapan dijalankan ulang. Proses dan demo (15%): demo langsung dan proses kerja tim.",
+            "Dokumen yang dinilai adalah yang dikumpulkan tim melalui Google Form Milestone 3 (SOP Milestone 3, Bagian 5). Berkas yang tidak dikumpulkan dinilai skor 1.",
+        ]),
+        ("Pemeriksaan kontribusi", [
+            "Bandingkan rata-rata poin dari teman setim (tanpa penilaian diri sendiri) dengan perkiraan kontribusi di Bab 5.2, logbook, dan riwayat repositori. Jika selisih lebih dari batas, minta tim menjelaskan. Dosen yang memutuskan apakah nilai perlu disesuaikan.",
+            "Jawaban Penilaian 360 bersifat rahasia dan tidak ditulis di laporan.",
+        ]),
+    ]
+    r = 9
+    for judul_b, isi in baris:
+        sel(ws, f"A{r}", judul_b, FONT_SECTION, FILL_SECTION, border=False)
+        ws.merge_cells(f"A{r}:D{r}")
+        r += 1
+        for t in isi:
+            ws.merge_cells(f"B{r}:D{r}")
+            sel(ws, f"B{r}", t)
+            ws.row_dimensions[r].height = 15 * (1 + len(t) // 120)
+            r += 1
+        r += 1
+    return ws
+
+
+def sheet_rubrik_tim(wb):
+    ws = wb.create_sheet("Rubrik Tim")
+    judul(ws, "Rubrik Tim - Final (Milestone 3)", "Skor 1-5 per kriteria. Bobot dapat diubah (sel kuning); total harus 100.", 10)
+    header(ws, 4, 1, ["No", "Kelompok", "Kriteria", "Bobot (%)", "Bukti yang diperiksa"] + LEVEL)
+    for i, w in enumerate([5, 16, 28, 9, 38, 34, 34, 34, 34, 34], start=1):
+        ws.column_dimensions[chr(64 + i)].width = w
+    for n, (kel, krit, bobot, bukti, lv) in enumerate(TIM):
+        r = 5 + n
+        sel(ws, f"A{r}", n + 1, align=CENTER)
+        sel(ws, f"B{r}", kel, FONT_LABEL, FILL_COMPUTED)
+        sel(ws, f"C{r}", krit, FONT_LABEL, FILL_COMPUTED)
+        sel(ws, f"D{r}", bobot, fill=FILL_KUNING, align=CENTER)
+        sel(ws, f"E{r}", bukti)
+        for j, t in enumerate(lv):
+            sel(ws, f"{chr(70 + j)}{r}", t)
+        ws.row_dimensions[r].height = 92
+    r = 5 + len(TIM)
+    sel(ws, f"C{r}", "Total bobot", FONT_LABEL, FILL_COMPUTED)
+    sel(ws, f"D{r}", f"=SUM(D5:D{r - 1})", FONT_COMPUTED, FILL_COMPUTED, CENTER)
+    sel(ws, f"E{r}", f'=IF(D{r}=100,"","Total bobot harus 100")', Font_bad(), border=False)
+    ws.freeze_panes = "D5"
+    return ws
+
+
+def Font_bad():
+    return Font(name="Calibri", size=10, bold=True, color=COLOR_BAD_TEXT)
+
+
+def sheet_rubrik_individu(wb):
+    ws = wb.create_sheet("Rubrik Individu")
+    judul(ws, "Rubrik Individu - Final (Milestone 3)", "Skor 1-5 per kriteria. Keempat kriteria berbobot sama.", 8)
+    header(ws, 4, 1, ["No", "Kriteria", "Bukti yang diperiksa"] + LEVEL)
+    for i, w in enumerate([5, 30, 38, 32, 32, 32, 32, 32], start=1):
+        ws.column_dimensions[chr(64 + i)].width = w
+    for n, (krit, bukti, lv) in enumerate(INDIVIDU):
+        r = 5 + n
+        sel(ws, f"A{r}", n + 1, align=CENTER)
+        sel(ws, f"B{r}", krit, FONT_LABEL, FILL_COMPUTED)
+        sel(ws, f"C{r}", bukti)
+        for j, t in enumerate(lv):
+            sel(ws, f"{chr(68 + j)}{r}", t)
+        ws.row_dimensions[r].height = 80
+    ws.freeze_panes = "C5"
+    return ws
+
+
+def sheet_kelas(wb, kode, tim):
+    ws = wb.create_sheet(f"SIB-3{kode}")
+    nt = len(TIM)
+    judul(ws, f"SIB-3{kode} - Penilaian Final Pemrograman Web Lanjut",
+          "Isi skor 1-5 pada sel kuning. Kolom abu-abu terisi otomatis. Rubrik ada di sheet Rubrik Tim dan Rubrik Individu.", 22)
+    # ---- Tim
+    ws.merge_cells("A4:V4")
+    sel(ws, "A4", "Penilaian Tim", FONT_SECTION, FILL_SECTION, border=False)
+    kolom_krit = list(range(4, 4 + nt))                      # D..P
+    kol = lambda i: get_column_letter(i)
+    awal, akhir = kol(kolom_krit[0]), kol(kolom_krit[-1])
+    header(ws, 5, 1, ["No", "Nama Tim", "Judul Produk"] + [t[1] for t in TIM] +
+           ["Nilai Dokumentasi", "Nilai Implementasi", "Nilai Proses dan Demo", "Nilai Tim (0-100)", "Catatan"])
+    sel(ws, "A6", None, FONT_LABEL, FILL_COMPUTED)
+    sel(ws, "B6", "Bobot (%)", FONT_LABEL, FILL_COMPUTED)
+    sel(ws, "C6", None, FONT_BODY, FILL_COMPUTED)
+    for i in range(nt):
+        sel(ws, f"{kol(4 + i)}6", f"='Rubrik Tim'!$D${5 + i}", FONT_COMPUTED, FILL_COMPUTED, CENTER)
+    ws.row_dimensions[5].height = 62
+    awal_tim, akhir_tim = 7, 6 + MAKS_TIM
+    # kolom kelompok
+    pos = 0
+    batas = []
+    for _, n in KELOMPOK:
+        batas.append((kol(4 + pos), kol(4 + pos + n - 1)))
+        pos += n
+    kv = [kol(4 + nt + i) for i in range(4)]                  # Q R S T
+    for n in range(MAKS_TIM):
+        r = awal_tim + n
+        sel(ws, f"A{r}", n + 1, align=CENTER)
+        nama, jdl = tim[n] if n < len(tim) else ("", "")
+        sel(ws, f"B{r}", nama or None, fill=FILL_KUNING)
+        sel(ws, f"C{r}", jdl or None, fill=FILL_KUNING)
+        for i in range(nt):
+            sel(ws, f"{kol(4 + i)}{r}", None, fill=FILL_KUNING, align=CENTER)
+        for (a, b), k in zip(batas, kv[:3]):
+            sel(ws, f"{k}{r}",
+                f'=IF(COUNT({a}{r}:{b}{r})<COLUMNS({a}{r}:{b}{r}),"",ROUND(SUMPRODUCT({a}{r}:{b}{r},{a}$6:{b}$6)/SUM({a}$6:{b}$6)/5*100,1))',
+                FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"{kv[3]}{r}",
+            f'=IF(COUNT({awal}{r}:{akhir}{r})<{nt},"",ROUND(SUMPRODUCT({awal}{r}:{akhir}{r},{awal}$6:{akhir}$6)/SUM({awal}$6:{akhir}$6)/5*100,1))',
+            FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"{kol(4 + nt + 4)}{r}", None, fill=FILL_KUNING)
+    r = akhir_tim + 1
+    sel(ws, f"B{r}", "Rata-rata kelas", FONT_LABEL, FILL_COMPUTED)
+    for k in kv:
+        sel(ws, f"{k}{r}", f'=IFERROR(ROUND(AVERAGE({k}{awal_tim}:{k}{akhir_tim}),1),"")', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+    dv = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=True,
+                        errorTitle="Skor tidak valid", error="Isi bilangan bulat 1 sampai 5.")
+    ws.add_data_validation(dv)
+    dv.add(f"{awal}{awal_tim}:{akhir}{akhir_tim}")
+    # ---- Mahasiswa
+    m0 = akhir_tim + 4                                        # baris judul bagian
+    ws.merge_cells(f"A{m0}:V{m0}")
+    sel(ws, f"A{m0}", "Penilaian Individu dan Pemeriksaan Kontribusi", FONT_SECTION, FILL_SECTION, border=False)
+    mh = m0 + 1
+    header(ws, mh, 1, ["No", "Nama Mahasiswa", "NIM", "Tim"] + [t[0] for t in INDIVIDU] +
+           ["Nilai Individu (0-100)", "Nilai Tim", "Nilai Akhir", "Rata-rata poin 360 dari teman",
+            "Kontribusi di Bab 5.2 (poin)", "Selisih (poin)", "Pemeriksaan", "Catatan"])
+    ws.row_dimensions[mh].height = 62
+    ma, mz = mh + 1, mh + MAKS_MHS
+    dv2 = DataValidation(type="list", formula1=f"=$B${awal_tim}:$B${akhir_tim}", allow_blank=True)
+    ws.add_data_validation(dv2)
+    dv.add(f"E{ma}:H{mz}")
+    for n in range(MAKS_MHS):
+        r = ma + n
+        sel(ws, f"A{r}", n + 1, align=CENTER)
+        for c in "BC":
+            sel(ws, f"{c}{r}", None, fill=FILL_KUNING)
+        sel(ws, f"D{r}", None, fill=FILL_KUNING)
+        dv2.add(f"D{r}")
+        for c in "EFGH":
+            sel(ws, f"{c}{r}", None, fill=FILL_KUNING, align=CENTER)
+        sel(ws, f"I{r}", f'=IF(COUNT(E{r}:H{r})<4,"",ROUND(AVERAGE(E{r}:H{r})/5*100,1))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"J{r}", f'=IFERROR(IF(INDEX(${kv[3]}${awal_tim}:${kv[3]}${akhir_tim},MATCH(D{r},$B${awal_tim}:$B${akhir_tim},0))="","",INDEX(${kv[3]}${awal_tim}:${kv[3]}${akhir_tim},MATCH(D{r},$B${awal_tim}:$B${akhir_tim},0))),"")',
+            FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"K{r}", f'=IF(OR(I{r}="",J{r}=""),"",ROUND(J{r}*Petunjuk!$C$5+I{r}*Petunjuk!$C$6,1))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"L{r}", None, fill=FILL_KUNING, align=CENTER)
+        sel(ws, f"M{r}", None, fill=FILL_KUNING, align=CENTER)
+        sel(ws, f"N{r}", f'=IF(OR(L{r}="",M{r}=""),"",ABS(L{r}-M{r}))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"O{r}", f'=IF(N{r}="","",IF(N{r}>Petunjuk!$C$7,"Minta penjelasan tim","Wajar"))', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"P{r}", None, fill=FILL_KUNING)
+    ws.conditional_formatting.add(f"N{ma}:O{mz}", FormulaRule(formula=[f'AND($N{ma}<>"",$N{ma}>Petunjuk!$C$7)'], fill=FILL_BAD,
+                                                            font=Font_bad()))
+    rr = mz + 1
+    sel(ws, f"B{rr}", "Rata-rata kelas", FONT_LABEL, FILL_COMPUTED)
+    for c in "IJK":
+        sel(ws, f"{c}{rr}", f'=IFERROR(ROUND(AVERAGE({c}{ma}:{c}{mz}),1),"")', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+    # lebar kolom dan tampilan
+    lebar = {"A": 5, "B": 28, "C": 30}
+    for i in range(4, 4 + nt):
+        lebar[kol(i)] = 14
+    for i in range(4 + nt, 4 + nt + 4):
+        lebar[kol(i)] = 14
+    lebar[kol(4 + nt + 4)] = 36
+    for k, v in lebar.items():
+        ws.column_dimensions[k].width = v
+    for c, v in {"D": 18, "E": 16, "F": 16, "G": 16, "H": 16, "I": 13, "J": 12, "K": 12, "L": 16, "M": 16, "N": 12, "O": 20, "P": 36}.items():
+        ws.column_dimensions[c].width = max(ws.column_dimensions[c].width or 0, v)
+    ws.freeze_panes = "C6"
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    return ws, dict(tim=(awal_tim, akhir_tim), nilai_tim=kv, mhs=(ma, mz), kv=kv)
+
+
+def sheet_rekap(wb, info):
+    ws = wb.create_sheet("Rekap")
+    judul(ws, "Rekap Nilai Final - Pemrograman Web Lanjut SIB Semester 5", "Terisi otomatis dari sheet kelas. Sel kosong berarti belum ada nilai lengkap.", 9)
+    header(ws, 4, 1, ["Kelas", "Jumlah tim dinilai", "Rata-rata Dokumentasi", "Rata-rata Implementasi", "Rata-rata Proses dan Demo",
+                      "Rata-rata Nilai Tim", "Mahasiswa dinilai", "Rata-rata Nilai Akhir", "Selisih kontribusi di atas batas"])
+    ws.row_dimensions[4].height = 46
+    for i, kode in enumerate(KELAS):
+        r = 5 + i
+        n = f"'SIB-3{kode}'"
+        a, z = info["tim"]
+        ma, mz = info["mhs"]
+        kv = info["kv"]
+        sel(ws, f"A{r}", f"SIB-3{kode}", FONT_LABEL, FILL_COMPUTED)
+        sel(ws, f"B{r}", f"=COUNT({n}!{kv[3]}{a}:{kv[3]}{z})", FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        for c, k in zip("CDEF", kv):
+            sel(ws, f"{c}{r}", f'=IFERROR(ROUND(AVERAGE({n}!{k}{a}:{k}{z}),1),"")', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"G{r}", f"=COUNT({n}!K{ma}:K{mz})", FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"H{r}", f'=IFERROR(ROUND(AVERAGE({n}!K{ma}:K{mz}),1),"")', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+        sel(ws, f"I{r}", f'=COUNTIF({n}!O{ma}:O{mz},"Minta penjelasan tim")', FONT_COMPUTED, FILL_COMPUTED, CENTER)
+    for c, w in zip("ABCDEFGHI", [12, 14, 18, 18, 18, 16, 14, 16, 20]):
+        ws.column_dimensions[c].width = w
+    return ws
+
+
+def main():
+    keluaran = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "rpp" / "Rubrik-PWL-Final-SIB-Sem5-A-D.xlsx"
+    tim = baca_tim()
+    wb = Workbook()
+    sheet_petunjuk(wb)
+    sheet_rubrik_tim(wb)
+    sheet_rubrik_individu(wb)
+    info = None
+    for k in KELAS:
+        _, info = sheet_kelas(wb, k, tim[k])
+    sheet_rekap(wb, info)
+    for ws in wb:  # cetak: lanskap, selebar satu halaman
+        ws.page_setup.orientation = "landscape"
+        ws.page_setup.paperSize = ws.PAPERSIZE_A4
+        ws.page_setup.fitToWidth = 1
+        ws.page_setup.fitToHeight = 0
+        ws.sheet_properties.pageSetUpPr.fitToPage = True
+    wb.save(keluaran)
+    print("disimpan:", keluaran, "| tim terisi:", {k: len(v) for k, v in tim.items()})
+
+
+if __name__ == "__main__":
+    main()
