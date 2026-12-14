@@ -460,34 +460,22 @@ def sheet_kelas(wb, kode, tim, mahasiswa=()):
 
 
 DEMO = [
-    ("A. Menjalankan langsung (amati; tanyakan hanya bila belum jelas)", [
-        "Aplikasi dijalankan di mana (laptop tim, server, alamat daring)? Buka sekarang.",
-        "Tunjukkan alur utama dari awal sampai akhir untuk setiap peran. Siapa pengguna tiap peran?",
-        "Tunjukkan satu proses dari input sampai hasilnya muncul di peran lain (misalnya diajukan lalu disetujui).",
-        "Masuk dengan akun salah atau tanpa login, lalu buka halaman peran lain. Apa yang terjadi?",
-        "Masukkan data kosong atau tidak valid. Apa yang ditampilkan?",
-        "Tunjukkan API atau integrasi yang dipakai. Dari mana datanya dan ke mana dikirim?",
-        "Bagian mana yang belum selesai atau masih bermasalah saat ini?"]),
-    ("B. Keputusan teknis (dijawab tim)", [
-        "Mengapa fitur dan arsitektur dirancang seperti ini? Alternatif apa yang dipertimbangkan?",
-        "Bagaimana keamanan data dan peran pengguna dijaga? Di mana aturannya di kode?",
-        "Bagaimana aplikasi diuji, dan bug terakhir apa yang diperbaiki?",
-        "Apa risiko terbesar produk ini, dan rencana pengembangan berikutnya?"]),
-    ("C. Setiap anggota (tanyakan ke semua anggota, pertanyaan berbeda untuk tiap orang)", [
-        "Bagian mana yang Anda kerjakan sendiri? Tunjukkan di aplikasi dan di kodenya.",
-        "Jelaskan alur kode bagian itu: dari permintaan masuk sampai hasil tampil.",
-        "Mengapa ditulis seperti ini, dan apa yang terjadi jika diubah?",
-        "Ubah satu hal kecil di bagian Anda sekarang (misalnya aturan validasi atau teks), lalu tunjukkan hasilnya.",
-        "Bantuan alat AI apa yang dipakai untuk bagian itu, dan mana yang Anda tulis atau pahami sendiri?"]),
-    ("D. Tanyakan hanya bila demo menimbulkan keraguan", [
-        "Apakah semua anggota hadir? Bila ada yang tidak hadir atau tidak aktif, apa alasannya dan sudah diberi tahu ke dosen rujukan?",
-        "Apakah ada bagian yang dikerjakan orang di luar tim?"]),
+    ("A. Tim (sekitar 2 menit; jawaban singkat cukup, sisanya dinilai dari demo dan dokumen)", [
+        "Apa yang terjadi bila halaman peran lain dibuka, atau data dikosongkan? Tunjukkan.",
+        "Apa risiko terbesar produk ini?",
+        "Bagian mana yang belum selesai?"]),
+    ("B. Setiap anggota (sekitar 3 menit; tanya 4 dan 5 ke tiap anggota; jawaban singkat cukup)", [
+        "Bagian mana yang Anda kerjakan? Tunjukkan di kodenya.",
+        "Mengapa ditulis seperti itu, dan bantuan AI apa yang dipakai?",
+        "(Opsional, bila waktu masih ada) Ubah satu hal kecil di bagian Anda, misalnya teks atau aturan validasi."]),
+    ("C. Hanya bila demo menimbulkan keraguan", [
+        "Apakah semua anggota hadir, dan apakah ada bagian yang dikerjakan orang di luar tim? Bila ada anggota tidak aktif, apakah dosen rujukan sudah diberi tahu?"]),
 ]
 
 
 def sheet_demo(wb):
     ws = wb.create_sheet("Daftar Periksa Demo")
-    judul(ws, "Daftar Periksa Pertanyaan Saat Demo", "Hanya hal yang tidak bisa dinilai dari dokumen. Cetak satu lembar per tim.", 4)
+    judul(ws, "Daftar Periksa Pertanyaan Saat Demo", "Tanya jawab 5 menit, hanya hal yang tidak bisa dinilai dari dokumen. Cetak satu lembar per tim.", 4)
     for c, w in zip("ABCD", [11, 100, 12, 40]):
         ws.column_dimensions[c].width = w
     for i, t in enumerate(["Kelas:", "Tim:", "Penguji:", "Tanggal / sesi:"]):
@@ -513,8 +501,8 @@ def sheet_demo(wb):
             ws.row_dimensions[r].height = 30 if len(q) > 95 else 18
             no += 1
             r += 1
-        if kel.startswith("C."):
-            header(ws, r, 1, ["", "Nama anggota", "Hadir", "Nomor yang dijawab (12-16)"])
+        if kel.startswith("B."):
+            header(ws, r, 1, ["", "Nama anggota", "Hadir", "Nomor pertanyaan yang diajukan (4-6)"])
             r += 1
             for _ in range(6):
                 sel(ws, f"A{r}")

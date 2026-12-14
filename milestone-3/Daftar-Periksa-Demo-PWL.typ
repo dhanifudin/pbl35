@@ -18,46 +18,33 @@
 
 #grid(columns: (1fr, auto), align: (left + horizon, right + horizon),
   [#text(size: 14pt, weight: "bold", fill: primary)[Daftar Periksa Demo Milestone 3] \
-   #text(fill: muted, size: 8.5pt)[Pemrograman Web Lanjut, SIB Semester 5 · Hanya hal yang tidak bisa dinilai dari dokumen]],
+   #text(fill: muted, size: 8.5pt)[Pemrograman Web Lanjut, SIB Semester 5 · Tanya jawab 5 menit, hanya hal yang tidak bisa dinilai dari dokumen]],
   text(fill: muted, size: 8.5pt)[Hari Demo Day: 14–18 Desember 2026])
 #v(2pt)
 #table(columns: (1fr, 1fr, 1fr, 1fr), inset: 4pt, stroke: 0.5pt + border-c,
   [*Kelas:*], [*Tim:*], [*Penguji:*], [*Tanggal / sesi:*])
 
-#bagian("A. Menjalankan langsung", catatan: "amati; tanyakan hanya bila belum jelas")
-#tanya(1, [Aplikasi dijalankan di mana (laptop tim, server, alamat daring)? Buka sekarang.])
-#tanya(2, [Tunjukkan alur utama dari awal sampai akhir untuk *setiap peran*. Siapa pengguna tiap peran?])
-#tanya(3, [Tunjukkan satu proses dari input sampai hasilnya muncul di peran lain (misalnya diajukan lalu disetujui).])
-#tanya(4, [Masuk dengan akun salah atau tanpa login, lalu buka halaman peran lain. Apa yang terjadi?])
-#tanya(5, [Masukkan data kosong atau tidak valid. Apa yang ditampilkan?])
-#tanya(6, [Tunjukkan API atau integrasi yang dipakai. Dari mana datanya dan ke mana dikirim?])
-#tanya(7, [Bagian mana yang belum selesai atau masih bermasalah saat ini?])
+#bagian("A. Tim", catatan: "sekitar 2 menit; jawaban singkat cukup, sisanya dinilai dari demo dan dokumen")
+#tanya(1, [Apa yang terjadi bila halaman peran lain dibuka, atau data dikosongkan? Tunjukkan.])
+#tanya(2, [Apa risiko terbesar produk ini?])
+#tanya(3, [Bagian mana yang belum selesai?])
 
-#bagian("B. Keputusan teknis", catatan: "dijawab tim")
-#tanya(8, [Mengapa fitur dan arsitektur dirancang seperti ini? Alternatif apa yang dipertimbangkan?])
-#tanya(9, [Bagaimana keamanan data dan peran pengguna dijaga? Di mana aturannya di kode?])
-#tanya(10, [Bagaimana aplikasi diuji, dan bug terakhir apa yang diperbaiki?])
-#tanya(11, [Apa risiko terbesar produk ini, dan rencana pengembangan berikutnya?])
-
-#bagian("C. Setiap anggota", catatan: "tanyakan ke semua anggota, pertanyaan berbeda untuk tiap orang")
-#tanya(12, [Bagian mana yang Anda kerjakan sendiri? Tunjukkan di aplikasi dan di kodenya.])
-#tanya(13, [Jelaskan alur kode bagian itu: dari permintaan masuk sampai hasil tampil.])
-#tanya(14, [Mengapa ditulis seperti ini, dan apa yang terjadi jika diubah?])
-#tanya(15, [Ubah satu hal kecil di bagian Anda sekarang (misalnya aturan validasi atau teks), lalu tunjukkan hasilnya.])
-#tanya(16, [Bantuan alat AI apa yang dipakai untuk bagian itu, dan mana yang Anda tulis atau pahami sendiri?])
+#bagian("B. Setiap anggota", catatan: "sekitar 3 menit; tanya 4 dan 5 ke tiap anggota; jawaban singkat cukup")
+#tanya(4, [Bagian mana yang Anda kerjakan? Tunjukkan di kodenya.])
+#tanya(5, [Mengapa ditulis seperti itu, dan bantuan AI apa yang dipakai?])
+#tanya(6, [(Opsional, bila waktu masih ada) Ubah satu hal kecil di bagian Anda, misalnya teks atau aturan validasi.])
 #v(3pt)
-#table(columns: (1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr), inset: 3.5pt, stroke: 0.5pt + border-c, align: center,
+#table(columns: (2.2fr, 1fr, 1fr, 1fr, 1fr, 2fr), inset: 3.5pt, stroke: 0.5pt + border-c, align: center,
   fill: (_, y) => if y == 0 { light } else { none },
-  [*Nama anggota*], [*No. 12*], [*No. 13*], [*No. 14*], [*No. 15*], [*No. 16*], [*Hadir*],
-  ..range(6).map(_ => ([#v(9pt)], [], [], [], [], [], [])).flatten())
+  [*Nama anggota*], [*Hadir*], [*No. 4*], [*No. 5*], [*No. 6*], [*Catatan*],
+  ..range(6).map(_ => ([#v(9pt)], [], [], [], [], [])).flatten())
 
-#bagian("D. Tanyakan hanya bila demo menimbulkan keraguan")
-#tanya(17, [Apakah semua anggota hadir? Bila ada yang tidak hadir atau tidak aktif, apa alasannya dan sudah diberi tahu ke dosen rujukan?])
-#tanya(18, [Apakah ada bagian yang dikerjakan orang di luar tim?])
+#bagian("C. Hanya bila demo menimbulkan keraguan")
+#tanya(7, [Apakah semua anggota hadir, dan apakah ada bagian yang dikerjakan orang di luar tim? Bila ada anggota tidak aktif, apakah dosen rujukan sudah diberi tahu?])
 
 #v(5pt)
 #block(width: 100%, stroke: 0.5pt + border-c, inset: 5pt, radius: 2pt)[
-  #text(weight: "bold", fill: primary)[Catatan penguji:] #v(22pt)
+  #text(weight: "bold", fill: primary)[Catatan penguji:] #v(40pt)
 ]
 #v(2pt)
 #text(size: 7.5pt, fill: muted)[Tidak ditanyakan saat demo, dinilai kemudian dari dokumen: isi laporan, buku manual, poster, video, slide, tag dan README repositori, catatan pengujian, logbook, riwayat commit, Bab 5.2, dan Penilaian 360.]
